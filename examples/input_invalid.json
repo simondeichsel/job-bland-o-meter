@@ -1,0 +1,58 @@
+[
+  {
+    "case": "INPUT_MISSING_FIELD: description is missing",
+    "record": {
+      "slug": "senior-product-manager-london-139103",
+      "company_name": "Numan",
+      "title": "Senior Product Manager",
+      "remote": false,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/numan/senior-product-manager-london-139103",
+      "tags": [
+        "Product Management"
+      ],
+      "job_types": [
+        "Permanent"
+      ],
+      "location": "London",
+      "created_at": 1797229669
+    }
+  },
+  {
+    "case": "INPUT_INVALID_TYPE: created_at is a string, remote is a string",
+    "record": {
+      "slug": "senior-product-manager-london-139103",
+      "company_name": "Numan",
+      "title": "Senior Product Manager",
+      "remote": "no",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/numan/senior-product-manager-london-139103",
+      "tags": [
+        "Product Management"
+      ],
+      "job_types": [
+        "Permanent"
+      ],
+      "location": "London",
+      "created_at": "2026-12-14",
+      "description": "<p>Short.</p>"
+    }
+  },
+  {
+    "case": "INPUT_TOO_SHORT: description has fewer than 300 characters after HTML is removed",
+    "record": {
+      "slug": "tiny-posting-000001",
+      "company_name": "Numan",
+      "title": "Senior Product Manager",
+      "remote": false,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/numan/senior-product-manager-london-139103",
+      "tags": [
+        "Product Management"
+      ],
+      "job_types": [
+        "Permanent"
+      ],
+      "location": "London",
+      "created_at": 1797229669,
+      "description": "<p>We are hiring a rockstar PM. Apply now!</p>"
+    }
+  }
+]

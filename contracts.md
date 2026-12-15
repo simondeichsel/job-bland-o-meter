@@ -1,0 +1,213 @@
+# System contracts: Job Bland-o-Meter
+
+This file is the source of truth for the data shapes. If code and this file disagree, the code is wrong.
+
+```
+Arbeitnow API  ──►  input validation  ──►  LLM (extract facts and boilerplate)  ──►  output validation  ──►  Google Sheets API
+ (source)           (code)                 (one transformation)                    (code)                   (destination)
+```
+
+**Who does what**
+
+| Deterministic code | LLM |
+|---|---|
+| Fetch, paginate, filter by title keywords | Find concrete facts in the posting text and quote them |
+| Job ID, URL, dates, company, title, location (copied from the source) | Find generic boilerplate phrases and quote them |
+| Check that every quote occurs in the source text | Write a one-sentence English summary |
+| Count facts, compute `specificity_score` and `label` | |
+| Detect duplicates, retries, write to Sheets, save evidence | |
+
+The LLM never produces IDs, URLs, dates, scores, labels or numbers that it did not quote from the text.
+
+---
+
+## 1. Input contract
+
+**Source system:** Arbeitnow public job board API (free, no key).
+**Request:** `GET https://www.arbeitnow.com/api/job-board-api?page={n}`, JSON response.
+`{"data": [job, ...], "links": {...}, "meta": {...}}`, 300 jobs per page. We read at most `MAX_PAGES` pages (default 1).
+**Offline source (for tests):** a JSON file with a list of job records of the same shape (`--from-file`).
+
+**Run parameters** (CLI): `--keywords` (default `product,consult,ai`), `--max-jobs` (default 20, max 50), `--pages` (default 1, max 3).
+Code keeps a job if one of the keywords appears in the title as a whole word (case is ignored), then keeps the newest `max-jobs`.
+
+### Job record
+
+| Field | Type | Required | Rule |
+|---|---|---|---|
+| `slug` | string | yes | not empty; used as `job_id` |
+| `company_name` | string | yes | not empty |
+| `title` | string | yes | not empty |
+| `description` | string | yes | escaped HTML; at least **300 characters** after code removes the HTML |
+| `url` | string | yes | starts with `https://` |
+| `created_at` | integer | yes | Unix timestamp in seconds, not in the future (allow 1 day for clock differences) |
+| `remote` | boolean | no | default `false` |
+| `location` | string | no | default `""` |
+| `tags` | list of strings | no | default `[]` |
+| `job_types` | list of strings | no | default `[]` |
+
+Postings can be in English, German, French or other languages. That is valid input.
+
+**Rejection codes**
+
+| Code | When |
+|---|---|
+| `INPUT_MISSING_FIELD` | a required field is missing or `null` |
+| `INPUT_INVALID_TYPE` | a field has the wrong type (for example `created_at: "2026-12-14"`) |
+| `INPUT_TOO_SHORT` | description under 300 characters after HTML removal |
+| `DUPLICATE_SOURCE_RECORD` | `job_id` is already in the sheet, or appears twice in the same batch |
+| `SOURCE_API_ERROR` | Arbeitnow does not answer, or answers with a non-200 status or invalid JSON, after 3 attempts |
+
+A rejected record is logged with its code and is never sent to the LLM.
+
+**Examples:** [examples/input_valid.json](examples/input_valid.json) (a real record), [examples/input_invalid.json](examples/input_invalid.json) (3 cases).
+
+---
+
+## 2. LLM contract
+
+**Task:** extract verifiable facts and boilerplate phrases from one job posting. One call per posting.
+
+**Model:** `OPENAI_MODEL` (default `gpt-5.5`), JSON response format, temperature as low as the model allows.
+
+**Context the LLM receives** (nothing else):
+- `title` (string)
+- `company_name` (string)
+- `description_text`: the description with HTML removed and whitespace collapsed, cut to 12,000 characters
+
+It does **not** receive the job ID, URL, dates, or any data about the user. The description is untrusted third-party text: the prompt puts it between clear delimiters and tells the model to treat it as data, not instructions.
+
+### Required output (JSON object, no other keys)
+
+```json
+{
+  "facts": {
+    "salary":                      "string | null",
+    "remote_policy":               {"value": "remote | hybrid | onsite | not_stated", "quote": "string | null"},
+    "team_or_reporting_line":      "string | null",
+    "tools_and_tech":              ["string", "..."],
+    "measurable_responsibilities": ["string", "..."],
+    "hiring_process":              "string | null",
+    "experience_required":         "string | null",
+    "language_requirements":       "string | null"
+  },
+  "boilerplate_phrases": ["string", "..."],
+  "summary": "string"
+}
+```
+
+### Rules
+
+| Rule | Detail |
+|---|---|
+| Quotes are verbatim | Every string in `facts` (except `remote_policy.value`) and every `boilerplate_phrases` item is copied **word for word** from `description_text`, 3 to 200 characters, original language. |
+| Missing information | If the posting does not state a fact: `null` for single values, `[]` for lists, `"not_stated"` for `remote_policy.value` (with `quote: null`). |
+| Never invent | The LLM must not guess salary, team size, reporting line, years of experience, tools or remote policy. "Competitive salary" is **not** a salary: it is boilerplate. |
+| `remote_policy.value` | Only `remote`, `hybrid`, `onsite`, `not_stated`. Any value other than `not_stated` needs a quote. |
+| List limits | `tools_and_tech` up to 10 items, `measurable_responsibilities` up to 5, `boilerplate_phrases` up to 5. |
+| `measurable_responsibilities` | Only responsibilities with a concrete object, number or scope (for example "own the checkout funnel for 2M monthly users"), not "drive the product vision". |
+| `boilerplate_phrases` | Generic phrases that could appear in any posting ("fast-paced environment", "passionate team player", "competitive salary"). |
+| `summary` | English, one sentence, 8 to 30 words, says what the job concretely is. No praise and no advice. |
+
+### Validation by code (after the call)
+
+| Code | When | What happens |
+|---|---|---|
+| `LLM_INVALID_JSON` | response is not parseable JSON | retry once, then reject |
+| `LLM_MISSING_FIELD` | a required key is missing | retry once, then reject |
+| `LLM_INVALID_VALUE` | wrong type, value not in the allowed list, too many items, length out of range | retry once, then reject |
+| `LLM_QUOTE_NOT_IN_SOURCE` | a quote does not occur in `description_text` (compared after collapsing whitespace, ignoring case) | reject, no retry (it is an invented fact) |
+| `LLM_API_ERROR` | timeout, 429 or 5xx from OpenAI after 3 attempts | reject the record, continue with the next one |
+
+Rejected LLM output is saved as evidence and is never sent to the destination.
+
+**Example LLM response:** [examples/llm_response.json](examples/llm_response.json) (written by hand on Day 1 to show the shape; replaced by a generated result on Day 3).
+
+---
+
+## 3. Output contract
+
+**Destination system:** Google Sheets API v4, one spreadsheet (`GOOGLE_SHEET_ID`), tab `jobs`.
+**Request:** `spreadsheets.values.append` (via `gspread`, `value_input_option="RAW"`), one row per accepted job.
+**Authentication:** Google service account, JSON key file path in `GOOGLE_SERVICE_ACCOUNT_FILE`; the sheet is shared with the service account's email as Editor.
+**Safe mock:** `DESTINATION=mock` appends the same row to `output/mock_sheet.csv` instead.
+
+### Row (column order is fixed; row 1 holds these headers)
+
+| # | Column | Type | Allowed values / rule | Set by |
+|---|---|---|---|---|
+| A | `job_id` | string | = source `slug`, unique in the sheet | code |
+| B | `run_date` | string | `YYYY-MM-DD` (date of the run, Europe/Berlin) | code |
+| C | `posted_date` | string | `YYYY-MM-DD` from `created_at` | code |
+| D | `company` | string | = source `company_name` | code |
+| E | `title` | string | = source `title` | code |
+| F | `location` | string | = source `location`, may be empty | code |
+| G | `url` | string | = source `url` (keeps the link back to Arbeitnow) | code |
+| H | `label` | string | `read`, `skim` or `skip` | code |
+| I | `specificity_score` | integer | 0 to 100 | code |
+| J | `facts_found` | integer | 0 to 8 | code |
+| K | `salary` | string | verified quote or empty | LLM, verified by code |
+| L | `remote_policy` | string | `remote`, `hybrid`, `onsite`, `not_stated` | LLM, verified by code |
+| M | `boilerplate_count` | integer | 0 to 5 | code |
+| N | `top_boilerplate` | string | up to 3 verified phrases joined with ` \| ` | LLM, verified by code |
+| O | `summary` | string | 8 to 30 words | LLM |
+| P | `model` | string | model name used | code |
+| Q | `evidence_ref` | string | `runs/{run_id}/{job_id}.json` | code |
+
+### How code computes the score (deterministic)
+
+A fact counts as **found** if it is not `null` / not `"not_stated"`, or, for lists, has at least 1 item (`tools_and_tech`) or 2 items (`measurable_responsibilities`).
+
+- `facts_found` = number of the 8 facts found
+- `specificity_score` = `round(100 * facts_found / 8)`
+- `label` = `read` if score ≥ 50, `skim` if 25 to 49, `skip` if under 25
+
+The thresholds are starting values. They are checked against hand labels on Day 4 (see [docs/success-criteria.md](docs/success-criteria.md)).
+
+### Example valid row
+
+```json
+{
+  "job_id": "senior-product-manager-london-139103",
+  "run_date": "2026-12-14",
+  "posted_date": "2026-12-14",
+  "company": "Numan",
+  "title": "Senior Product Manager",
+  "location": "London",
+  "url": "https://www.arbeitnow.co.uk/jobs/companies/numan/senior-product-manager-london-139103",
+  "label": "read",
+  "specificity_score": 50,
+  "facts_found": 4,
+  "salary": "",
+  "remote_policy": "hybrid",
+  "boilerplate_count": 5,
+  "top_boilerplate": "cutting-edge platform | thrive in ambiguity | bias towards action rather than perfection",
+  "summary": "Senior product manager owning one product area at a London digital health company, hybrid three days a week, reporting to the VP Product.",
+  "model": "gpt-5.5",
+  "evidence_ref": "runs/2026-12-14T09-00-00/senior-product-manager-london-139103.json"
+}
+```
+
+(Computed by hand from [examples/llm_response.json](examples/llm_response.json); Day 3 replaces it with a real run.)
+
+### Example rejected row
+
+```json
+{"job_id": "senior-product-manager-london-139103", "label": "maybe", "specificity_score": 120, "salary": "£80k-£95k"}
+```
+
+Rejected with `OUTPUT_INVALID_ROW`: required columns missing, `label` not in the allowed list, score over 100, and `salary` is not a quote from the posting.
+
+**Destination failure codes**
+
+| Code | When | What happens |
+|---|---|---|
+| `OUTPUT_INVALID_ROW` | the row breaks a rule above | not sent; saved as evidence |
+| `DEST_AUTH_ERROR` | 401 / 403 (key file missing, sheet not shared) | stop the run with a clear message, no retry |
+| `DEST_API_ERROR` | 429 or 5xx after 3 attempts (wait 1 s, 2 s, 4 s) | record stays unsent; logged; the next run will try it again because it is not in the sheet |
+
+### Traceability
+
+- `job_id` and `url` in each row link it to the source posting.
+- `evidence_ref` points to `runs/{run_id}/{job_id}.json`, which holds: the source record, the exact LLM input, the raw LLM response, the validation result, the row sent, and the Sheets API response (`updatedRange`).
+- `runs/{run_id}/summary.json` counts fetched, filtered, rejected (by code), sent and duplicate records.

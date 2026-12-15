@@ -1,0 +1,22 @@
+{
+  "_note": "Expected row for examples/input_valid.json + examples/llm_response.json. Written on Day 1; Day 3 adds the real Sheets API response.",
+  "row": {
+    "job_id": "senior-product-manager-london-139103",
+    "run_date": "2026-12-14",
+    "posted_date": "2026-12-14",
+    "company": "Numan",
+    "title": "Senior Product Manager",
+    "location": "London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/numan/senior-product-manager-london-139103",
+    "label": "read",
+    "specificity_score": 50,
+    "facts_found": 4,
+    "salary": "",
+    "remote_policy": "hybrid",
+    "boilerplate_count": 5,
+    "top_boilerplate": "cutting-edge platform | thrive in ambiguity | bias towards action rather than perfection",
+    "summary": "Senior product manager owning one product area at a London digital health company, hybrid three days a week, reporting to the VP Product.",
+    "model": "gpt-5.5",
+    "evidence_ref": "runs/2026-12-14T09-00-00/senior-product-manager-london-139103.json"
+  }
+}

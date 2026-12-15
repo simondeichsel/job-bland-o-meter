@@ -1,0 +1,132 @@
+# agents.md: instructions for coding agents
+
+Read this file completely before you change anything. [contracts.md](contracts.md) is the source of truth for every data shape. If a task conflicts with this file or the contracts, stop and ask.
+
+## 1. Project purpose
+
+**Job Bland-o-Meter** fetches job postings from the Arbeitnow API, uses **one** LLM call per posting to extract verifiable facts and boilerplate phrases, validates the result, and appends one row per posting to a Google Sheet labelled `read / skim / skip`. It saves a job seeker from reading postings that say nothing concrete.
+
+This is an **integration**, not an agent. The program follows a fixed pipeline. The LLM is one step inside it and does not decide what happens next.
+
+## 2. Active scope
+
+| Day | Work | Status |
+|---|---|---|
+| 1 | Contracts, agents.md, success criteria, system flow | done |
+| 2 | Repo setup, `source_client.py`, `input_validation.py`, `sheets_client.py` + mock destination, tests without the LLM | **next** |
+| 3 | `llm_transform.py` (prompt + call), `output_validation.py`, one end-to-end run | |
+| 4 | Failure-case tests, logs, evidence, threshold check against 20 hand-labelled postings | |
+| 5 | Clean-environment run, README, presentation | |
+
+Only work on the current day's row unless I say otherwise. Update the status column when a day's work is done.
+
+## 3. System contracts (summary)
+
+Full detail: [contracts.md](contracts.md). Flow and trust boundaries: [docs/system-flow.md](docs/system-flow.md).
+
+- **Input:** Arbeitnow job record. Required: `slug`, `company_name`, `title`, `description` (≥ 300 chars after HTML removal), `url` (https), `created_at` (int). Optional: `remote`, `location`, `tags`, `job_types`.
+- **LLM:** receives only `title`, `company_name`, `description_text`. Returns `facts` (8 keys), `boilerplate_phrases`, `summary`. Every quote must occur word for word in `description_text`. Unknown facts are `null` / `[]` / `"not_stated"`.
+- **Output:** one row with 17 fixed columns in tab `jobs`. `job_id` is unique.
+- **Error codes:** `INPUT_MISSING_FIELD`, `INPUT_INVALID_TYPE`, `INPUT_TOO_SHORT`, `DUPLICATE_SOURCE_RECORD`, `SOURCE_API_ERROR`, `LLM_INVALID_JSON`, `LLM_MISSING_FIELD`, `LLM_INVALID_VALUE`, `LLM_QUOTE_NOT_IN_SOURCE`, `LLM_API_ERROR`, `OUTPUT_INVALID_ROW`, `DEST_AUTH_ERROR`, `DEST_API_ERROR`. Use exactly these names.
+
+### Division of work: code vs. LLM
+
+| Deterministic code does | The LLM does |
+|---|---|
+| IDs, URLs, dates, company, title, location: copied from the source | Find concrete facts and quote them |
+| HTML removal, keyword filter, duplicate check | Find boilerplate phrases and quote them |
+| Quote verification, `facts_found`, `specificity_score`, `label` | Write a one-sentence English summary |
+| Retries, writing to Sheets, evidence files | |
+
+Never let the LLM produce a field that code can compute or copy.
+
+## 4. Repository map
+
+```
+job-bland-o-meter/
+├── agents.md              ← this file
+├── CLAUDE.md              ← points Claude Code to this file
+├── README.md              ← purpose, setup, run, file map
+├── contracts.md           ← input, LLM and output contracts (source of truth)
+├── docs/
+│   ├── system-flow.md     ← diagram + trust boundaries
+│   └── success-criteria.md
+├── examples/
+│   ├── input_valid.json   ← real Arbeitnow record
+│   ├── input_invalid.json ← 3 invalid records with expected error codes
+│   ├── llm_response.json  ← expected LLM shape (quotes verified)
+│   └── output_record.json ← expected sheet row
+├── src/                   ← (Day 2+)
+│   ├── source_client.py   ← Arbeitnow fetch, pagination, retry; --from-file
+│   ├── input_validation.py
+│   ├── llm_transform.py   ← prompt + OpenAI call, nothing else
+│   ├── output_validation.py ← LLM output check, quote check, row check
+│   ├── scoring.py         ← facts_found, specificity_score, label
+│   ├── sheets_client.py   ← gspread client + mock CSV client, same interface
+│   ├── evidence.py        ← writes runs/{run_id}/...
+│   └── integration.py     ← CLI entry point; wires the steps together
+├── tests/                 ← pytest; never call real APIs (use fakes / mock)
+├── evidence/              ← curated run evidence for submission (committed)
+├── runs/                  ← every run's evidence (gitignored)
+├── output/                ← mock sheet (gitignored)
+├── requirements.txt
+└── .env.example
+```
+
+## 5. Commands
+
+```bash
+# setup (once)
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env            # then fill in values
+
+# run
+python -m src.integration --dry-run                 # fetch + validate + LLM, no write
+python -m src.integration                           # full run, destination from .env
+python -m src.integration --from-file examples/input_valid.json   # offline source
+DESTINATION=mock python -m src.integration          # write to output/mock_sheet.csv
+
+# test
+pytest -q
+```
+
+## 6. Definition of done
+
+A task is done only when all of these are true:
+
+1. The behaviour matches [contracts.md](contracts.md) field for field.
+2. `pytest -q` passes, and new behaviour has at least one test, including its failure path.
+3. Tests make no real network calls (Arbeitnow, OpenAI, Google are faked or mocked).
+4. Each rejection uses one of the error codes above, with a message that says which record and which field.
+5. Nothing invalid can reach `sheets_client.append_row`: validation runs right before it.
+6. The README commands still work.
+
+Project-level done: all criteria in [docs/success-criteria.md](docs/success-criteria.md) are met.
+
+## 7. Secrets
+
+- All secrets are in `.env` (gitignored): `OPENAI_API_KEY`, `GOOGLE_SERVICE_ACCOUNT_FILE` (path to the key file), `GOOGLE_SHEET_ID`.
+- Never print, log, or save secrets in `runs/`, `evidence/`, test output or error messages.
+- The service account key file lives **outside** the repository (e.g. `~/.config/job-bland-o-meter/sa.json`).
+- `.env.example` lists the variable names with placeholder values only.
+- If you find a secret in a tracked file, stop and tell me. Do not commit it.
+
+## 8. Rules for changing files
+
+- Keep the module boundaries from the repository map. One module = one responsibility.
+- Plain Python 3.11+, small functions, type hints, standard library first. Allowed dependencies: `openai`, `python-dotenv`, `requests`, `beautifulsoup4`, `gspread`, `google-auth`, `pytest`. **Ask before adding any other dependency.**
+- Don't change [contracts.md](contracts.md) without asking me. If the implementation shows that a contract is wrong, propose the change.
+- Don't edit files in `examples/` except to replace the Day 1 examples with real generated results (Day 3).
+- Don't touch anything outside this project folder.
+- Do not commit or push unless I ask.
+- Every prompt sent to the LLM lives in `llm_transform.py` as one named constant, so it can be reviewed in one place.
+
+## 9. Out of scope (don't build these)
+
+- Agents, agent loops, tool calling by the LLM, MCP, RAG, embeddings search, LangChain or similar frameworks.
+- More than one LLM transformation per posting.
+- Other sources (LinkedIn, Indeed, scraping) or other destinations (Slack, email, Notion).
+- CV matching, "fit" ranking, auto-apply, contacting companies.
+- Web UI, scheduler, notifications, database, multi-user support.
+- Letting the LLM compute scores, labels, dates or IDs.

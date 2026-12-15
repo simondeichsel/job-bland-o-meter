@@ -1,0 +1,20 @@
+{
+  "facts": {
+    "salary": null,
+    "remote_policy": {"value": "hybrid", "quote": "Hybrid – 3 days a week"},
+    "team_or_reporting_line": "Reporting to VP, Product",
+    "tools_and_tech": [],
+    "measurable_responsibilities": [],
+    "hiring_process": "We aim to go from application to offer in 3–4 weeks",
+    "experience_required": "5+ years of product management experience",
+    "language_requirements": null
+  },
+  "boilerplate_phrases": [
+    "cutting-edge platform",
+    "thrive in ambiguity",
+    "bias towards action rather than perfection",
+    "Genuine customer obsession",
+    "relentless focus on outcomes over outputs"
+  ],
+  "summary": "Senior product manager owning one product area at a London digital health company, hybrid three days a week, reporting to the VP Product."
+}
