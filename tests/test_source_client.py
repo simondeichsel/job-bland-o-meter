@@ -49,7 +49,7 @@ def test_fetch_jobs_reads_several_pages_and_limits_pages():
     session = FakeSession(FakeResponse(200, {"data": [JOB]}), FakeResponse(200, {"data": [JOB]}))
     assert len(fetch_jobs(2, session=session, sleep=NO_SLEEP)) == 2
     with pytest.raises(ValueError):
-        fetch_jobs(4)
+        fetch_jobs(11)
 
 
 def test_load_from_file_accepts_record_list_and_api_body(tmp_path):
@@ -67,7 +67,7 @@ def test_filter_matches_whole_words_and_keeps_newest():
         {"title": "Paint sales", "created_at": 9},  # contains "ai" but not as a word
         {"title": "SAP Consultant", "created_at": 2},
     ]
-    kept = filter_by_keywords(records, ["product", "ai", "consultant"], max_jobs=2)
+    kept = filter_by_keywords(records, ["product", "ai", "consultant"], max_jobs=2, location_rule=None)
     assert [r["title"] for r in kept] == ["AI Engineer", "SAP Consultant"]
 
 
@@ -78,18 +78,45 @@ def test_filter_rejects_bad_limits():
         filter_by_keywords([], [" "], max_jobs=5)
 
 
-def test_default_keywords_match_phrases_not_parts_of_words():
+def test_defaults_keep_product_management_roles_in_germany_or_remote():
     from src.source_client import DEFAULT_KEYWORDS
 
-    titles = [
-        "Senior Product Manager (m/w/d)",
-        "Product Owner – Payments",
-        "SAP HCM Consultant Payroll",
-        "Head of Consulting",
-        "AI Engineer",                  # no longer kept
-        "Senior Data Analyst, Product",  # "product" alone is not a keyword any more
-        "Consultants Network Lead",      # plural is not the whole word "consultant"
+    keep = [
+        ("Senior Product Manager (m/w/d)", "Berlin"),
+        ("Product Owner – Payments", "Berlin, Germany"),
+        ("Head of Product", "EU Remote | Berlin"),
+        ("Director of Product, Growth", "Berlin"),
+        ("Product Director", "Berlin"),
+        ("VP Product", "Berlin"),
+        ("VP of Product", "Berlin"),
+        ("VP, Product & Design", "Berlin"),
+        ("Senior VP Product", "Berlin"),
+        ("SVP - Product", "Berlin"),
+        ("Chief Product Officer (CPO)", "Berlin"),
+        ("CPO", "Berlin HQ"),
+        ("Group Product Manager", "Berlin"),
+        ("Head of Product Management", "Berlin"),
+        ("Product Lead – Consumer Apps", "Berlin"),
+        ("Produktmanagerin Mobilität", "Berlin"),
+        ("Leitung Produktmanagement (m/w/d)", "Berlin"),
     ]
-    records = [{"title": t, "created_at": i} for i, t in enumerate(titles)]
-    kept = {r["title"] for r in filter_by_keywords(records, DEFAULT_KEYWORDS, max_jobs=10)}
-    assert kept == set(titles[:4])
+    drop = [
+        ("Senior Product Designer", "Berlin"),          # design, not product management
+        ("Senior Product Engineer", "Berlin"),
+        ("Senior Data Analyst, Product", "Berlin"),
+        ("Product Marketing Manager", "Berlin"),        # marketing
+        ("Talent Acquisition Manager, Engineering, Product & Delivery", "Berlin"),
+        ("Production Planner", "Berlin"),
+        ("Senior Product Manager", "London"),           # not Germany, not remote
+    ]
+    records = [{"title": t, "location": loc, "created_at": i} for i, (t, loc) in enumerate(keep + drop)]
+    kept = {r["title"] for r in filter_by_keywords(records, DEFAULT_KEYWORDS, 50)}
+    assert kept == {t for t, _ in keep}
+
+
+def test_fetch_jobs_pauses_between_pages_and_stops_at_an_empty_page():
+    waits = []
+    session = FakeSession(FakeResponse(200, {"data": [JOB]}), FakeResponse(200, {"data": [JOB]}), FakeResponse(200, {"data": []}))
+    records = fetch_jobs(10, session=session, sleep=waits.append)
+    assert len(records) == 2 and len(session.calls) == 3
+    assert waits == [2, 2]

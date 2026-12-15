@@ -59,6 +59,7 @@ job-bland-o-meter/
 ├── src/
 │   ├── errors.py          ← IntegrationError: the only exception type, codes from contracts.md
 │   ├── retry.py           ← shared retry helper (1 s, 2 s waits; 3 attempts)
+│   ├── locations.py       ← location rule: Germany (country, states, cities) or remote
 │   ├── source_client.py   ← Arbeitnow fetch, pagination, retry; --from-file
 │   ├── input_validation.py
 │   ├── llm_transform.py   ← prompt + OpenAI call, nothing else
@@ -68,7 +69,8 @@ job-bland-o-meter/
 │   ├── evidence.py        ← writes runs/{run_id}/...
 │   └── integration.py     ← CLI entry point; wires the steps together
 ├── scripts/
-│   └── check_connections.py ← Day 2: tests source + Sheets without the LLM
+│   ├── check_connections.py ← Day 2: tests source + Sheets without the LLM
+│   └── raw_preview.py     ← Day 2: filtered jobs to a test tab, no LLM
 ├── tests/                 ← pytest; never call real APIs (fakes in tests/fakes.py)
 ├── evidence/              ← curated run evidence for submission (committed)
 ├── runs/                  ← every run's evidence (gitignored)

@@ -25,11 +25,11 @@ The LLM never produces IDs, URLs, dates, scores, labels or numbers that it did n
 
 **Source system:** Arbeitnow public job board API (free, no key).
 **Request:** `GET https://www.arbeitnow.com/api/job-board-api?page={n}`, JSON response.
-`{"data": [job, ...], "links": {...}, "meta": {...}}`, 300 jobs per page. We read at most `MAX_PAGES` pages (default 1).
+`{"data": [job, ...], "links": {...}, "meta": {...}}`, 300 jobs per page, newest first; 10 pages cover about one week. We pause 2 s between pages because Arbeitnow rate-limits faster paging. Pages overlap (new jobs push older ones to the next page), so duplicates inside one fetch are normal and removed by validation.
 **Offline source (for tests):** a JSON file with a list of job records of the same shape (`--from-file`).
 
-**Run parameters** (CLI): `--keywords` (default `product manager,product owner,consultant,consulting`), `--max-jobs` (default 20, max 50), `--pages` (default 1, max 3).
-Code keeps a job if one of the keywords appears in the title as a whole word or phrase (case is ignored; `product manager` matches "Senior Product Manager" but `consultant` does not match "Consultants"), then keeps the newest `max-jobs`.
+**Run parameters** (CLI): `--keywords` (default: the product management titles in `DEFAULT_KEYWORDS` in [src/source_client.py](src/source_client.py), e.g. `product manager`, `product owner`, `head of product`, `director of product`, `vp product`, `chief product officer`, `cpo`, `produktmanager`), `--location-rule` (default `germany_or_remote`, or `any`), `--max-jobs` (default 20, max 50), `--pages` (default 10, max 10).
+Code keeps a job if (1) one of the keywords appears in the title as whole words, in order (case ignored; between the words any separator and an optional "of" are allowed, so `vp product` matches "VP of Product" and "Senior VP, Product"; "Product Designer" and "Product Engineer" do not match) **and** (2) the job is in Germany or remote, decided by code in [src/locations.py](src/locations.py): the `location` text names Germany, a federal state or a larger German city (English or German spelling, e.g. "Munich, Bavaria", "Köln", "Deutschland"), **or** the `remote` flag is true, **or** the location or title says remote / home office. Known limits: small towns written without state or country (e.g. "Zusmarshausen") are missed; a remote job may be limited to another country (the LLM quotes the remote policy, Day 3). Then it keeps the newest `max-jobs`. Measured on 2026-12-15: 10 pages = 2,465 valid jobs; 838 pass the location rule (621 Germany, 156 remote, 61 both).
 
 ### Job record
 
