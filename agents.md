@@ -13,8 +13,8 @@ This is an **integration**, not an agent. The program follows a fixed pipeline. 
 | Day | Work | Status |
 |---|---|---|
 | 1 | Contracts, agents.md, success criteria, system flow | done |
-| 2 | Repo setup, `source_client.py`, `input_validation.py`, `sheets_client.py` + mock destination, tests without the LLM | **next** |
-| 3 | `llm_transform.py` (prompt + call), `output_validation.py`, one end-to-end run | |
+| 2 | Repo setup, `source_client.py`, `input_validation.py`, `sheets_client.py` + mock destination, tests without the LLM | done |
+| 3 | `llm_transform.py` (prompt + call), LLM-response check in `output_validation.py`, `scoring.py`, `integration.py`, one end-to-end run | **next** |
 | 4 | Failure-case tests, logs, evidence, threshold check against 20 hand-labelled postings | |
 | 5 | Clean-environment run, README, presentation | |
 
@@ -27,7 +27,7 @@ Full detail: [contracts.md](contracts.md). Flow and trust boundaries: [docs/syst
 - **Input:** Arbeitnow job record. Required: `slug`, `company_name`, `title`, `description` (≥ 300 chars after HTML removal), `url` (https), `created_at` (int). Optional: `remote`, `location`, `tags`, `job_types`.
 - **LLM:** receives only `title`, `company_name`, `description_text`. Returns `facts` (8 keys), `boilerplate_phrases`, `summary`. Every quote must occur word for word in `description_text`. Unknown facts are `null` / `[]` / `"not_stated"`.
 - **Output:** one row with 17 fixed columns in tab `jobs`. `job_id` is unique.
-- **Error codes:** `INPUT_MISSING_FIELD`, `INPUT_INVALID_TYPE`, `INPUT_TOO_SHORT`, `DUPLICATE_SOURCE_RECORD`, `SOURCE_API_ERROR`, `LLM_INVALID_JSON`, `LLM_MISSING_FIELD`, `LLM_INVALID_VALUE`, `LLM_QUOTE_NOT_IN_SOURCE`, `LLM_API_ERROR`, `OUTPUT_INVALID_ROW`, `DEST_AUTH_ERROR`, `DEST_API_ERROR`. Use exactly these names.
+- **Error codes:** `INPUT_MISSING_FIELD`, `INPUT_INVALID_TYPE`, `INPUT_INVALID_VALUE`, `INPUT_TOO_SHORT`, `DUPLICATE_SOURCE_RECORD`, `SOURCE_API_ERROR`, `LLM_INVALID_JSON`, `LLM_MISSING_FIELD`, `LLM_INVALID_VALUE`, `LLM_QUOTE_NOT_IN_SOURCE`, `LLM_API_ERROR`, `OUTPUT_INVALID_ROW`, `DEST_AUTH_ERROR`, `DEST_API_ERROR`. Use exactly these names.
 
 ### Division of work: code vs. LLM
 
@@ -56,19 +56,24 @@ job-bland-o-meter/
 │   ├── input_invalid.json ← 3 invalid records with expected error codes
 │   ├── llm_response.json  ← expected LLM shape (quotes verified)
 │   └── output_record.json ← expected sheet row
-├── src/                   ← (Day 2+)
+├── src/
+│   ├── errors.py          ← IntegrationError: the only exception type, codes from contracts.md
+│   ├── retry.py           ← shared retry helper (1 s, 2 s waits; 3 attempts)
 │   ├── source_client.py   ← Arbeitnow fetch, pagination, retry; --from-file
 │   ├── input_validation.py
 │   ├── llm_transform.py   ← prompt + OpenAI call, nothing else
-│   ├── output_validation.py ← LLM output check, quote check, row check
+│   ├── output_validation.py ← row check (Day 2); LLM output + quote check (Day 3)
 │   ├── scoring.py         ← facts_found, specificity_score, label
 │   ├── sheets_client.py   ← gspread client + mock CSV client, same interface
 │   ├── evidence.py        ← writes runs/{run_id}/...
 │   └── integration.py     ← CLI entry point; wires the steps together
-├── tests/                 ← pytest; never call real APIs (use fakes / mock)
+├── scripts/
+│   └── check_connections.py ← Day 2: tests source + Sheets without the LLM
+├── tests/                 ← pytest; never call real APIs (fakes in tests/fakes.py)
 ├── evidence/              ← curated run evidence for submission (committed)
 ├── runs/                  ← every run's evidence (gitignored)
 ├── output/                ← mock sheet (gitignored)
+├── pytest.ini
 ├── requirements.txt
 └── .env.example
 ```
@@ -89,6 +94,7 @@ DESTINATION=mock python -m src.integration          # write to output/mock_sheet
 
 # test
 pytest -q
+python -m scripts.check_connections               # real connections, no LLM
 ```
 
 ## 6. Definition of done

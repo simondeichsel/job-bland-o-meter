@@ -1,0 +1,15 @@
+Connection check 2026-12-15T12:14:53+01:00 (no LLM involved)
+
+== 1. Source: Arbeitnow API ==
+fetched 300 records | valid 299 | rejected 1
+  INPUT_TOO_SHORT: 1
+  e.g. [INPUT_TOO_SHORT] job staff-product-designer-berlin-251395, field 'description': description has 85 characters after HTML removal, needs at least 300
+OK source connection works
+
+== 2. Destination: Google Sheets API ==
+OK tab 'jobs' opened, header row matches the 17 contract columns
+OK tab 'jobs' currently holds 0 job_id(s)
+OK wrote test row to connection_test!A1:C1
+OK read the test row back, it matches
+
+RESULT source=OK destination=OK

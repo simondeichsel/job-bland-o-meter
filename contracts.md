@@ -28,8 +28,8 @@ The LLM never produces IDs, URLs, dates, scores, labels or numbers that it did n
 `{"data": [job, ...], "links": {...}, "meta": {...}}`, 300 jobs per page. We read at most `MAX_PAGES` pages (default 1).
 **Offline source (for tests):** a JSON file with a list of job records of the same shape (`--from-file`).
 
-**Run parameters** (CLI): `--keywords` (default `product,consult,ai`), `--max-jobs` (default 20, max 50), `--pages` (default 1, max 3).
-Code keeps a job if one of the keywords appears in the title as a whole word (case is ignored), then keeps the newest `max-jobs`.
+**Run parameters** (CLI): `--keywords` (default `product manager,product owner,consultant,consulting`), `--max-jobs` (default 20, max 50), `--pages` (default 1, max 3).
+Code keeps a job if one of the keywords appears in the title as a whole word or phrase (case is ignored; `product manager` matches "Senior Product Manager" but `consultant` does not match "Consultants"), then keeps the newest `max-jobs`.
 
 ### Job record
 
@@ -54,6 +54,7 @@ Postings can be in English, German, French or other languages. That is valid inp
 |---|---|
 | `INPUT_MISSING_FIELD` | a required field is missing or `null` |
 | `INPUT_INVALID_TYPE` | a field has the wrong type (for example `created_at: "2026-12-14"`) |
+| `INPUT_INVALID_VALUE` | right type, but the value breaks a rule: `url` not `https://`, `created_at` more than 1 day in the future |
 | `INPUT_TOO_SHORT` | description under 300 characters after HTML removal |
 | `DUPLICATE_SOURCE_RECORD` | `job_id` is already in the sheet, or appears twice in the same batch |
 | `SOURCE_API_ERROR` | Arbeitnow does not answer, or answers with a non-200 status or invalid JSON, after 3 attempts |

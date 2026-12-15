@@ -1,0 +1,10 @@
+# First connection check run, 2026-12-15T12:14:37+01:00, before the 'connection_test' tab existed.
+# Shows a destination failure reported with a contract error code instead of a crash.
+# (The script now creates the test tab itself; the 'jobs' tab is never created automatically.)
+
+== 2. Destination: Google Sheets API ==
+OK tab 'jobs' opened, header row matches the 17 contract columns
+OK tab 'jobs' currently holds 0 job_id(s)
+FAIL [DEST_API_ERROR] the sheet has no tab named 'connection_test'
+
+RESULT source=OK destination=FAIL
