@@ -46,7 +46,7 @@ cp .env.example .env
 
 **3. Check that it works**
 ```bash
-pytest -q                              # 50 offline tests, no API is called
+pytest -q                              # offline tests, no API is called
 python -m scripts.check_connections    # real check of Arbeitnow + your sheet, without the LLM
 ```
 The check ends with `RESULT source=OK destination=OK`. It writes one test row to a separate `connection_test` tab, never to `jobs`.
