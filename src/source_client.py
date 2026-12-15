@@ -8,13 +8,15 @@ from __future__ import annotations
 import json
 import re
 import time
-from typing import Callable
+from contextlib import nullcontext
 from pathlib import Path
+from typing import Callable
 
 import requests
 
 from src.errors import IntegrationError
 from src.locations import germany_or_remote
+from src.records import ValidatedJob
 from src.retry import with_retries
 
 ARBEITNOW_URL = "https://www.arbeitnow.com/api/job-board-api"
@@ -48,7 +50,7 @@ def fetch_page(page: int, session: requests.Session | None = None, sleep=None) -
 
     Raises IntegrationError(SOURCE_API_ERROR) after 3 failed attempts, or at once for a 4xx error.
     """
-    http = session or requests.Session()
+    http = session if session is not None else requests
 
     def call() -> list[dict]:
         try:
@@ -87,13 +89,15 @@ def fetch_jobs(pages: int = DEFAULT_PAGES, session: requests.Session | None = No
         raise ValueError(f"pages must be between 1 and {MAX_PAGES}, got {pages}")
     pause = sleep or time.sleep
     records: list[dict] = []
-    for page in range(1, pages + 1):
-        if page > 1:
-            pause(PAGE_PAUSE_SECONDS)
-        data = fetch_page(page, session=session, sleep=sleep)
-        if not data:
-            break
-        records.extend(data)
+    # Only close sessions we created. Callers retain ownership of injected sessions.
+    with (requests.Session() if session is None else nullcontext(session)) as http:
+        for page in range(1, pages + 1):
+            if page > 1:
+                pause(PAGE_PAUSE_SECONDS)
+            data = fetch_page(page, session=http, sleep=sleep)
+            if not data:
+                break
+            records.extend(data)
     return records
 
 
@@ -116,11 +120,11 @@ def _keyword_regex(keyword: str) -> str:
 
 
 def filter_by_keywords(
-    records: list[dict],
+    records: list[ValidatedJob],
     keywords: list[str],
     max_jobs: int = 20,
-    location_rule: Callable[[dict], bool] | None = germany_or_remote,
-) -> list[dict]:
+    location_rule: Callable[[ValidatedJob], bool] | None = germany_or_remote,
+) -> list[ValidatedJob]:
     """Keep records whose title contains one of the keywords as a whole word or phrase (case ignored)
     and that pass `location_rule` (default: Germany or remote, see src/locations.py; None = any location).
 

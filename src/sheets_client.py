@@ -12,6 +12,7 @@ from typing import Protocol
 
 from src.errors import IntegrationError
 from src.output_validation import HEADERS, row_to_values, validate_row
+from src.records import SheetRow
 from src.retry import with_retries
 
 DEFAULT_TAB = "jobs"
@@ -21,7 +22,7 @@ MOCK_PATH = Path("output/mock_sheet.csv")
 class SheetClient(Protocol):
     def check_headers(self) -> None: ...
     def existing_job_ids(self) -> set[str]: ...
-    def append_row(self, row: dict) -> dict: ...
+    def append_row(self, row: SheetRow) -> dict: ...
 
 
 # --------------------------------------------------------------------------- mock
@@ -51,11 +52,11 @@ class MockSheetClient:
         with self.path.open(newline="", encoding="utf-8") as f:
             return {r["job_id"] for r in csv.DictReader(f) if r.get("job_id")}
 
-    def append_row(self, row: dict) -> dict:
-        validate_row(row)
+    def append_row(self, row: SheetRow) -> dict:
+        values = row_to_values(validate_row(row))
         self._ensure_file()
         with self.path.open("a", newline="", encoding="utf-8") as f:
-            csv.writer(f).writerow(row_to_values(row))
+            csv.writer(f).writerow(values)
         with self.path.open(newline="", encoding="utf-8") as f:
             line = sum(1 for _ in csv.reader(f))
         return {"destination": "mock", "updatedRange": f"mock_sheet!A{line}:Q{line}"}
@@ -108,6 +109,8 @@ class GoogleSheetClient:
                 if not create_tab:
                     raise
                 return cls(spreadsheet.add_worksheet(title=tab, rows=100, cols=5))
+        except PermissionError as exc:
+            raise _to_integration_error(exc, "opening the sheet") from exc
         except gspread.exceptions.SpreadsheetNotFound as exc:
             raise IntegrationError(
                 "DEST_AUTH_ERROR", "sheet not found: check GOOGLE_SHEET_ID and share the sheet with the service account"
@@ -119,9 +122,9 @@ class GoogleSheetClient:
         except ValueError as exc:  # broken key file
             raise IntegrationError("DEST_AUTH_ERROR", f"service account key file is not valid: {exc}") from exc
 
-    def _call(self, what: str, fn):
+    def _call(self, what: str, fn, *, recover=None):
         try:
-            return with_retries(fn, _is_retryable, **self._retry_kwargs)
+            return with_retries(fn, _is_retryable, recover=recover, **self._retry_kwargs)
         except IntegrationError:
             raise
         except Exception as exc:  # noqa: BLE001 - mapped to a contract code below
@@ -138,11 +141,26 @@ class GoogleSheetClient:
         column = self._call("reading the job_id column", lambda: self.ws.col_values(1))
         return {v for v in column[1:] if v}
 
-    def append_row(self, row: dict) -> dict:
-        validate_row(row)
-        values = row_to_values(row)
-        response = self._call("appending a row", lambda: self.ws.append_row(values, value_input_option="RAW"))
-        updated = (response or {}).get("updates", {}).get("updatedRange", "")
+    def _find_written_row(self, job_id: str, values: list) -> str | None:
+        """After an ambiguous write, verify the entire row before reporting success."""
+        column = self._call("checking the job_id after a failed append", lambda: self.ws.col_values(1))
+        if job_id not in column[1:]:
+            return None
+        number = column.index(job_id, 1) + 1
+        saved = self._call("checking the saved row", lambda: self.ws.row_values(number))
+        # Sheets reads numeric cells back as formatted strings.
+        if list(map(str, saved)) != list(map(str, values)):
+            raise IntegrationError("DUPLICATE_SOURCE_RECORD", "a different row already uses this ID", job_id, "job_id")
+        return f"{self.ws.title}!A{number}:Q{number}"
+
+    def append_row(self, row: SheetRow) -> dict:
+        values = row_to_values(validate_row(row))
+
+        def append() -> str:
+            response = self.ws.append_row(values, value_input_option="RAW")
+            return (response or {}).get("updates", {}).get("updatedRange", "")
+
+        updated = self._call("appending a row", append, recover=lambda: self._find_written_row(row["job_id"], values))
         return {"destination": "google_sheets", "updatedRange": updated}
 
     def append_test_row(self, values: list[str]) -> dict:
@@ -156,6 +174,8 @@ class GoogleSheetClient:
 
 def _to_integration_error(exc: Exception, what: str) -> IntegrationError:
     status = _status_of(exc)
+    if isinstance(exc, PermissionError):
+        return IntegrationError("DEST_AUTH_ERROR", f"access denied while {what}. Check key permissions and sheet sharing.")
     if status in (401, 403):
         return IntegrationError("DEST_AUTH_ERROR", f"Google refused access while {what} (HTTP {status}); is the sheet shared with the service account?")
     detail = f"HTTP {status}" if status else type(exc).__name__

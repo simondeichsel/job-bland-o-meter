@@ -62,6 +62,16 @@ def test_optional_fields_get_defaults():
     minimal = {k: VALID[k] for k in ("slug", "company_name", "title", "description", "url", "created_at")}
     record = validate_record(minimal, now=NOW)
     assert (record["remote"], record["location"], record["tags"], record["job_types"]) == (False, "", [], [])
+    record["tags"].append("added later")
+    assert validate_record(minimal, now=NOW)["tags"] == []
+
+
+@pytest.mark.parametrize("timestamp", [-10**15, -10**100])
+def test_out_of_range_timestamp_rejects_only_that_record(timestamp):
+    broken = {**VALID, "slug": "bad-time", "created_at": timestamp}
+    valid, rejected = validate_batch([broken, VALID], now=NOW)
+    assert [job["job_id"] for job in valid] == [VALID["slug"]]
+    assert [(e.code, e.job_id, e.field) for e in rejected] == [("INPUT_INVALID_VALUE", "bad-time", "created_at")]
 
 
 def test_non_dict_record_is_rejected():

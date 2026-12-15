@@ -18,6 +18,7 @@ from dotenv import load_dotenv
 from src.errors import IntegrationError
 from src.input_validation import validate_batch
 from src.locations import where
+from src.records import ValidatedJob
 from src.sheets_client import GoogleSheetClient
 from src.source_client import DEFAULT_KEYWORDS, DEFAULT_PAGES, MAX_PAGES, fetch_jobs, filter_by_keywords
 
@@ -25,7 +26,7 @@ TAB = "raw_preview"
 HEADERS = ["job_id", "posted_date", "company", "title", "location", "where", "remote", "tags", "description_chars", "url"]
 
 
-def to_values(record: dict) -> list:
+def to_values(record: ValidatedJob) -> list:
     return [
         record["job_id"],
         record["posted_date"],

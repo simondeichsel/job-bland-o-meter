@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 
 from src.errors import IntegrationError
+from src.records import ValidatedJob
 
 TIMEZONE = ZoneInfo("Europe/Berlin")
 MIN_DESCRIPTION_CHARS = 300
@@ -24,11 +25,11 @@ REQUIRED_FIELDS: dict[str, type] = {
     "url": str,
     "created_at": int,
 }
-OPTIONAL_FIELDS: dict[str, tuple[type, object]] = {
-    "remote": (bool, False),
-    "location": (str, ""),
-    "tags": (list, []),
-    "job_types": (list, []),
+OPTIONAL_FIELDS: dict[str, type] = {
+    "remote": bool,
+    "location": str,
+    "tags": list,
+    "job_types": list,
 }
 
 
@@ -45,7 +46,7 @@ def _has_type(value: object, expected: type) -> bool:
     return isinstance(value, expected)
 
 
-def validate_record(raw: object, now: float | None = None) -> dict:
+def validate_record(raw: object, now: float | None = None) -> ValidatedJob:
     """Return a clean record, or raise IntegrationError with the first rule that fails.
 
     Order: presence of required fields → types of all fields → values (https, date, length).
@@ -68,7 +69,7 @@ def validate_record(raw: object, now: float | None = None) -> dict:
                 job_id,
                 field,
             )
-    for field, (expected, _default) in OPTIONAL_FIELDS.items():
+    for field, expected in OPTIONAL_FIELDS.items():
         if field in raw and raw[field] is not None and not _has_type(raw[field], expected):
             raise IntegrationError(
                 "INPUT_INVALID_TYPE", f"expected {expected.__name__}, got {type(raw[field]).__name__}", job_id, field
@@ -82,6 +83,12 @@ def validate_record(raw: object, now: float | None = None) -> dict:
     now = time.time() if now is None else now
     if raw["created_at"] > now + FUTURE_TOLERANCE_SECONDS:
         raise IntegrationError("INPUT_INVALID_VALUE", "created_at is in the future", job_id, "created_at")
+    try:
+        posted_date = datetime.fromtimestamp(raw["created_at"], TIMEZONE).date().isoformat()
+    except (OverflowError, OSError, ValueError) as exc:
+        raise IntegrationError(
+            "INPUT_INVALID_VALUE", "timestamp is outside the supported date range", job_id, "created_at"
+        ) from exc
 
     text = html_to_text(raw["description"])
     if len(text) < MIN_DESCRIPTION_CHARS:
@@ -92,28 +99,30 @@ def validate_record(raw: object, now: float | None = None) -> dict:
             "description",
         )
 
-    optional = {f: raw[f] if raw.get(f) is not None else default for f, (_t, default) in OPTIONAL_FIELDS.items()}
     return {
         "job_id": raw["slug"].strip(),
         "company": raw["company_name"].strip(),
         "title": raw["title"].strip(),
         "url": raw["url"].strip(),
         "created_at": raw["created_at"],
-        "posted_date": datetime.fromtimestamp(raw["created_at"], TIMEZONE).date().isoformat(),
+        "posted_date": posted_date,
         "description_text": text,
-        **optional,
+        "remote": raw.get("remote") or False,
+        "location": raw.get("location") or "",
+        "tags": raw.get("tags") or [],
+        "job_types": raw.get("job_types") or [],
     }
 
 
 def validate_batch(
     raw_records: list, known_job_ids: set[str] | frozenset[str] = frozenset(), now: float | None = None
-) -> tuple[list[dict], list[IntegrationError]]:
+) -> tuple[list[ValidatedJob], list[IntegrationError]]:
     """Validate every record. Returns (valid, rejected).
 
     A record is a DUPLICATE_SOURCE_RECORD if its job_id is in `known_job_ids` (already in the sheet)
     or appeared earlier in the same batch.
     """
-    valid: list[dict] = []
+    valid: list[ValidatedJob] = []
     rejected: list[IntegrationError] = []
     seen: set[str] = set()
     for raw in raw_records:

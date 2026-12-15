@@ -1,9 +1,12 @@
 import json
+from pathlib import Path
+from unittest.mock import MagicMock
 
 import pytest
 
 from src.errors import IntegrationError
-from src.source_client import fetch_jobs, fetch_page, filter_by_keywords, load_from_file
+from src.input_validation import validate_batch
+from src.source_client import DEFAULT_KEYWORDS, fetch_jobs, fetch_page, filter_by_keywords, load_from_file
 from tests.fakes import CONNECTION_ERROR, NO_SLEEP, FakeResponse, FakeSession
 
 JOB = {"slug": "a", "title": "Product Manager", "created_at": 1}
@@ -52,6 +55,22 @@ def test_fetch_jobs_reads_several_pages_and_limits_pages():
         fetch_jobs(11)
 
 
+@pytest.mark.parametrize("status", [200, 404])
+def test_fetch_jobs_reuses_and_closes_its_session(monkeypatch, status):
+    session = FakeSession(FakeResponse(body={"data": [JOB]}), FakeResponse(status, {"data": []}))
+    factory = MagicMock()
+    factory.return_value.__enter__.return_value = session
+    monkeypatch.setattr("src.source_client.requests.Session", factory)
+    if status == 200:
+        assert fetch_jobs(2, sleep=NO_SLEEP) == [JOB]
+    else:
+        with pytest.raises(IntegrationError):
+            fetch_jobs(2, sleep=NO_SLEEP)
+    factory.assert_called_once_with()
+    factory.return_value.__exit__.assert_called_once()
+    assert len(session.calls) == 2
+
+
 def test_load_from_file_accepts_record_list_and_api_body(tmp_path):
     for content in (JOB, [JOB], {"data": [JOB]}):
         f = tmp_path / "in.json"
@@ -78,9 +97,15 @@ def test_filter_rejects_bad_limits():
         filter_by_keywords([], [" "], max_jobs=5)
 
 
-def test_defaults_keep_product_management_roles_in_germany_or_remote():
-    from src.source_client import DEFAULT_KEYWORDS
+def test_london_example_location_filter():
+    raw = load_from_file(Path(__file__).parent.parent / "examples" / "input_valid.json")
+    valid, rejected = validate_batch(raw, now=raw[0]["created_at"])
+    assert len(valid) == 1 and not rejected
+    assert filter_by_keywords(valid, DEFAULT_KEYWORDS) == []
+    assert filter_by_keywords(valid, DEFAULT_KEYWORDS, location_rule=None) == valid
 
+
+def test_defaults_keep_product_management_roles_in_germany_or_remote():
     keep = [
         ("Senior Product Manager (m/w/d)", "Berlin"),
         ("Product Owner – Payments", "Berlin, Germany"),

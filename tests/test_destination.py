@@ -1,11 +1,14 @@
 import csv
 import json
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
+import requests
 
 from src.errors import IntegrationError
-from src.output_validation import HEADERS, label_for, row_problems, validate_row
+from src.output_validation import HEADERS, row_problems, validate_row
+from src.scoring import label_for, score_for
 from src.sheets_client import GoogleSheetClient, MockSheetClient, make_client
 from tests.fakes import CONNECTION_ERROR, NO_SLEEP, FakeHTTPError, FakeWorksheet
 
@@ -41,6 +44,7 @@ def test_contract_rejected_example_is_rejected_for_the_documented_reasons():
         ({"summary": "Too short."}, "summary must have 8 to 30 words"),
         ({"url": "http://x.example"}, "url must start with https://"),
         ({"evidence_ref": "somewhere.json"}, "evidence_ref must be"),
+        ({"evidence_ref": f"runs/{ROW['job_id']}.json"}, "evidence_ref must be"),
         ({"boilerplate_count": 1}, "top_boilerplate has more phrases"),
         ({"extra": "x"}, "unknown columns: extra"),
     ],
@@ -51,6 +55,23 @@ def test_row_rules(change, problem):
 
 def test_label_thresholds():
     assert [label_for(s) for s in (100, 50, 49, 25, 24, 0)] == ["read", "read", "skim", "skim", "skip", "skip"]
+    assert [score_for(n) for n in range(9)] == [0, 12, 25, 38, 50, 62, 75, 88, 100]
+
+
+def test_leap_day_is_valid():
+    assert not row_problems({**ROW, "posted_date": "2024-02-29"})
+
+
+@pytest.mark.parametrize("field, value", [
+    ("label", []), ("remote_policy", {}), ("run_date", "2026-02-30"),
+    ("posted_date", "2025-02-29"), ("run_date", "20261214"), ("facts_found", 10**400),
+])
+def test_bad_field_rejected_without_contacting_sheets(field, value):
+    ws = FakeWorksheet(rows=[HEADERS])
+    with pytest.raises(IntegrationError) as err:
+        GoogleSheetClient(ws, sleep=NO_SLEEP).append_row({**ROW, field: value})
+    assert err.value.code == "OUTPUT_INVALID_ROW" and field in err.value.message
+    assert ws.append_calls == 0
 
 
 # --------------------------------------------------------------- mock destination
@@ -102,6 +123,47 @@ def test_google_client_retries_429_and_500_then_succeeds():
     assert ws.append_calls == 3 and len(ws.rows) == 2
 
 
+@pytest.mark.parametrize("failures", [0, 2])
+def test_lost_response_after_write_does_not_duplicate_row(failures):
+    class LostResponse(FakeWorksheet):
+        def append_row(self, values, value_input_option=None):
+            super().append_row(list(map(str, values)), value_input_option)
+            raise requests.Timeout("response lost")
+
+    ws = LostResponse(rows=[HEADERS], fail=[FakeHTTPError(503)] * failures)
+    result = GoogleSheetClient(ws, sleep=NO_SLEEP).append_row(ROW)
+    assert result["updatedRange"] == "jobs!A2:Q2"
+    assert ws.append_calls == failures + 1 and len(ws.rows) == 2
+
+
+def test_write_becomes_visible_during_backoff():
+    ws = FakeWorksheet(rows=[HEADERS], fail=[requests.Timeout()])
+
+    def finish_pending_write(_delay):
+        ws.rows.append([ROW[h] for h in HEADERS])
+
+    result = GoogleSheetClient(ws, sleep=finish_pending_write).append_row(ROW)
+    assert result["updatedRange"] == "jobs!A2:Q2"
+    assert ws.append_calls == 1 and len(ws.rows) == 2
+
+
+def test_failed_read_after_timeout_stops_writes():
+    ws = FakeWorksheet(rows=[HEADERS], fail=[requests.Timeout()])
+    ws.col_values = Mock(side_effect=FakeHTTPError(503))
+    with pytest.raises(IntegrationError) as err:
+        GoogleSheetClient(ws, sleep=NO_SLEEP).append_row(ROW)
+    assert err.value.code == "DEST_API_ERROR"
+    assert ws.append_calls == 1 and ws.col_values.call_count == 3
+
+
+def test_retry_detects_conflicting_job_id():
+    ws = FakeWorksheet(rows=[HEADERS, [ROW["job_id"], "old run"]], fail=[requests.Timeout()])
+    with pytest.raises(IntegrationError) as err:
+        GoogleSheetClient(ws, sleep=NO_SLEEP).append_row(ROW)
+    assert err.value.code == "DUPLICATE_SOURCE_RECORD"
+    assert ws.append_calls == 1
+
+
 def test_google_client_gives_up_with_dest_api_error():
     ws = FakeWorksheet(rows=[HEADERS], fail=[FakeHTTPError(503), CONNECTION_ERROR, FakeHTTPError(503)])
     with pytest.raises(IntegrationError) as err:
@@ -137,6 +199,20 @@ def test_from_env_without_key_file_is_an_auth_error(monkeypatch, tmp_path):
     with pytest.raises(IntegrationError) as err:
         GoogleSheetClient.from_env()
     assert err.value.code == "DEST_AUTH_ERROR"
+
+
+def test_from_env_handles_gspread_permission_error(monkeypatch, tmp_path):
+    key_file = tmp_path / "dummy.json"
+    key_file.touch()
+    monkeypatch.setenv("GOOGLE_SERVICE_ACCOUNT_FILE", str(key_file))
+    monkeypatch.setenv("GOOGLE_SHEET_ID", "dummy")
+    client = Mock()
+    client.open_by_key.side_effect = PermissionError()
+    monkeypatch.setattr("gspread.service_account", Mock(return_value=client))
+    with pytest.raises(IntegrationError) as err:
+        GoogleSheetClient.from_env()
+    assert err.value.code == "DEST_AUTH_ERROR"
+    client.open_by_key.assert_called_once_with("dummy")
 
 
 def test_make_client_defaults_to_mock(monkeypatch):

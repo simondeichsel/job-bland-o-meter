@@ -31,6 +31,13 @@ def test_non_german_locations(location):
         ({"title": "Product Manager", "location": "Berlin/Remote", "remote": False}, "Germany + remote"),
         ({"title": "Product Manager", "location": "Munich", "remote": False}, "Germany"),
         ({"title": "Product Manager", "location": "Paris", "remote": False}, "other"),
+        ({"title": "Product Manager (no remote)", "location": "London", "remote": False}, "other"),
+        ({"title": "Product Manager (non-remote)", "location": "London"}, "other"),
+        ({"title": "Product Manager", "location": "London, NOT REMOTE"}, "other"),
+        ({"title": "Produktmanager (kein Homeoffice)", "location": "Wien"}, "other"),
+        ({"title": "Product Manager (no remote)", "location": "Berlin"}, "Germany"),
+        ({"title": "Product Manager (no remote)", "location": "London", "remote": True}, "remote"),
+        ({"title": "Product Manager", "location": "No home office, remote possible"}, "remote"),
         ({"title": "Product Manager", "location": "", "remote": False}, "other"),
     ],
 )
