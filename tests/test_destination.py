@@ -220,3 +220,8 @@ def test_make_client_defaults_to_mock(monkeypatch):
     assert isinstance(make_client(), MockSheetClient)
     with pytest.raises(ValueError):
         make_client("notion")
+
+
+def test_empty_summary_is_allowed_after_a_failed_check():
+    assert row_problems({**ROW, "summary": ""}) == []
+    assert any("summary must be a string" in p for p in row_problems({**ROW, "summary": None}))

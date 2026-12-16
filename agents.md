@@ -26,8 +26,9 @@ Full detail: [contracts.md](contracts.md). Flow and trust boundaries: [docs/syst
 
 - **Input:** Arbeitnow job record. Required: `slug`, `company_name`, `title`, `description` (≥ 300 chars after HTML removal), `url` (https), `created_at` (int). Optional: `remote`, `location`, `tags`, `job_types`.
 - **LLM:** receives only `title`, `company_name`, `description_text`. Returns `facts` (8 keys), `boilerplate_phrases`, `summary`. Every quote must occur word for word in `description_text`. Unknown facts are `null` / `[]` / `"not_stated"`.
+- **General rule:** never hide a posting because of one bad fact, never write a wrong fact. A fact that fails a check is removed (logged as a warning), the posting stays. Only an unusable answer (invalid JSON, missing keys, wrong shape, API error) keeps a posting out of the sheet, and the next run retries it.
 - **Output:** one row with 17 fixed columns in tab `jobs`. `job_id` is unique.
-- **Error codes:** `INPUT_MISSING_FIELD`, `INPUT_INVALID_TYPE`, `INPUT_INVALID_VALUE`, `INPUT_TOO_SHORT`, `DUPLICATE_SOURCE_RECORD`, `SOURCE_API_ERROR`, `LLM_INVALID_JSON`, `LLM_MISSING_FIELD`, `LLM_INVALID_VALUE`, `LLM_QUOTE_NOT_IN_SOURCE`, `LLM_API_ERROR`, `OUTPUT_INVALID_ROW`, `DEST_AUTH_ERROR`, `DEST_API_ERROR`. Use exactly these names.
+- **Error codes:** `INPUT_MISSING_FIELD`, `INPUT_INVALID_TYPE`, `INPUT_INVALID_VALUE`, `INPUT_TOO_SHORT`, `DUPLICATE_SOURCE_RECORD`, `SOURCE_API_ERROR`, `LLM_INVALID_JSON`, `LLM_MISSING_FIELD`, `LLM_INVALID_VALUE`, `LLM_QUOTE_NOT_IN_SOURCE`, `LLM_FACT_MISMATCH`, `LLM_API_ERROR`, `OUTPUT_INVALID_ROW`, `DEST_AUTH_ERROR`, `DEST_API_ERROR`. Use exactly these names.
 
 ### Division of work: code vs. LLM
 
@@ -58,16 +59,17 @@ job-bland-o-meter/
 │   └── output_record.json ← expected sheet row
 ├── src/
 │   ├── errors.py          ← IntegrationError: the only exception type, codes from contracts.md
-│   ├── retry.py           ← shared retry helper (1 s, 2 s waits; 3 attempts)
+│   ├── records.py         ← typed shapes: ValidatedJob, SheetRow (its field order = sheet columns)
+│   ├── retry.py           ← shared retry helper (1 s, 2 s waits; 3 attempts; optional recover check)
 │   ├── locations.py       ← location rule: Germany (country, states, cities) or remote
 │   ├── source_client.py   ← Arbeitnow fetch, pagination, retry; --from-file
 │   ├── input_validation.py
-│   ├── llm_transform.py   ← prompt + OpenAI call, nothing else
+│   ├── llm_transform.py   ← (Day 3) prompt + OpenAI call, nothing else
 │   ├── output_validation.py ← row check (Day 2); LLM output + quote check (Day 3)
 │   ├── scoring.py         ← facts_found, specificity_score, label
-│   ├── sheets_client.py   ← gspread client + mock CSV client, same interface
-│   ├── evidence.py        ← writes runs/{run_id}/...
-│   └── integration.py     ← CLI entry point; wires the steps together
+│   ├── sheets_client.py   ← gspread client + mock CSV client, same interface; checks the sheet after a lost write
+│   ├── evidence.py        ← (Day 3) writes runs/{run_id}/...
+│   └── integration.py     ← (Day 3) CLI entry point; wires the steps together
 ├── scripts/
 │   ├── check_connections.py ← Day 2: tests source + Sheets without the LLM
 │   └── raw_preview.py     ← Day 2: filtered jobs to a test tab, no LLM
@@ -97,6 +99,9 @@ DESTINATION=mock python -m src.integration          # write to output/mock_sheet
 # test
 pytest -q
 python -m scripts.check_connections               # real connections, no LLM
+
+# note: examples/input_valid.json is a London job, so the default Germany-or-remote
+# rule skips it. Use --location-rule any with --from-file on that example.
 ```
 
 ## 6. Definition of done

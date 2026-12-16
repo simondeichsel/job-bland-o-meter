@@ -2,7 +2,11 @@
 
 **Fetches job postings, finds the ones that say something concrete, and puts them in a Google Sheet as `read / skim / skip`.**
 
-Most job postings contain boilerplate like "fast-paced environment", "passion for innovation" and "competitive salary". The tool will extract concrete facts (salary, reporting line, hiring process, tools, years of experience…) and boilerplate phrases, then score how specific the posting is. Checking quotes against the original posting verifies the wording. A separate check is needed to catch a real number used in the wrong context, such as a marketing budget mistaken for a salary.
+Most job postings are mostly boilerplate: "fast-paced environment", "passion for innovation", "competitive salary". This tool reads each posting first. It quotes the concrete facts (salary, reporting line, hiring process, tools, years of experience…) and the boilerplate phrases, and scores how specific the posting is.
+
+Two checks in plain code keep the AI honest:
+- **Every quote must appear word for word in the original posting**, so the AI can't invent a fact.
+- **Every fact must look like what it claims to be.** A salary quote needs a number *and* a pay word, so "€50,000 marketing budget" can't pass as a salary.
 
 It builds on my Week 2 Day 5 project *Bland-o-Meter* (blandness as something you can measure, based on Adam Mastroianni's *The Decline of Deviance*).
 
@@ -50,16 +54,6 @@ pytest -q                              # offline tests, no API is called
 python -m scripts.check_connections    # real check of Arbeitnow + your sheet, without the LLM
 ```
 The check ends with `RESULT source=OK destination=OK`. It writes one test row to a separate `connection_test` tab, never to `jobs`.
-
-## Try the London example offline
-
-After installing the dependencies, run this check without credentials.
-
-```bash
-python -m pytest -q tests/test_source_client.py::test_london_example_location_filter
-```
-
-The sample posting in `examples/input_valid.json` has a London location and `remote: false`. The default Germany-or-remote filter skips it. The test also runs with `location_rule=None` to include it. For the planned Day 3 CLI, use `--location-rule any` with this file.
 
 ## Data source
 

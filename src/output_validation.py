@@ -47,10 +47,10 @@ def row_problems(row: object) -> list[str]:
     def get(name):
         return row.get(name)
 
-    for name in ("job_id", "company", "title", "url", "summary", "model", "evidence_ref"):
+    for name in ("job_id", "company", "title", "url", "model", "evidence_ref"):
         if name in row and (not isinstance(get(name), str) or not get(name).strip()):
             problems.append(f"{name} must be a non-empty string")
-    for name in ("location", "salary", "top_boilerplate"):
+    for name in ("location", "salary", "top_boilerplate", "summary"):
         if name in row and not isinstance(get(name), str):
             problems.append(f"{name} must be a string (may be empty)")
     for name in ("run_date", "posted_date"):

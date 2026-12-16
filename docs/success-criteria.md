@@ -12,7 +12,7 @@ This uses the idea from my Week 2 Day 5 project (*Bland-o-Meter*, after Adam Mas
 |---|---|---|---|
 | S1 | Happy path works end to end | 1 command fetches, filters, transforms and appends **20 postings** to the sheet | Demo run + `runs/{run_id}/summary.json` |
 | S2 | No invalid row reaches the sheet | **0** rows that break the output contract | Tests feed broken LLM output and broken rows; the mock sheet stays unchanged |
-| S3 | No invented facts | **100 %** of quotes in the sheet appear word for word in the source posting | Checked by code on every record; a test feeds a made-up quote |
+| S3 | No invented facts, no hidden postings | **100 %** of quotes in the sheet appear word for word in the source posting; a posting with one bad fact is still written, without that fact | Checked by code on every record; tests feed a made-up quote and a "€2M funding" salary |
 | S4 | No invented salary | **0** salaries in the sheet for postings that don't state one | Hand check of 20 labelled postings (`tests/data/labelled_20.json`) |
 | S5 | Fact extraction is useful | The LLM matches my hand labels on **≥ 80 %** of the 8 facts × 20 postings | Day 4 evaluation script |
 | S6 | Labels are useful | `read / skim / skip` matches my own judgment on **≥ 14 of 20** postings | Same 20 postings, labelled by me before I see the tool's labels |

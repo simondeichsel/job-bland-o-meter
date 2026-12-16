@@ -104,23 +104,40 @@ It does **not** receive the job ID, URL, dates, or any data about the user. The 
 | Quotes are verbatim | Every string in `facts` (except `remote_policy.value`) and every `boilerplate_phrases` item is copied **word for word** from `description_text`, 3 to 200 characters, original language. |
 | Missing information | If the posting does not state a fact: `null` for single values, `[]` for lists, `"not_stated"` for `remote_policy.value` (with `quote: null`). |
 | Never invent | The LLM must not guess salary, team size, reporting line, years of experience, tools or remote policy. "Competitive salary" is **not** a salary: it is boilerplate. |
+| Facts must fit their type | A quote that exists can still be the wrong fact ("€50,000 marketing budget" is not a salary). So the `salary` quote must contain **a number** and **a pay word**: salary, pay, compensation, gross, base, OTE, per year/month/hour, p.a., Gehalt, Vergütung, brutto, jährlich, monatlich, pro Stunde. The prompt tells the LLM to quote enough of the sentence to include the pay word ("Salary: €70,000–85,000", not just "€70,000–85,000"). Checked by code. |
 | `remote_policy.value` | Only `remote`, `hybrid`, `onsite`, `not_stated`. Any value other than `not_stated` needs a quote. |
 | List limits | `tools_and_tech` up to 10 items, `measurable_responsibilities` up to 5, `boilerplate_phrases` up to 5. |
 | `measurable_responsibilities` | Only responsibilities with a concrete object, number or scope (for example "own the checkout funnel for 2M monthly users"), not "drive the product vision". |
 | `boilerplate_phrases` | Generic phrases that could appear in any posting ("fast-paced environment", "passionate team player", "competitive salary"). |
-| `summary` | English, one sentence, 8 to 30 words, says what the job concretely is. No praise and no advice. |
+| `summary` | English, one sentence, 8 to 30 words, says what the job concretely is, using only the facts quoted above. Any number in it must occur in the posting. No praise and no advice. |
 
 ### Validation by code (after the call)
 
+**General rule: never hide a posting because of one bad fact, and never put a wrong fact in the sheet.**
+Code checks the answer at two levels.
+
+**Level 1: the whole answer is unusable.** No truthful row can be built from it.
+
 | Code | When | What happens |
 |---|---|---|
-| `LLM_INVALID_JSON` | response is not parseable JSON | retry once, then reject |
-| `LLM_MISSING_FIELD` | a required key is missing | retry once, then reject |
-| `LLM_INVALID_VALUE` | wrong type, value not in the allowed list, too many items, length out of range | retry once, then reject |
-| `LLM_QUOTE_NOT_IN_SOURCE` | a quote does not occur in `description_text` (compared after collapsing whitespace, ignoring case) | reject, no retry (it is an invented fact) |
-| `LLM_API_ERROR` | timeout, 429 or 5xx from OpenAI after 3 attempts | reject the record, continue with the next one |
+| `LLM_INVALID_JSON` | response is not parseable JSON | retry once, then the posting is not written this run |
+| `LLM_MISSING_FIELD` | a required key is missing | retry once, then not written this run |
+| `LLM_INVALID_VALUE` | the shape is wrong: a field has the wrong type (e.g. `facts` is a string), or `remote_policy.value` is not one of the 4 allowed values | retry once, then not written this run |
+| `LLM_API_ERROR` | timeout, 429 or 5xx from OpenAI after 3 attempts | not written this run; continue with the next posting |
 
-Rejected LLM output is saved as evidence and is never sent to the destination.
+"Not written this run" does **not** mean hidden: the posting is listed with its reason in the run output and in `runs/{run_id}/summary.json`, and because its `job_id` is not in the sheet, the **next run tries it again**.
+
+**Level 2: one fact fails a check.** The fact is **removed**, the posting is **kept**.
+
+| Code | When | What code does |
+|---|---|---|
+| `LLM_QUOTE_NOT_IN_SOURCE` | a quote does not occur in `description_text` (compared after collapsing whitespace, ignoring case) | remove that fact: `null`, drop the list item, or `remote_policy` → `not_stated`; a boilerplate phrase is dropped |
+| `LLM_FACT_MISMATCH` | a quote exists but does not fit its field (e.g. `salary` without a number or a pay word), is shorter than 3 or longer than 200 characters, or a list has too many items | remove that fact or the extra items, as above |
+| `LLM_FACT_MISMATCH` | the `summary` contains a number that does not occur in `description_text`, or is not 8 to 30 words | the `summary` cell stays empty |
+
+Removed facts count as **not found**, so `facts_found`, `specificity_score` and `label` are computed from **verified facts only**. Each removal is written to the evidence file (`runs/{run_id}/{job_id}.json`, field `warnings`: code, field, rejected value), so it can be checked later through the row's `evidence_ref`.
+
+**Known limit:** the `summary` is free text. Code checks its length and its numbers, but cannot prove every word of it. The prompt tells the LLM to build the summary only from the facts it quoted.
 
 **Example LLM response:** [examples/llm_response.json](examples/llm_response.json) (written by hand on Day 1 to show the shape; replaced by a generated result on Day 3).
 
@@ -151,7 +168,7 @@ Rejected LLM output is saved as evidence and is never sent to the destination.
 | L | `remote_policy` | string | `remote`, `hybrid`, `onsite`, `not_stated` | LLM, verified by code |
 | M | `boilerplate_count` | integer | 0 to 5 | code |
 | N | `top_boilerplate` | string | up to 3 verified phrases joined with ` \| ` | LLM, verified by code |
-| O | `summary` | string | 8 to 30 words | LLM |
+| O | `summary` | string | 8 to 30 words, or empty if it failed its check | LLM, checked by code |
 | P | `model` | string | model name used | code |
 | Q | `evidence_ref` | string | `runs/{run_id}/{job_id}.json` | code |
 
