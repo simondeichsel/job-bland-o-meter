@@ -56,7 +56,10 @@ job-bland-o-meter/
 │   ├── input_valid.json   ← real Arbeitnow record
 │   ├── input_invalid.json ← 3 invalid records with expected error codes
 │   ├── llm_response.json  ← expected LLM shape (quotes verified)
-│   └── output_record.json ← expected sheet row
+│   ├── output_record.json ← expected sheet row
+│   ├── demo_postings.json ← 7 real postings for --demo
+│   ├── replay/            ← recorded gpt-5.5 answers for --demo (no key needed)
+│   └── labelled_10_source.json ← the 10 postings of the blind hand check
 ├── src/
 │   ├── errors.py          ← IntegrationError: the only exception type, codes from contracts.md
 │   ├── records.py         ← typed shapes: ValidatedJob, SheetRow (its field order = sheet columns)
@@ -64,15 +67,17 @@ job-bland-o-meter/
 │   ├── locations.py       ← location rule: Germany (country, states, cities) or remote
 │   ├── source_client.py   ← Arbeitnow fetch, pagination, retry; --from-file
 │   ├── input_validation.py
-│   ├── llm_transform.py   ← (Day 3) prompt + OpenAI call, nothing else
-│   ├── output_validation.py ← row check (Day 2); LLM output + quote check (Day 3)
-│   ├── scoring.py         ← facts_found, specificity_score, label
+│   ├── llm_transform.py   ← the prompt + providers (OpenAI SDK, Cohere HTTP, Replay for the demo)
+│   ├── llm_validation.py  ← LLM answer checks: level 1 (unusable → retry once) and level 2 (remove fact)
+│   ├── output_validation.py ← row check, right before every write
+│   ├── scoring.py         ← count_facts, specificity_score, label (code, not LLM)
 │   ├── sheets_client.py   ← gspread client + mock CSV client, same interface; checks the sheet after a lost write
-│   ├── evidence.py        ← (Day 3) writes runs/{run_id}/...
-│   └── integration.py     ← (Day 3) CLI entry point; wires the steps together
+│   ├── evidence.py        ← writes runs/{run_id}/{job_id}.json + summary.json
+│   └── integration.py     ← CLI entry point (--demo, --from-file, --destination, --provider, --dry-run)
 ├── scripts/
 │   ├── check_connections.py ← Day 2: tests source + Sheets without the LLM
-│   └── raw_preview.py     ← Day 2: filtered jobs to a test tab, no LLM
+│   ├── raw_preview.py     ← Day 2: filtered jobs to a test tab, no LLM
+│   └── make_label_sheet.py ← 10 postings to a 'labels' tab for the blind hand check
 ├── tests/                 ← pytest; never call real APIs (fakes in tests/fakes.py)
 ├── evidence/              ← curated run evidence for submission (committed)
 ├── runs/                  ← every run's evidence (gitignored)

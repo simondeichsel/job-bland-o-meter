@@ -1,0 +1,8 @@
+{
+  "model": "gpt-5.5-2026-04-23",
+  "usage": {
+    "input_tokens": 2226,
+    "output_tokens": 1295
+  },
+  "text": "{\"facts\":{\"salary\":null,\"remote_policy\":{\"value\":\"hybrid\",\"quote\":\"At Geotab, we have adopted a flexible hybrid working model in that we have systems, functions, programs and policies in place to support both in-person and virtual work.\"},\"team_or_reporting_line\":null,\"tools_and_tech\":[\"telematics solutions\",\"user engagement metrics\",\"product KPIs\",\"Agile planning methods\",\"feedback loops\",\"product management frameworks\"],\"measurable_responsibilities\":[\"Understand the infrastructure needed to support the growth of existing and new revenue streams within Geotab\",\"Establish advanced reporting and monitoring frameworks that measure success (both qualitative and quantitative) across multiple product dimensions.\"],\"hiring_process\":null,\"experience_required\":\"5 - 8 years of required experience in product management and/or customer discovery.\",\"language_requirements\":null},\"boilerplate_phrases\":[\"global leader in IoT and connected transportation\",\"diverse and talented individuals\",\"fast paced, ever changing environment\",\"fulfilling career with opportunities to innovate, great benefits, and our fun and inclusive work culture\",\"Reach your full potential with Geotab.\"],\"summary\":\"Geotab seeks a Senior Product Manager for product management and customer discovery in a flexible hybrid working model.\"}"
+}

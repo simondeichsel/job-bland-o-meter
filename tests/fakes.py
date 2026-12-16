@@ -70,3 +70,38 @@ class FakeWorksheet:
 
 NO_SLEEP = lambda _s: None  # noqa: E731
 CONNECTION_ERROR = requests.ConnectionError("connection refused")
+
+
+class FakeProvider:
+    """LLM provider that returns queued answer texts (or raises queued exceptions)."""
+
+    name = "fake"
+    model = "fake-model"
+
+    def __init__(self, *answers):
+        self.answers = list(answers)
+        self.calls: list[list[dict]] = []
+
+    def complete(self, messages, job_id):
+        from src.llm_transform import LLMReply
+
+        self.calls.append(messages)
+        item = self.answers.pop(0) if len(self.answers) > 1 else self.answers[0]
+        if isinstance(item, Exception):
+            raise item
+        return LLMReply(item, self.model, {"input_tokens": 10, "output_tokens": 5})
+
+
+class FakePost:
+    """requests.Session stand-in for POST calls (Cohere)."""
+
+    def __init__(self, *responses):
+        self.queue = list(responses)
+        self.calls: list[dict] = []
+
+    def post(self, url, json=None, headers=None, timeout=None):
+        self.calls.append({"url": url, "json": json, "headers": headers})
+        item = self.queue.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-5.5-2026-04-23",
+  "usage": {
+    "input_tokens": 1235,
+    "output_tokens": 1244
+  },
+  "text": "{\"facts\":{\"salary\":null,\"remote_policy\":{\"value\":\"not_stated\",\"quote\":null},\"team_or_reporting_line\":null,\"tools_and_tech\":[\"product-market-fit\"],\"measurable_responsibilities\":[\"You will own, build, and run your startup in fields such as MedTech\",\"You will iterate your product with us until having reached product-market-fit and receive support in building up a sales force or creating a marketing engine respectively\",\"You are willing to take full responsibility for your own startup and scale it to €100M+ in revenues\"],\"hiring_process\":null,\"experience_required\":null,\"language_requirements\":\"You have excellent communication skills in the English language\"},\"boilerplate_phrases\":[\"ambitious entrepreneurs\",\"A salary while you build your startup as you will directly be employed by us.\",\"top notch talent\",\"best practices\",\"excellent communication skills\"],\"summary\":\"The job is to own, build, and run a startup in MedTech, requiring English communication skills.\"}"
+}

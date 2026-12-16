@@ -113,6 +113,18 @@ def load_from_file(path: str | Path) -> list[dict]:
     raise ValueError(f"{path}: expected a JSON object or list")
 
 
+# Student and trainee roles are not the target (decision 2026-12-16).
+_STUDENT_ROLE = re.compile(
+    r"(?<!\w)(werkstudent\w*|praktik\w*|intern|internship|trainee|stagiaire|stage|working student)(?!\w)",
+    re.IGNORECASE,
+)
+
+
+def exclude_student_roles(records: list[ValidatedJob]) -> list[ValidatedJob]:
+    """Drop Werkstudent, Praktikum, intern, trainee and similar titles."""
+    return [r for r in records if not _STUDENT_ROLE.search(r["title"])]
+
+
 def _keyword_regex(keyword: str) -> str:
     """Words must appear in order; between them any separator (space, comma, dash) and an optional "of"."""
     parts = [re.escape(p) for p in keyword.split() if p != "of"]

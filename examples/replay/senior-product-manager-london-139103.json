@@ -1,0 +1,8 @@
+{
+  "model": "gpt-5.5-2026-04-23",
+  "usage": {
+    "input_tokens": 1900,
+    "output_tokens": 1234
+  },
+  "text": "{\"facts\":{\"salary\":null,\"remote_policy\":{\"value\":\"hybrid\",\"quote\":\"Hybrid – 3 days a week\"},\"team_or_reporting_line\":\"Reporting to VP, Product\",\"tools_and_tech\":[],\"measurable_responsibilities\":[\"Define measurable outcomes and prioritise the bets that will have the greatest impact on patient experience, engagement, retention and commercial performance.\"],\"hiring_process\":\"We aim to go from application to offer in 3–4 weeks, and we'll keep you updated at every stage.\",\"experience_required\":\"5+ years of product management experience, ideally within a high-growth, technology-led consumer business.\",\"language_requirements\":null},\"boilerplate_phrases\":[\"cutting-edge platform\",\"transformative mission\",\"You'll thrive in ambiguity\",\"You'll bring energy, curiosity and pace\",\"deliver exceptional products at pace\"],\"summary\":\"This is a hybrid Senior Product Manager role reporting to VP, Product, focused on patient experience and retention.\"}"
+}
