@@ -1,0 +1,7 @@
+  rejected  [INPUT_MISSING_FIELD] job senior-product-manager-london-139103, field 'description': required field is missing or empty
+  rejected  [INPUT_INVALID_TYPE] job senior-product-manager-london-139103, field 'created_at': expected int, got str ('2026-12-14')
+  rejected  [INPUT_TOO_SHORT] job tiny-posting-000001, field 'description': description has 39 characters after HTML removal, needs at least 300
+3 postings → 0 valid → 0 selected · 0 already in the destination, 0 repeated in the source · model: gpt-5.5
+
+Done · written 0 · labels: none · not written: 0 · facts removed: 0
+Evidence: runs/2026-12-16T10-31-33/summary.json

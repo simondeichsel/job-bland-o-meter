@@ -1,0 +1,103 @@
+{
+  "job_id": "technical-product-lead-ai-stockbroking-germany-181912",
+  "source": {
+    "job_id": "technical-product-lead-ai-stockbroking-germany-181912",
+    "company": "Bjak",
+    "title": "Technical Product Lead - AI Stockbroking",
+    "url": "https://www.arbeitnow.com/jobs/companies/bjak/technical-product-lead-ai-stockbroking-germany-181912",
+    "created_at": 1797090012,
+    "posted_date": "2026-12-12",
+    "description_text": "About BJAK The original mission of BJAK is we believe people deserve smarter ways to plan, save and grow their money. This is the origin of our name. Started in 2019, we built the first mobile-first, insurance platform, enabling insurance to be accessible online by millions in the region. Today, its the leading insurance platform in Southeast Asia. Today, we are expanding ways to help people in the region — this includes spending, saving, investing, exchanging, travelling, and more. Our mission is help people get more from their money every day. We have teams working around the world, with over 20 nationalities from our offices and remotely, who truly enjoys their work. We are looking for the most talented and driven people we can find. We are looking for people who work for their passion, not counting hours. Who loves building great next-generation products, not status quo. Who cares about redefining how everyone around us can get the best financial applications, not for an exclusive few. If you're this person, we'd love to talk to you. The Role BJAK is building a AI Stockbroking Superapp for Southeast Asia across payments, remittance, insurance, wealth, and trading. These products move real money. Reliability, regulatory requirements, and third-party financial rails are fundamental to the product - not considerations around the edges. The Technical Product Lead owns a product vertical end-to-end , from strategy and outcomes through technical design, delivery, and launch. We are AI-native by default, but AI is a means, not the goal. The bar is knowing where AI genuinely improves an outcome, where deterministic systems must remain in control, and how to build products that are reliable, auditable, and trusted. What You'll Own Owning a product vertical end-to-end, including strategy, metrics, roadmap, priorities and delivery. Shaping technical design with engineering across APIs, data flows, ledgering, reconciliation, failure handling, security and scalability. Driving trade-offs across correctness, speed, cost, reliability, regulatory requirements and user experience. Building regulatory requirements into the product across KYC, transaction monitoring, limits, privacy and licensing. Applying AI where it improves outcomes, with clear evaluation, safeguards, human oversight and failure handling. Shipping products around external dependencies, including regulatory approvals, financial rails and third-party partners. Aligning Engineering, Design, Compliance, Operations, Treasury and Finance around clear product decisions and launch requirements. What We're Looking For 5+ years of product management experience, including ownership of complex technical products from strategy through production. Strong technical foundation across system architecture, APIs, databases, workflows, failure modes and distributed systems. Experience working closely with engineers and ability to review, challenge and contribute to technical designs. Experience in payments, banking, remittance, insurance, trading or another regulated, high-consequence product domain. Strong product judgment and ability to make difficult trade-offs under technical, regulatory and operational constraints. Experience building with LLMs or AI products, including evaluation, reliability and understanding when AI should not be used. Nice to have Engineering or highly technical product background. Experience building zero-to-one fintech or consumer products. Experience defining evaluation frameworks for ML or LLM-powered products. Outcome Clear vertical strategy and legible roadmap Ships fast and clears the gates that actually block launch Money is correct and users are never misled about the state of their funds AI features are valuable, predictable and trusted Trade-offs made deliberately under uncertainty and hold up when challenged Engineering, design, compliance, and operations are aligned with minimal friction Location This is a remote role . We hire globally and work across multiple countries and time zones. Candidates should be comfortable working effectively in a distributed, fast-moving international team and collaborating with colleagues across different locations. Language English is our main working language across global teams. Strong English communication is required. Interview Process Our process is designed to move fast: Online assessment or practical task Technical interview CEO / final round For strong candidates, we aim to complete the process and make an offer within 1 week from the start of the interview process. Candidates who complete assessments quickly will be prioritized. Find more English Speaking Jobs in Germany on Arbeitnow",
+    "remote": false,
+    "location": "Germany",
+    "tags": [
+      "Product"
+    ],
+    "job_types": [
+      "Full Time"
+    ]
+  },
+  "llm_input": "Title: Technical Product Lead - AI Stockbroking\nCompany: Bjak\n\n<posting>\nAbout BJAK The original mission of BJAK is we believe people deserve smarter ways to plan, save and grow their money. This is the origin of our name. Started in 2019, we built the first mobile-first, insurance platform, enabling insurance to be accessible online by millions in the region. Today, its the leading insurance platform in Southeast Asia. Today, we are expanding ways to help people in the region — this includes spending, saving, investing, exchanging, travelling, and more. Our mission is help people get more from their money every day. We have teams working around the world, with over 20 nationalities from our offices and remotely, who truly enjoys their work. We are looking for the most talented and driven people we can find. We are looking for people who work for their passion, not counting hours. Who loves building great next-generation products, not status quo. Who cares about redefining how everyone around us can get the best financial applications, not for an exclusive few. If you're this person, we'd love to talk to you. The Role BJAK is building a AI Stockbroking Superapp for Southeast Asia across payments, remittance, insurance, wealth, and trading. These products move real money. Reliability, regulatory requirements, and third-party financial rails are fundamental to the product - not considerations around the edges. The Technical Product Lead owns a product vertical end-to-end , from strategy and outcomes through technical design, delivery, and launch. We are AI-native by default, but AI is a means, not the goal. The bar is knowing where AI genuinely improves an outcome, where deterministic systems must remain in control, and how to build products that are reliable, auditable, and trusted. What You'll Own Owning a product vertical end-to-end, including strategy, metrics, roadmap, priorities and delivery. Shaping technical design with engineering across APIs, data flows, ledgering, reconciliation, failure handling, security and scalability. Driving trade-offs across correctness, speed, cost, reliability, regulatory requirements and user experience. Building regulatory requirements into the product across KYC, transaction monitoring, limits, privacy and licensing. Applying AI where it improves outcomes, with clear evaluation, safeguards, human oversight and failure handling. Shipping products around external dependencies, including regulatory approvals, financial rails and third-party partners. Aligning Engineering, Design, Compliance, Operations, Treasury and Finance around clear product decisions and launch requirements. What We're Looking For 5+ years of product management experience, including ownership of complex technical products from strategy through production. Strong technical foundation across system architecture, APIs, databases, workflows, failure modes and distributed systems. Experience working closely with engineers and ability to review, challenge and contribute to technical designs. Experience in payments, banking, remittance, insurance, trading or another regulated, high-consequence product domain. Strong product judgment and ability to make difficult trade-offs under technical, regulatory and operational constraints. Experience building with LLMs or AI products, including evaluation, reliability and understanding when AI should not be used. Nice to have Engineering or highly technical product background. Experience building zero-to-one fintech or consumer products. Experience defining evaluation frameworks for ML or LLM-powered products. Outcome Clear vertical strategy and legible roadmap Ships fast and clears the gates that actually block launch Money is correct and users are never misled about the state of their funds AI features are valuable, predictable and trusted Trade-offs made deliberately under uncertainty and hold up when challenged Engineering, design, compliance, and operations are aligned with minimal friction Location This is a remote role . We hire globally and work across multiple countries and time zones. Candidates should be comfortable working effectively in a distributed, fast-moving international team and collaborating with colleagues across different locations. Language English is our main working language across global teams. Strong English communication is required. Interview Process Our process is designed to move fast: Online assessment or practical task Technical interview CEO / final round For strong candidates, we aim to complete the process and make an offer within 1 week from the start of the interview process. Candidates who complete assessments quickly will be prioritized. Find more English Speaking Jobs in Germany on Arbeitnow\n</posting>",
+  "model": "gpt-5.5",
+  "llm_attempts": [
+    {
+      "attempt": 1,
+      "raw_text": "{\"facts\":{\"salary\":null,\"remote_policy\":{\"value\":\"remote\",\"quote\":\"This is a remote role .\"},\"team_or_reporting_line\":null,\"tools_and_tech\":[\"APIs\",\"data flows\",\"ledgering\",\"reconciliation\",\"KYC\",\"transaction monitoring\",\"LLMs\",\"databases\",\"distributed systems\",\"ML\"],\"measurable_responsibilities\":[\"Shaping technical design with engineering across APIs, data flows, ledgering, reconciliation, failure handling, security and scalability.\",\"Building regulatory requirements into the product across KYC, transaction monitoring, limits, privacy and licensing.\",\"Applying AI where it improves outcomes, with clear evaluation, safeguards, human oversight and failure handling.\",\"Shipping products around external dependencies, including regulatory approvals, financial rails and third-party partners.\",\"Aligning Engineering, Design, Compliance, Operations, Treasury and Finance around clear product decisions and launch requirements.\"],\"hiring_process\":\"Online assessment or practical task Technical interview CEO / final round For strong candidates, we aim to complete the process and make an offer within 1 week\",\"experience_required\":\"5+ years of product management experience, including ownership of complex technical products from strategy through production.\",\"language_requirements\":\"English is our main working language across global teams. Strong English communication is required.\"},\"boilerplate_phrases\":[\"most talented and driven people\",\"work for their passion, not counting hours\",\"building great next-generation products, not status quo\",\"distributed, fast-moving international team\",\"Our process is designed to move fast\"],\"summary\":\"Remote Technical Product Lead shapes technical design and builds regulatory requirements into financial products.\"}",
+      "error": null
+    }
+  ],
+  "usage": {
+    "input_tokens": 1648,
+    "output_tokens": 1877
+  },
+  "warnings": [
+    {
+      "code": "LLM_FACT_MISMATCH",
+      "field": "facts.tools_and_tech[9]",
+      "value": "ML",
+      "reason": "quote must be 3 to 200 characters, has 2"
+    }
+  ],
+  "clean_answer": {
+    "facts": {
+      "salary": null,
+      "team_or_reporting_line": null,
+      "hiring_process": "Online assessment or practical task Technical interview CEO / final round For strong candidates, we aim to complete the process and make an offer within 1 week",
+      "experience_required": "5+ years of product management experience, including ownership of complex technical products from strategy through production.",
+      "language_requirements": "English is our main working language across global teams. Strong English communication is required.",
+      "tools_and_tech": [
+        "APIs",
+        "data flows",
+        "ledgering",
+        "reconciliation",
+        "KYC",
+        "transaction monitoring",
+        "LLMs",
+        "databases",
+        "distributed systems"
+      ],
+      "measurable_responsibilities": [
+        "Shaping technical design with engineering across APIs, data flows, ledgering, reconciliation, failure handling, security and scalability.",
+        "Building regulatory requirements into the product across KYC, transaction monitoring, limits, privacy and licensing.",
+        "Applying AI where it improves outcomes, with clear evaluation, safeguards, human oversight and failure handling.",
+        "Shipping products around external dependencies, including regulatory approvals, financial rails and third-party partners.",
+        "Aligning Engineering, Design, Compliance, Operations, Treasury and Finance around clear product decisions and launch requirements."
+      ],
+      "remote_policy": {
+        "value": "remote",
+        "quote": "This is a remote role ."
+      }
+    },
+    "boilerplate_phrases": [
+      "most talented and driven people",
+      "work for their passion, not counting hours",
+      "building great next-generation products, not status quo",
+      "distributed, fast-moving international team",
+      "Our process is designed to move fast"
+    ],
+    "summary": "Remote Technical Product Lead shapes technical design and builds regulatory requirements into financial products."
+  },
+  "row": {
+    "job_id": "technical-product-lead-ai-stockbroking-germany-181912",
+    "run_date": "2026-12-16",
+    "posted_date": "2026-12-12",
+    "company": "Bjak",
+    "title": "Technical Product Lead - AI Stockbroking",
+    "location": "Germany",
+    "url": "https://www.arbeitnow.com/jobs/companies/bjak/technical-product-lead-ai-stockbroking-germany-181912",
+    "label": "read",
+    "specificity_score": 75,
+    "facts_found": 6,
+    "salary": "",
+    "remote_policy": "remote",
+    "boilerplate_count": 5,
+    "top_boilerplate": "most talented and driven people | work for their passion, not counting hours | building great next-generation products, not status quo",
+    "summary": "Remote Technical Product Lead shapes technical design and builds regulatory requirements into financial products.",
+    "model": "gpt-5.5-2026-04-23",
+    "evidence_ref": "runs/2026-12-16T10-22-02/technical-product-lead-ai-stockbroking-germany-181912.json"
+  },
+  "destination_response": {
+    "destination": "google_sheets",
+    "updatedRange": "jobs!A17:Q17"
+  }
+}

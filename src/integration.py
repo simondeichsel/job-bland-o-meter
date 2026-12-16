@@ -111,8 +111,10 @@ def run(
             log(f"  rejected  {err}")
     jobs = select_jobs(valid, keywords, max_jobs, location_rule)
     result.counts["selected"] = len(jobs)
-    log(f"{len(raw_records)} postings → {len(valid)} valid → {len(jobs)} selected "
-        f"({result.counts['DUPLICATE_SOURCE_RECORD']} already in the destination) · model: {provider.model}")
+    in_sheet = sum(1 for e in rejected if e.code == "DUPLICATE_SOURCE_RECORD" and "destination" in e.message)
+    repeats = result.counts["DUPLICATE_SOURCE_RECORD"] - in_sheet
+    log(f"{len(raw_records)} postings → {len(valid)} valid → {len(jobs)} selected · "
+        f"{in_sheet} already in the destination, {repeats} repeated in the source · model: {provider.model}")
 
     for n, job in enumerate(jobs, 1):
         job_id = job["job_id"]
@@ -153,7 +155,8 @@ def _finish(result: RunResult, evidence: RunEvidence, provider: Provider, log) -
         "provider": provider.name,
         "counts": dict(result.counts),
         "labels": dict(Counter(r["label"] for r in result.rows)),
-        "not_written": [e for e in result.errors if e["code"] != "DUPLICATE_SOURCE_RECORD"],
+        "rejected_at_input": [e for e in result.errors if e["code"].startswith("INPUT_")],
+        "not_written": [e for e in result.errors if not e["code"].startswith("INPUT_") and e["code"] != "DUPLICATE_SOURCE_RECORD"],
         "fatal": result.fatal,
     }
     path = evidence.write_summary(summary)
@@ -174,6 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--destination", choices=["mock", "sheets"], help="default: DESTINATION in .env, else mock")
     parser.add_argument("--provider", choices=["auto", "openai", "cohere", "replay"], help="default: LLM_PROVIDER in .env, else auto")
     parser.add_argument("--dry-run", action="store_true", help="do everything except writing to the destination")
+    parser.add_argument("--exclude", type=Path, help="JSON file of postings to skip (e.g. the blind labelling set)")
     parser.add_argument("--record-replay", action="store_true", help=argparse.SUPPRESS)  # maintainer: refresh demo answers
     args = parser.parse_args(argv)
     load_dotenv(Path.cwd() / ".env")
@@ -190,6 +194,11 @@ def main(argv: list[str] | None = None) -> int:
             destination = make_client(args.destination)
             raw = load_from_file(args.from_file) if args.from_file else fetch_jobs(pages=args.pages)
             location_rule = LOCATION_RULES[args.location_rule]
+            if args.exclude:
+                skip = {r.get("slug") for r in load_from_file(args.exclude) if isinstance(r, dict)}
+                before = len(raw)
+                raw = [r for r in raw if not (isinstance(r, dict) and r.get("slug") in skip)]
+                print(f"Skipped {before - len(raw)} postings listed in {args.exclude}")
     except IntegrationError as err:
         print(f"FAILED: {err}")
         return 1

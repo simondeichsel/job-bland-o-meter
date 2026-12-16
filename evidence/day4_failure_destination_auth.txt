@@ -1,0 +1,1 @@
+FAILED: [DEST_AUTH_ERROR] sheet not found: check GOOGLE_SHEET_ID and share the sheet with the service account

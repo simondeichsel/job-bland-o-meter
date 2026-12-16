@@ -1,0 +1,5 @@
+1 postings → 1 valid → 1 selected · 0 already in the destination, 0 repeated in the source · model: command-a-03-2025
+   1/1 NOT WRITTEN  [LLM_API_ERROR] job senior-product-manager-london-139103: Cohere refused the request (HTTP 401)
+
+Done · written 0 · labels: none · not written: 1 · facts removed: 0
+Evidence: runs/2026-12-16T10-27-56/summary.json

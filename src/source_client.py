@@ -102,15 +102,19 @@ def fetch_jobs(pages: int = DEFAULT_PAGES, session: requests.Session | None = No
 
 
 def load_from_file(path: str | Path) -> list[dict]:
-    """Offline source. Accepts a single record, a list of records, or an Arbeitnow body {"data": [...]}."""
+    """Offline source. Accepts a single record, a list of records, or an Arbeitnow body {"data": [...]}.
+
+    Test-case files (examples/input_invalid.json) wrap each record as {"case": "...", "record": {...}};
+    those are unwrapped so the command line sees the same records as the tests.
+    """
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if isinstance(data, dict) and isinstance(data.get("data"), list):
-        return data["data"]
-    if isinstance(data, dict):
-        return [data]
-    if isinstance(data, list):
-        return data
-    raise ValueError(f"{path}: expected a JSON object or list")
+        data = data["data"]
+    elif isinstance(data, dict):
+        data = [data]
+    if not isinstance(data, list):
+        raise ValueError(f"{path}: expected a JSON object or list")
+    return [item["record"] if isinstance(item, dict) and set(item) == {"case", "record"} else item for item in data]
 
 
 # Student and trainee roles are not the target (decision 2026-12-16).

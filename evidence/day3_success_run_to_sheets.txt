@@ -1,0 +1,27 @@
+Skipped 10 postings listed in examples/labelled_10_source.json
+  rejected  [INPUT_TOO_SHORT] job staff-product-designer-berlin-251395, field 'description': description has 107 characters after HTML removal, needs at least 300
+  rejected  [INPUT_TOO_SHORT] job werkstudent-bad-salzungen-333355, field 'description': description has 33 characters after HTML removal, needs at least 300
+2667 postings → 2633 valid → 20 selected (32 already in the destination) · model: gpt-5.5
+   1/20 read  88  Alphapet Ventures GmbH Senior Product Manager (m/f/d)
+   2/20 read  62  Doo                    Junior Product Manager & Business Analyst (m/w/d
+   3/20 read  50  Geotab                 Senior Product Manager, Vehicle Data (Regional G
+   4/20 skim  38  Ewor                   Space Tech Co-Founder / Head of Product (100 % r
+   5/20 read  50  Ewor                   MedTech Co-Founder / Head of Product (100 % remo
+   6/20 skim  38  Ewor                   HealthTech Co-Founder / Head of Product (100 % r
+   7/20 skim  25  Ewor                   AI Infrastructure Co-Founder / Head of Product (
+   8/20 skim  25  Ewor                   Mobility Co-Founder / Head of Product (100 % rem
+   9/20 skim  38  Ewor                   MedTech Co-Founder / Head of Product (100 % remo
+  10/20 skim  25  Ewor                   HealthTech Co-Founder / Head of Product (100 % r
+  11/20 skim  38  Ewor                   AI Infrastructure Co-Founder / Head of Product (
+  12/20 skim  25  Ewor                   Supply Chain Co-Founder / Head of Product (100 %
+  13/20 skim  38  Ewor                   Space Tech Co-Founder / Head of Product (100 % r
+  14/20 skim  38  Ewor                   Mobility Co-Founder / Head of Product (100 % rem
+  15/20 read  50  Constellrgmbh          Product Manager - Platform
+  16/20 read  75  Bjak                   Technical Product Lead - AI Stockbroking  1 fact(s) removed
+  17/20 read  88  Bjak                   Technical Product Lead - AI Investing
+  18/20 read  75  Bjak                   Technical Product Lead - AI Neobank
+  19/20 read  75  Bjak                   Technical Product Lead - AI Finance  1 fact(s) removed
+  20/20 read  75  Bjak                   Technical Product Manager - AI Stockbroking  1 fact(s) removed
+
+Done · written 20 · labels: read 10, skim 10 · not written: 2 · facts removed: 3
+Evidence: runs/2026-12-16T10-22-02/summary.json

@@ -145,3 +145,10 @@ def test_fetch_jobs_pauses_between_pages_and_stops_at_an_empty_page():
     records = fetch_jobs(10, session=session, sleep=waits.append)
     assert len(records) == 2 and len(session.calls) == 3
     assert waits == [2, 2]
+
+
+def test_load_from_file_unwraps_test_cases():
+    from pathlib import Path
+
+    records = load_from_file(Path(__file__).parent.parent / "examples" / "input_invalid.json")
+    assert len(records) == 3 and all("case" not in r for r in records)

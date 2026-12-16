@@ -1,0 +1,4 @@
+Skipped 10 postings listed in examples/labelled_10_source.json
+  rejected  [INPUT_TOO_SHORT] job staff-product-designer-berlin-251395, field 'description': description has 107 characters after HTML removal, needs at least 300
+  rejected  [INPUT_TOO_SHORT] job werkstudent-bad-salzungen-333355, field 'description': description has 33 characters after HTML removal, needs at least 300
+2667 postings → 2613 valid → 7 selected · 20 already in the destination, 32 repeated in the source · model: gpt-5.5

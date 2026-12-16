@@ -99,3 +99,12 @@ def test_demo_runs_without_any_key(tmp_path, monkeypatch):
     assert main(["--demo"]) == 0
     rows = list(csv.DictReader((tmp_path / "output/demo_sheet.csv").open()))
     assert len(rows) >= 3 and all(r["model"].startswith("replay of") for r in rows)
+
+
+def test_exclude_file_skips_listed_postings(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "in.json").write_text(json.dumps([VALID]))
+    (tmp_path / "skip.json").write_text(json.dumps([VALID]))
+    monkeypatch.setattr("src.integration.make_provider", lambda name=None: FakeProvider(GOOD))
+    assert main(["--from-file", "in.json", "--exclude", "skip.json", "--location-rule", "any", "--destination", "mock"]) == 0
+    assert "Skipped 1 postings" in capsys.readouterr().out

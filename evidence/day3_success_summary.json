@@ -1,0 +1,33 @@
+{
+  "run_id": "2026-12-16T10-22-02",
+  "model": "gpt-5.5",
+  "provider": "openai",
+  "counts": {
+    "fetched": 2667,
+    "valid": 2633,
+    "DUPLICATE_SOURCE_RECORD": 32,
+    "INPUT_TOO_SHORT": 2,
+    "selected": 20,
+    "written": 20,
+    "warnings": 3
+  },
+  "labels": {
+    "read": 10,
+    "skim": 10
+  },
+  "not_written": [
+    {
+      "code": "INPUT_TOO_SHORT",
+      "job_id": "staff-product-designer-berlin-251395",
+      "field": "description",
+      "message": "description has 107 characters after HTML removal, needs at least 300"
+    },
+    {
+      "code": "INPUT_TOO_SHORT",
+      "job_id": "werkstudent-bad-salzungen-333355",
+      "field": "description",
+      "message": "description has 33 characters after HTML removal, needs at least 300"
+    }
+  ],
+  "fatal": null
+}
