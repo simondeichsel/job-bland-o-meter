@@ -121,8 +121,9 @@ git ls-files .env     # must print nothing: secrets are never committed
 - **Cohere quotes less precisely than gpt-5.5.** More of its facts are removed by the checks (too long, not verbatim).
 - **The summary is free text.** Code checks its length and that its numbers appear in the posting, nothing more.
 - **Location rule:** small German towns written without a state or country (e.g. "Türkheim") are missed.
-- **Score thresholds** (50 / 25) are set by judgement; a blind check against 10 hand labels is in
-  [evidence/labels_evaluation.md](evidence/labels_evaluation.md) once done.
+- **The score is too generous.** In a blind check against my own labels for 10 postings it matched only 1 of 10
+  (it said *read* for all). It counts facts that are *present*, not facts that are *specific*.
+  Details: [evidence/labels_evaluation.md](evidence/labels_evaluation.md). No salary was invented.
 
 ## Documents
 
