@@ -1,0 +1,755 @@
+{
+ "senior-technical-product-manager-inference-platform-berlin-122829": [
+  {
+   "score": 60,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 2,
+    "conditions": 0,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "We’re building Nebius Token Factory, an AI inference platform for high-performance, cost-efficient workloads at scale",
+     "serving both developers and managed enterprise customers",
+     "public API, routing, performance, reliability and enterprise enablement features"
+    ],
+    "outcomes": [
+     "from strategy and roadmap to launch and adoption",
+     "make inference more scalable, reliable and cost-efficient"
+    ],
+    "context": [
+     "Listed on Nasdaq (NBIS) and headquartered in Amsterdam",
+     "Our team of 1,500+ includes hundreds of engineers",
+     "you’ll join a team of PMs under the Inference Platform lead"
+    ],
+    "conditions": [],
+    "requirements_and_process": [
+     "Real technical depth in how AI inference works, including model serving, distributed systems and production infrastructure.",
+     "B2B/enterprise experience with technical buyers.",
+     "You write crisp PRDs, RFCs and release notes."
+    ]
+   },
+   "comment": "A reader learns this role owns a stream of Nebius Token Factory, focused on inference platform capabilities like APIs, routing, performance, reliability, and enterprise enablement for developers and managed enterprise customers."
+  },
+  {
+   "score": 60,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 2,
+    "conditions": 0,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "We’re building Nebius Token Factory, an AI inference platform for high-performance, cost-efficient workloads at scale",
+     "serving both developers and managed enterprise customers",
+     "public API, routing, performance, reliability and enterprise enablement features"
+    ],
+    "outcomes": [
+     "from strategy and roadmap to launch and adoption",
+     "make inference more scalable, reliable and cost-efficient"
+    ],
+    "context": [
+     "Listed on Nasdaq (NBIS) and headquartered in Amsterdam",
+     "Our team of 1,500+ includes hundreds of engineers",
+     "join a team of PMs under the Inference Platform lead"
+    ],
+    "conditions": [],
+    "requirements_and_process": [
+     "Real technical depth in how AI inference works, including model serving, distributed systems and production infrastructure",
+     "You write crisp PRDs, RFCs and release notes.",
+     "B2B/enterprise experience with technical buyers."
+    ]
+   },
+   "comment": "A reader learns this PM will own part of Nebius Token Factory, an AI inference platform for developers and managed enterprise customers, but gets little about targets, pay, or hiring steps."
+  }
+ ],
+ "product-manager-all-genders-iot-platform-munchen-324245": [
+  {
+   "score": 70,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 1,
+    "conditions": 2,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "As the first dedicated Product Manager (all genders) for our IoT Platform, you own the platform behind our connected hardware fleet.",
+     "every parking event, payment and enforcement case runs through it.",
+     "Take our device and lot health monitoring to the next level, so we know at any time which parking lots work."
+    ],
+    "outcomes": [
+     "run more parking lots without more manual work",
+     "Prioritize by business value and measure the result.",
+     "revenue enabled, costs cut, time saved or downtime reduced"
+    ],
+    "context": [
+     "Together with an experienced engineering team",
+     "You will work closely with System Performance, Customer Success, Technical Implementation, Installations and other Product & Engineering teams."
+    ],
+    "conditions": [
+     "Our hybrid model empowers you to focus from home, get fresh perspectives during workation, and connect in person during our Anchor Days (Tuesday to Thursday)",
+     "access 1,000+ gyms and wellness spots across Germany",
+     "Mac or Windows, in the office or remote"
+    ],
+    "requirements_and_process": [
+     "technically complex B2B, platform or internal products",
+     "backend, cloud and data systems",
+     "technologies such as Kafka and MQTT"
+    ]
+   },
+   "comment": "A reader learns this PM will be the first dedicated owner of Wemolo's IoT platform for connected parking hardware, focusing on fleet health, operations efficiency, and platform capabilities, with hybrid anchor days but no salary or interview process details."
+  },
+  {
+   "score": 70,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 1,
+    "conditions": 2,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "As the first dedicated Product Manager (all genders) for our IoT Platform, you own the platform behind our connected hardware fleet.",
+     "It connects our devices, turns their data into services our products are built on, and gives our Operations teams the tools to run the fleet.",
+     "every parking event, payment and enforcement case runs through it."
+    ],
+    "outcomes": [
+     "Enable new products, device types and markets, and let Operations run more parking lots without more manual work.",
+     "You can show your results in numbers, such as revenue enabled, costs cut, time saved or downtime reduced."
+    ],
+    "context": [
+     "As the first dedicated Product Manager (all genders) for our IoT Platform",
+     "Together with an experienced engineering team",
+     "You will work closely with System Performance, Customer Success, Technical Implementation, Installations and other Product & Engineering teams."
+    ],
+    "conditions": [
+     "Our hybrid model empowers you to focus from home, get fresh perspectives during workation, and connect in person during our Anchor Days (Tuesday to Thursday)",
+     "Whether it’s sustainable bike leasing or a public transport subsidy",
+     "access 1,000+ gyms and wellness spots across Germany"
+    ],
+    "requirements_and_process": [
+     "3 to 5 years as a Product Manager on technically complex B2B, platform or internal products.",
+     "Familiarity with event-driven architectures, distributed systems and technologies such as Kafka and MQTT",
+     "Experience with connected devices, fleet or telematics products, industrial IoT or other hardware-adjacent products"
+    ]
+   },
+   "comment": "A reader learns this is the first dedicated PM owning Wemolo’s IoT platform for a connected parking hardware fleet used by Operations and central to parking events, payments, and enforcement."
+  }
+ ],
+ "remote-in-house-product-manager-123091": [
+  {
+   "score": 50,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 1,
+    "conditions": 0,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "take the reins of our in-house product portfolio at DeepJudge",
+     "drive a 0 to 1 strategy for the in-house vertical",
+     "core legal AI platform"
+    ],
+    "outcomes": [
+     "drive adoption, engagement, and measurable value for our users",
+     "go-to-market priorities"
+    ],
+    "context": [
+     "You will report directly to Head of Product.",
+     "Headquartered in Switzerland with a growing team across North America",
+     "Founded by former Google search engineers with PhDs in AI from ETH Zurich"
+    ],
+    "conditions": [],
+    "requirements_and_process": [
+     "building and launching impactful AI products for in-house legal teams",
+     "Bonus: you’ve worked in/with law firms, legal departments, or regulated industries"
+    ]
+   },
+   "comment": "A reader learns this PM would own a 0-to-1 in-house legal AI product at DeepJudge, reporting to the Head of Product and serving in-house counsel/legal operations customers."
+  },
+  {
+   "score": 50,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 1,
+    "conditions": 0,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "take the reins of our in-house product portfolio at DeepJudge",
+     "drive a 0 to 1 strategy for the in-house vertical",
+     "best serve in-house counsel and legal operations professionals"
+    ],
+    "outcomes": [
+     "drive adoption, engagement, and measurable value for our users",
+     "prioritization, user impact, and business value"
+    ],
+    "context": [
+     "You will report directly to Head of Product.",
+     "Founded by former Google search engineers with PhDs in AI from ETH Zurich",
+     "Headquartered in Switzerland with a growing team across North America"
+    ],
+    "conditions": [],
+    "requirements_and_process": [
+     "building and launching impactful AI products for in-house legal teams",
+     "you’ve worked in/with law firms, legal departments, or regulated industries"
+    ]
+   },
+   "comment": "A reader learns this PM will own a 0-to-1 in-house legal AI product for in-house counsel/legal operations, reporting to the Head of Product, but gets little concrete detail on targets, hiring process, or working conditions."
+  }
+ ],
+ "senior-product-manager-leipzig-312374": [
+  {
+   "score": 70,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 1,
+    "conditions": 2,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "Our customer journeys are complex and highly scalable.",
+     "People explore large assortments, create or remix designs, shop across multiple formats, and build brands as creators.",
+     "You shape how customers create, discover, decide, and buy, using AI and data to drive better outcomes."
+    ],
+    "outcomes": [
+     "Own key commercial KPIs for your domain such as revenue, margin, conversion, or efficiency",
+     "A track record of improving conversion, throughput, customer satisfaction or operational efficiency at scale"
+    ],
+    "context": [
+     "Lead a cross functional team of engineers, designers and analysts",
+     "production sites in the Czech Republic"
+    ],
+    "conditions": [
+     "Berlin, Leipzig or remote within Germany",
+     "30 days of paid vacation",
+     "modern office spaces designed for collaboration"
+    ],
+    "requirements_and_process": [
+     "You can write SQL, work with APIs",
+     "Experience in ecommerce, marketplaces, creator platforms, merchandising, order management or complex supply chain systems",
+     "Experience with AI supported features such as search, recommendations, conversational interfaces or automation"
+    ]
+   },
+   "comment": "A reader learns this PM will own part of Spread Group's personalized-apparel customer journey, applying AI/data to creation, discovery and buying experiences with commercial KPIs, but the posting gives no hiring process or numeric business targets."
+  },
+  {
+   "score": 60,
+   "dims": {
+    "scope": 1,
+    "outcomes": 1,
+    "context": 1,
+    "conditions": 2,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "People explore large assortments, create or remix designs, shop across multiple formats, and build brands as creators.",
+     "You shape how customers create, discover, decide, and buy, using AI and data to drive better outcomes."
+    ],
+    "outcomes": [
+     "Own key commercial KPIs for your domain such as revenue, margin, conversion, or efficiency",
+     "clear success measures and safeguards"
+    ],
+    "context": [
+     "Lead a cross functional team of engineers, designers and analysts",
+     "in Berlin, Leipzig or remote within Germany"
+    ],
+    "conditions": [
+     "in Berlin, Leipzig or remote within Germany",
+     "Enjoy 30 days of paid vacation, attractive employee discounts on our products and partner brands",
+     "modern office spaces designed for collaboration, and regular company events"
+    ],
+    "requirements_and_process": [
+     "You can write SQL, work with APIs and interpret technical metrics",
+     "Experience in ecommerce, marketplaces, creator platforms, merchandising, order management or complex supply chain systems",
+     "Experience with AI supported features such as search, recommendations, conversational interfaces or automation"
+    ]
+   },
+   "comment": "A reader learns this SPM will own a domain in Spread Group's personalized apparel ecommerce journeys, using AI and data to improve commercial KPIs while working with engineers, designers and analysts in Germany."
+  }
+ ],
+ "senior-product-manager-munich-47872": [
+  {
+   "score": 70,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 1,
+    "conditions": 2,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "As freelance Senior Product Manager for CPro, our Belgian brand",
+     "You take new products to launch and shape how the brand looks, speaks and grows.",
+     "Projects are already running, a repositioning is under way"
+    ],
+    "outcomes": [
+     "You deliver the New Product Development projects on the portfolio roadmap end-to-end through to product launch",
+     "You drive the brand positioning , packaging and brand guidelines"
+    ],
+    "context": [
+     "You will be part of the Central Product Development department in Munich",
+     "work closely with the Head of Product Development, the General Manager of CPro in Liège and the central AlphaPet teams"
+    ],
+    "conditions": [
+     "Freelance contract, project-based, until July 2027 (extension possible)",
+     "remote in Germany or in Belgium",
+     "including your CV, your earliest possible start date or notice period, and your salary expectations"
+    ],
+    "requirements_and_process": [
+     "Several years of dog and cat food product management, including EU feed legislation",
+     "Experience in product development with contract manufacturers and in range management",
+     "Fluent French and English (C1)"
+    ]
+   },
+   "comment": "A reader learns this is a freelance remote role through July 2027 owning CPro's Belgian dog and cat food portfolio launches, repositioning, packaging and range work with Munich, Liège and central AlphaPet stakeholders."
+  },
+  {
+   "score": 70,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 1,
+    "conditions": 2,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "As freelance Senior Product Manager for CPro, our Belgian brand",
+     "Projects are already running, a repositioning is under way",
+     "You deliver the New Product Development projects on the portfolio roadmap end-to-end through to product launch"
+    ],
+    "outcomes": [
+     "You take new products to launch and shape how the brand looks, speaks and grows",
+     "through to product launch",
+     "further develop the range architecture and sharpen product communication for each variety"
+    ],
+    "context": [
+     "You will be part of the Central Product Development department in Munich",
+     "work closely with the Head of Product Development, the General Manager of CPro in Liège and the central AlphaPet teams"
+    ],
+    "conditions": [
+     "Freelance contract, project-based, until July 2027 (extension possible), remote in Germany or in Belgium"
+    ],
+    "requirements_and_process": [
+     "Several years of dog and cat food product management, including EU feed legislation, packaging, brand management, and market trends",
+     "Fluent French and English (C1)"
+    ]
+   },
+   "comment": "A reader learns this is a freelance remote product role through July 2027 for CPro pet food, focused on launching and repositioning dog and cat food products under EU feed law with German and Belgian stakeholders."
+  }
+ ],
+ "global-product-director-frankfurt-172478": [
+  {
+   "score": 80,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 2,
+    "conditions": 2,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "Own category management and product development: range architecture, category prioritisation, lifecycle management, and pricing logic",
+     "Build and lead a high-performing, cross-functional product organisation (6 direct reports, 65 Emmies across two topics - category management and product development)",
+     "Lead physical product development -materials, manufacturing, supplier relationships, and cost structures"
+    ],
+    "outcomes": [
+     "Ground all product decisions in deep consumer understanding to drive satisfaction, brand preference, and word-of-mouth",
+     "Think in P&L - defend margin, manage complexity, and prevent range proliferation",
+     "Build the processes and accountability structures that make the product org predictable and high-performing"
+    ],
+    "context": [
+     "Founded in 2015, we have grown into the world’s largest direct-to-consumer (D2C) sleep brand, with a presence in over 20 markets and more than 35 Emma stores across Europe.",
+     "colleagues from over 70 nationalities",
+     "You will be directly reporting to the CEO and Co-founder Dennis"
+    ],
+    "conditions": [
+     "25 vacations days per year, with 1 extra day per year worked (until a limit of 30 days per year).",
+     "A flexible hybrid setup with up to 22 remote days per quarter, and offices in Gutleutviertel - Frankfurt."
+    ],
+    "requirements_and_process": [
+     "Deep expertise in category management - assortment strategy, range architecture, pricing logic, and portfolio decision-making",
+     "Hands-on experience in physical product development - materials, manufacturing, supplier relationships, cost structures",
+     "Experience at scale - 1,000+ people, multi-market, multi-category organisations"
+    ]
+   },
+   "comment": "A reader learns this is a CEO-reporting global product leadership role owning Emma’s sleep category management and physical product development organization of 65 people, with clear domain requirements and concrete hybrid/vacation policies."
+  },
+  {
+   "score": 80,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 2,
+    "conditions": 2,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "Own category management and product development: range architecture, category prioritisation, lifecycle management, and pricing logic",
+     "Build and lead a high-performing, cross-functional product organisation (6 direct reports, 65 Emmies across two topics - category management and product development)",
+     "Lead physical product development -materials, manufacturing, supplier relationships, and cost structures"
+    ],
+    "outcomes": [
+     "Ground all product decisions in deep consumer understanding to drive satisfaction, brand preference, and word-of-mouth",
+     "Think in P&L - defend margin, manage complexity, and prevent range proliferation"
+    ],
+    "context": [
+     "Founded in 2015, we have grown into the world’s largest direct-to-consumer (D2C) sleep brand, with a presence in over 20 markets and more than 35 Emma stores across Europe.",
+     "Act as a co-owner at Senior Leadership level - You will be directly reporting to the CEO and Co-founder Dennis",
+     "A global environment, working daily with diverse perspectives across 4 offices and 70+ nationalities."
+    ],
+    "conditions": [
+     "25 vacations days per year, with 1 extra day per year worked (until a limit of 30 days per year).",
+     "A flexible hybrid setup with up to 22 remote days per quarter, and offices in Gutleutviertel - Frankfurt."
+    ],
+    "requirements_and_process": [
+     "Deep expertise in category management - assortment strategy, range architecture, pricing logic, and portfolio decision-making",
+     "Hands-on experience in physical product development - materials, manufacturing, supplier relationships, cost structures",
+     "Background in branded consumer goods with proprietary R&D (not retail-only or pure trading)"
+    ]
+   },
+   "comment": "A reader learns this role owns Emma’s global sleep product category and physical product development organization, leading 6 direct reports and 65 people while managing assortment, pricing, suppliers, margins, and hybrid work from Frankfurt."
+  }
+ ],
+ "ai-research-lab-co-founder-head-of-product-germany-426284": [
+  {
+   "score": 80,
+   "dims": {
+    "scope": 2,
+    "outcomes": 2,
+    "context": 1,
+    "conditions": 2,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "entrepreneurs building ventures such as AI research labs",
+     "Turn an ambitious artificial intelligence idea into a company of your own",
+     "Iterate with program support until you reach product-market fit"
+    ],
+    "outcomes": [
+     "Ambition to scale the business to more than €100 million in revenue",
+     "Iterate with program support until you reach product-market fit",
+     "Work with coaches to get your startup ready for investment"
+    ],
+    "context": [
+     "listed on behalf of a partner company, who manages all applications and next steps",
+     "Experienced founders will coach you on hiring, fundraising and building the business",
+     "A community of founders, peers and investors will support your journey"
+    ],
+    "conditions": [
+     "Fully remote participation.",
+     "a salary while building your startup or up to €500,000 in funding",
+     "Weekly one-to-one guidance from experienced founders of high-value companies"
+    ],
+    "requirements_and_process": [
+     "Our system identifies the top-fitting candidates, and this shortlist is then shared directly with the hiring company.",
+     "The final decision and next steps (interviews, assessments) are managed by their internal team."
+    ]
+   },
+   "comment": "A reader learns this is a remote founder-in-residence style AI venture opportunity with coaching, possible salary or up to €500,000 funding, and an ambition to build toward €100M+ revenue."
+  },
+  {
+   "score": 80,
+   "dims": {
+    "scope": 2,
+    "outcomes": 2,
+    "context": 1,
+    "conditions": 2,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "Turn an ambitious artificial intelligence idea into a company of your own",
+     "This fully remote opportunity is for entrepreneurs building ventures such as AI research labs.",
+     "Iterate with program support until you reach product-market fit."
+    ],
+    "outcomes": [
+     "Ambition to scale the business to more than €100 million in revenue.",
+     "Prepare to raise funding: Work with coaches to get your startup ready for investment.",
+     "Iterate with program support until you reach product-market fit."
+    ],
+    "context": [
+     "Experienced founders will coach you on hiring, fundraising and building the business.",
+     "A community of founders, peers and investors will support your journey.",
+     "from product iteration to market fit and growth"
+    ],
+    "conditions": [
+     "Fully remote participation.",
+     "A choice between a salary while building your startup or up to €500,000 in funding (terms to be confirmed).",
+     "Weekly one-to-one guidance from experienced founders of high-value companies."
+    ],
+    "requirements_and_process": [
+     "We use an AI-powered matching process to ensure your application is reviewed quickly, objectively, and fairly against the role's core requirements.",
+     "this shortlist is then shared directly with the hiring company.",
+     "The final decision and next steps (interviews, assessments) are managed by their internal team."
+    ]
+   },
+   "comment": "A reader learns this is a remote, venture-builder-style founder role to create an AI startup from idea/pre-PMF stage, with coaching, possible funding, and an ambition to exceed €100M revenue."
+  }
+ ],
+ "remote-director-of-product-76937": [
+  {
+   "score": 80,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 2,
+    "conditions": 2,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "We’re building agents that take on the task lists, forms, and timelines people used to manage by hand",
+     "Our customers run complex, regulated programs on Salesforce",
+     "the team you lead spans three products and two countries"
+    ],
+    "outcomes": [
+     "Turn AI capability into measurable customer outcomes and revenue",
+     "Personally own hands-on product areas and deliverables end to end (discovery, PRDs, prototypes, launch, and adoption)"
+    ],
+    "context": [
+     "We’re one team of 80+ people serving 750+ customers across North America and Europe",
+     "you report to the Head of AI",
+     "In November 2026, Main Capital Partners invested in TaskRay and brought it together with Cloud Coach and JustOn"
+    ],
+    "conditions": [
+     "This position is remote (U.S. only ).",
+     "up to 10% travel time",
+     "The estimated salary range is between $190,000-220,000 per year."
+    ],
+    "requirements_and_process": [
+     "Has shipped AI to production: LLM features or agents in front of real customers",
+     "Prototypes with tools like Claude Code, Cursor, or Lovable",
+     "Salesforce ecosystem experience, ideally an AppExchange ISV."
+    ]
+   },
+   "comment": "A reader learns this Director will lead AI agent product strategy for Salesforce-based onboarding, PSA, and billing products across a newly combined 80+ person company serving 750+ customers, with remote U.S. work and $190K-$220K pay."
+  },
+  {
+   "score": 80,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 2,
+    "conditions": 2,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "Our products help teams run onboarding, project delivery, services staffing, time tracking, project budgets, and billing, all built on Salesforce.",
+     "We’re building agents that take on the task lists, forms, and timelines people used to manage by hand",
+     "the team you lead spans three products and two countries"
+    ],
+    "outcomes": [
+     "Turn AI capability into measurable customer outcomes and revenue",
+     "launch, and adoption"
+    ],
+    "context": [
+     "one team of 80+ people serving 750+ customers across North America and Europe",
+     "you report to the Head of AI",
+     "In November 2026, Main Capital Partners invested in TaskRay and brought it together with Cloud Coach and JustOn."
+    ],
+    "conditions": [
+     "This position is remote (U.S. only ).",
+     "up to 10% travel time",
+     "The estimated salary range is between $190,000-220,000 per year."
+    ],
+    "requirements_and_process": [
+     "Has shipped AI to production: LLM features or agents in front of real customers, with evals that showed whether they worked.",
+     "Prototypes with tools like Claude Code, Cursor, or Lovable before the meeting",
+     "Salesforce ecosystem experience, ideally an AppExchange ISV."
+    ]
+   },
+   "comment": "A reader learns this Director of Product will lead AI agent product strategy across Salesforce-based onboarding, PSA, and billing products for an 80+ person, 750+ customer company with remote U.S. work and a $190K–$220K salary range."
+  }
+ ],
+ "head-of-product-germany-342852": [
+  {
+   "score": 80,
+   "dims": {
+    "scope": 2,
+    "outcomes": 2,
+    "context": 2,
+    "conditions": 1,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "Graswald AI is the AI production suite for fashion.",
+     "Brands use us to create all their product-page content (packshots, on-model images, video and campaigns) without a physical shoot",
+     "Next come self-serve and agent-driven workflows, open APIs and integrations, video, and a move upstream into digital product design"
+    ],
+    "outcomes": [
+     "First 90 days: you've shared a product strategy and vision the leadership team has signed up to",
+     "First 12 months: the product moves business metrics customers notice (activation, throughput and expansion)",
+     "Onboarding and time-to-first-generation have clear targets you're driving towards."
+    ],
+    "context": [
+     "We work with 75+ enterprise brands including Puma, Vaude and Orendt Studios.",
+     "After pivoting fully into fashion in early 2025, revenue grew about 20x that year.",
+     "We're remote-first across 7+ countries and async by default."
+    ],
+    "conditions": [
+     "Location: remote-first, anchored to CET hours, with occasional travel to customers and our annual offsite in Europe.",
+     "Compensation: Competitive salary alongside equity/VSOP participation."
+    ],
+    "requirements_and_process": [
+     "8+ years in product management, with B2B SaaS experience and at least one product taken from discovery to scale.",
+     "You've shipped AI or ML-powered products, and you're comfortable with probabilistic outputs, evaluation and fast-moving model capabilities.",
+     "APIs, integrations (PIM/DAM) or developer and agent-facing products."
+    ]
+   },
+   "comment": "A reader learns this is a product leadership role owning Graswald's fashion AI content suite and expansion into self-serve, APIs, video and design workflows, with success tied to activation, throughput and expansion."
+  },
+  {
+   "score": 80,
+   "dims": {
+    "scope": 2,
+    "outcomes": 2,
+    "context": 2,
+    "conditions": 1,
+    "requirements_and_process": 1
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "Graswald AI is the AI production suite for fashion.",
+     "Next come self-serve and agent-driven workflows, open APIs and integrations, video, and a move upstream into digital product design: sketches, CAD and tech packs.",
+     "Cut time from sign-up to first great image, reduce clicks and manual styling, and make review the main job for our users."
+    ],
+    "outcomes": [
+     "First 90 days: you've shared a product strategy and vision the leadership team has signed up to",
+     "First 12 months: the product moves business metrics customers notice (activation, throughput and expansion)",
+     "Onboarding and time-to-first-generation have clear targets you're driving towards."
+    ],
+    "context": [
+     "We work with 75+ enterprise brands including Puma, Vaude and Orendt Studios.",
+     "After pivoting fully into fashion in early 2025, revenue grew about 20x that year.",
+     "We're remote-first across 7+ countries and async by default."
+    ],
+    "conditions": [
+     "Location: remote-first, anchored to CET hours, with occasional travel to customers and our annual offsite in Europe."
+    ],
+    "requirements_and_process": [
+     "You've shipped AI or ML-powered products, and you're comfortable with probabilistic outputs, evaluation and fast-moving model capabilities.",
+     "APIs, integrations (PIM/DAM) or developer and agent-facing products.",
+     "Fashion, retail, e-commerce or creative tooling (CAD, 3D, design)."
+    ]
+   },
+   "comment": "A reader learns this Head of Product will lead Graswald's fashion AI content suite into self-serve, APIs, video and design workflows for enterprise brands, with time-bound success expectations but limited compensation detail."
+  }
+ ],
+ "product-manager-italy-market-berlin-221648": [
+  {
+   "score": 90,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 2,
+    "conditions": 2,
+    "requirements_and_process": 2
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "Italy is one of Europe's largest solar markets and added 4.83 GW of solar in the first nine months of 2026 across almost 150,000 projects.",
+     "Drive Italian localisation end to end, from design and offers to invoicing and technical documentation",
+     "Own the regulatory side (Modello Unico, GSE, Terna's Gaudì, DiCo under DM 37/08, Conto Termico 3.0 and taxdeductions)"
+    ],
+    "outcomes": [
+     "own KPIs such as sellability and win rate",
+     "Define our positioning in Italy: why installers switch to autarc and where we beat the tools they use today"
+    ],
+    "context": [
+     "a significant number of Italian installers already run their solar, storage, heat pump and air conditioning business on autarc",
+     "supported by a dedicated local team",
+     "You join a team of 7 product managers that works very closely with our CEO."
+    ],
+    "conditions": [
+     "We work with high intensity and you will travel across Italy regularly.",
+     "Modern equipment: MacBook and 27″ monitor.",
+     "Annual team retreat plus regular team events."
+    ],
+    "requirements_and_process": [
+     "You know Italian installer software.",
+     "Deep understanding of the Italian energy market, or the ability to get there fast: Modello Unico, GSE, DiCo and incentives are your daily language",
+     "Culture fit call Product case: how you would shape autarc's Italy product Final on-site interview with the CEO and the team"
+    ]
+   },
+   "comment": "A reader learns this PM owns the Italy product for installer solar/HVAC workflows, including Italian regulations, localization, customer travel, market KPIs, and a defined interview process."
+  },
+  {
+   "score": 90,
+   "dims": {
+    "scope": 2,
+    "outcomes": 1,
+    "context": 2,
+    "conditions": 2,
+    "requirements_and_process": 2
+   },
+   "unverified": 0,
+   "evidence": {
+    "scope": [
+     "Italy is one of Europe's largest solar markets and added 4.83 GW of solar in the first nine months of 2026 across almost 150,000 projects.",
+     "Drive Italian localisation end to end, from design and offers to invoicing and technical documentation",
+     "Own the regulatory side (Modello Unico, GSE, Terna's Gaudì, DiCo under DM 37/08, Conto Termico 3.0 and taxdeductions)"
+    ],
+    "outcomes": [
+     "own KPIs such as sellability and win rate"
+    ],
+    "context": [
+     "supported by a dedicated local team",
+     "You join a team of 7 product managers that works very closely with our CEO.",
+     "This is a builder role in an extremely fast-growing venture"
+    ],
+    "conditions": [
+     "We work with high intensity and you will travel across Italy regularly.",
+     "Modern equipment: MacBook and 27″ monitor.",
+     "Annual team retreat plus regular team events."
+    ],
+    "requirements_and_process": [
+     "You know Italian installer software.",
+     "Deep understanding of the Italian energy market, or the ability to get there fast: Modello Unico, GSE, DiCo and incentives are your daily language",
+     "Culture fit call Product case: how you would shape autarc's Italy product Final on-site interview with the CEO and the team"
+    ]
+   },
+   "comment": "A reader learns this PM will own Italy-specific product localization and regulation for installer software in a large solar market, with field travel, concrete KPIs, a 7-PM team, and a defined interview process."
+  }
+ ]
+}

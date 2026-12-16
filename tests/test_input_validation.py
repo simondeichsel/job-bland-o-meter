@@ -94,3 +94,18 @@ def test_batch_separates_valid_rejected_and_duplicates():
         "DUPLICATE_SOURCE_RECORD",  # same slug twice in the batch
         "DUPLICATE_SOURCE_RECORD",  # already in the sheet
     ]
+
+
+def test_list_items_become_lines_but_inline_tags_do_not():
+    from src.input_validation import html_to_text
+
+    raw = "&lt;p&gt;We use &lt;b&gt;Jira&lt;/b&gt; daily.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Own   checkout&lt;/li&gt;&lt;li&gt;Grow Italy&lt;/li&gt;&lt;/ul&gt;"
+    assert html_to_text(raw) == "We use Jira daily.\nOwn checkout\nGrow Italy"
+
+
+def test_sentences_split_at_lines_and_sentence_ends():
+    from src.sentences import numbered, split_units
+
+    units = split_units("About us. We build boats.\nOwn the roadmap\nOK\ne.g. small teams")
+    assert units == ["About us.", "We build boats.", "Own the roadmap", "e.g. small teams"]  # "OK" is too short
+    assert numbered(units[:2]) == "[1] About us.\n[2] We build boats."

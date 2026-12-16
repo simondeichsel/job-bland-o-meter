@@ -8,7 +8,7 @@ import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 
 from src.errors import IntegrationError
 from src.records import ValidatedJob
@@ -33,10 +33,21 @@ OPTIONAL_FIELDS: dict[str, type] = {
 }
 
 
+BLOCK_TAGS = ["p", "li", "br", "h1", "h2", "h3", "h4", "h5", "h6", "div", "tr", "ul", "ol", "blockquote"]
+
+
 def html_to_text(raw_html: str) -> str:
-    """Arbeitnow sends escaped HTML ("&lt;p&gt;..."). Unescape, remove tags, collapse whitespace."""
+    """Arbeitnow sends escaped HTML ("&lt;p&gt;..."). Unescape and remove tags.
+
+    Paragraphs, list items and headings become separate lines (so every bullet can be judged on its own);
+    whitespace inside a line is collapsed and empty lines are dropped.
+    """
     soup = BeautifulSoup(html.unescape(raw_html), "html.parser")
-    return re.sub(r"\s+", " ", soup.get_text(" ")).strip()
+    for tag in soup.find_all(BLOCK_TAGS):
+        tag.insert_before(NavigableString("\n"))
+        tag.insert_after(NavigableString("\n"))
+    lines = (re.sub(r"\s+", " ", line).strip() for line in soup.get_text(" ").split("\n"))
+    return "\n".join(line for line in lines if line)
 
 
 def _has_type(value: object, expected: type) -> bool:

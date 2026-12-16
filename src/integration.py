@@ -27,13 +27,15 @@ from src.llm_transform import Provider, build_messages, make_provider, record_re
 from src.locations import germany_or_remote
 from src.output_validation import validate_row
 from src.records import SheetRow, ValidatedJob
-from src.scoring import count_facts, label_for, score_for
+from src.scoring import count_facts, count_tags, label_for, score_for
+from src.sentences import split_units
 from src.sheets_client import MockSheetClient, SheetClient, make_client
 from src.source_client import DEFAULT_KEYWORDS, DEFAULT_PAGES, MAX_JOBS, MAX_PAGES, exclude_student_roles, fetch_jobs, filter_by_keywords, load_from_file
 
 DEMO_FILE = Path("examples/demo_postings.json")
 DEMO_SHEET = Path("output/demo_sheet.csv")
 LOCATION_RULES = {"germany_or_remote": germany_or_remote, "any": None}
+MAX_TELLING_CHARS = 250  # per telling sentence in the sheet cell; the full text is in the evidence file
 
 
 @dataclass
@@ -48,9 +50,10 @@ class RunResult:
 def build_row(job: ValidatedJob, answer: dict, model: str, evidence_ref: str, run_date: str) -> SheetRow:
     """Deterministic: every column is copied from the source or computed by code from verified facts."""
     facts = answer["facts"]
-    found = count_facts(facts)
-    score = score_for(found)
-    phrases = answer["boilerplate_phrases"]
+    specific, generic = count_tags(answer["sentence_tags"])
+    score = score_for(specific, generic)
+    units = split_units(job["description_text"])
+    telling = [_cut(units[n - 1]) for n in answer["telling_sentences"]]
     return {
         "job_id": job["job_id"],
         "run_date": run_date,
@@ -61,15 +64,21 @@ def build_row(job: ValidatedJob, answer: dict, model: str, evidence_ref: str, ru
         "url": job["url"],
         "label": label_for(score),
         "specificity_score": score,
-        "facts_found": found,
+        "specific_sentences": specific,
+        "generic_sentences": generic,
+        "facts_found": count_facts(facts),
         "salary": facts["salary"] or "",
         "remote_policy": facts["remote_policy"]["value"],
-        "boilerplate_count": len(phrases),
-        "top_boilerplate": " | ".join(phrases[:3]),
+        "telling_sentences": " | ".join(telling),
         "summary": answer["summary"],
         "model": model,
         "evidence_ref": evidence_ref,
     }
+
+
+def _cut(sentence: str) -> str:
+    sentence = sentence.replace(" | ", " / ")  # " | " separates the sentences in the cell
+    return sentence if len(sentence) <= MAX_TELLING_CHARS else sentence[: MAX_TELLING_CHARS - 1].rstrip() + "…"
 
 
 def select_jobs(valid: list[ValidatedJob], keywords: list[str], max_jobs: int, location_rule) -> list[ValidatedJob]:
@@ -132,7 +141,7 @@ def run(
             result.counts["written" if not dry_run else "dry_run"] += 1
             result.counts["warnings"] += len(outcome.warnings)
             note = f"  {len(outcome.warnings)} fact(s) removed" if outcome.warnings else ""
-            log(f"  {n:>2}/{len(jobs)} {row['label']:<4} {row['specificity_score']:>3}  {job['company'][:22]:<22} {job['title'][:48]}{note}")
+            log(f"  {n:>2}/{len(jobs)} {row['label']:<12} {row['specificity_score']:>3}  {job['company'][:22]:<22} {job['title'][:48]}{note}")
         except IntegrationError as err:
             record["error"] = err.to_dict()
             record["llm_attempts"] = getattr(err, "attempts", record.get("llm_attempts"))
@@ -168,7 +177,7 @@ def _finish(result: RunResult, evidence: RunEvidence, provider: Provider, log) -
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Score job postings for concreteness and write them to a sheet.")
+    parser = argparse.ArgumentParser(description="Rate how much each job posting tells you (clear / some details / vague) and write it to a sheet.")
     parser.add_argument("--demo", action="store_true", help="no key needed: example postings + recorded LLM answers → output/demo_sheet.csv")
     parser.add_argument("--from-file", type=Path, help="read postings from a JSON file instead of the Arbeitnow API")
     parser.add_argument("--pages", type=int, default=DEFAULT_PAGES, choices=range(1, MAX_PAGES + 1), metavar=f"1-{MAX_PAGES}")

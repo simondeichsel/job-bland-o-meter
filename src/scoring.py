@@ -1,4 +1,8 @@
-"""Deterministic scoring rules from section 3 of contracts.md. Code, not the LLM, computes these."""
+"""Deterministic scoring rules from section 3 of contracts.md. Code, not the LLM, computes these.
+
+The LLM tags each sentence: S (specific: says something about this job that cannot be guessed from the
+company and the title), G (generic) or A (admin: headings, legal text, how to apply). Code counts the tags.
+"""
 
 from __future__ import annotations
 
@@ -9,18 +13,29 @@ from src.records import Label
 TOTAL_FACTS = 8
 MIN_RESPONSIBILITIES = 2  # one concrete responsibility is not yet "found"
 
+SHORT_POSTING_PRIOR = 5   # imaginary generic sentences: a few specific sentences cannot reach a top score
+# Round thresholds fitted on the 20 hand-labelled postings (evidence/specificity_evaluation.md).
+# Not yet confirmed on a new blind set.
+CLEAR_MIN_SCORE, SOME_MIN_SCORE = 35, 25
 
-def score_for(facts_found: int) -> int:
-    return round(100 * facts_found / TOTAL_FACTS)
+
+def count_tags(tags: list[str]) -> tuple[int, int]:
+    """(specific, generic). Admin sentences count for neither."""
+    return tags.count("S"), tags.count("G")
+
+
+def score_for(specific: int, generic: int) -> int:
+    """Share of specific sentences, corrected for short postings: 100 * S / (S + G + 5)."""
+    return round(100 * specific / (specific + generic + SHORT_POSTING_PRIOR))
 
 
 def label_for(score: int) -> Label:
-    """read if score >= 50, skim if 25 to 49, skip if under 25."""
-    if score >= 50:
-        return "read"
-    if score >= 25:
-        return "skim"
-    return "skip"
+    """clear if score >= 35, some details if 25 to 34, vague if under 25."""
+    if score >= CLEAR_MIN_SCORE:
+        return "clear"
+    if score >= SOME_MIN_SCORE:
+        return "some details"
+    return "vague"
 
 
 def count_facts(facts: dict[str, Any]) -> int:

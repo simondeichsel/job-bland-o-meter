@@ -19,7 +19,7 @@ flowchart LR
     end
 
     subgraph EXT2["⚠️ Untrusted output: LLM provider"]
-        F[5. OpenAI API<br/>extract facts + boilerplate]
+        F[5. LLM API<br/>tag numbered sentences + quote facts]
     end
 
     subgraph EXT3["🔑 Authenticated: destination system"]

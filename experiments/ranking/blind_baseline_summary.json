@@ -1,0 +1,19 @@
+{
+  "run_id": "2026-12-16T14-11-11",
+  "model": "gpt-5.5",
+  "provider": "openai",
+  "counts": {
+    "fetched": 10,
+    "valid": 10,
+    "selected": 10,
+    "dry_run": 10,
+    "warnings": 1
+  },
+  "labels": {
+    "read": 8,
+    "skim": 2
+  },
+  "rejected_at_input": [],
+  "not_written": [],
+  "fatal": null
+}

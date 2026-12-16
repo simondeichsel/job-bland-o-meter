@@ -1,0 +1,180 @@
+{
+  "job_id": "chief-product-officer-berlin-49651",
+  "source": {
+    "job_id": "chief-product-officer-berlin-49651",
+    "company": "Ralph",
+    "title": "Chief Product Officer (m/w/d)",
+    "url": "https://www.arbeitnow.com/jobs/companies/ralph/chief-product-officer-berlin-49651",
+    "created_at": 1797424812,
+    "posted_date": "2026-12-16",
+    "description_text": "Ralph baut das Operating System für Wohnimmobilien. Der Markt ist riesig, und er läuft noch größtenteils auf Aktenordnern, Outlook und USB-Sticks. Wir sind der erste AI Property Manager, der auf einem eigenen Operating System läuft, und betreiben Gebäude damit End-to-End. Ralph OS automatisiert Zahlungen, Buchhaltung, Compliance und Kommunikation. AI-Agenten bereiten die Arbeit vor, und unser Team gibt sie frei. Die Hausverwaltung ist unser Einstieg. Das Ziel ist die neue Infrastruktur für die ganze Kategorie, mit Fintech, Versicherung und Finanzierung auf derselben Plattform. Heute verwalten wir über 10.000 Wohneinheiten und wachsen schnell, organisch und durch Zukäufe. Verantwortung bekommst du bei uns früh, und was du baust, nutzen wir direkt im Alltag.\nDeine Rolle\nDu baust bei Ralph die Produktorganisation auf und bist dabei die erste Produktperson im Team. Durch AI verändert sich die Zusammenarbeit zwischen Produkt, Engineering und Design gerade grundlegend, und wir wollen sie bewusst neu denken statt nach dem alten Lehrbuch aufzusetzen. Du gestaltest Vision, Organisation und Prozesse und treibst gleichzeitig selbst Produktthemen von der ersten Idee bis zum Rollout.\nDeine Aufgaben\nProduktorganisation & Prozesse aufbauen\nDu baust unsere Produktorganisation auf und definierst, wie Produkt, Engineering und Design im Zeitalter von AI zusammenarbeiten.\nDu etablierst schlanke Produktprozesse und Prinzipien, die schnelles Lernen ermöglichen – Backlog-Grooming ist dabei nebensächlich.\nDu stellst das Produktteam ein und entwickelst es weiter.\nProduktvision verantworten\nDu verantwortest Produktvision, Strategie und Roadmap für unsere Kernprodukte – insbesondere unser Eigentümer-Portal und das interne Operations-Dashboard.\nDu arbeitest eng mit Julius (CEO), Cip (CTO) und unserem In-House Verwalterteam zusammen und triffst Produktentscheidungen nah am realen Betrieb.\nSelbst Produktthemen treiben (IC)\nDu gehst selbst tief in unsere Verwaltungsprozesse hinein und übersetzt sie in digitale Workflows, in denen AI echten Mehrwert liefert statt Feature-Kosmetik.\nDu treibst eigene Themen end-to-end: vom Problemverständnis über Prototyp und Test bis zum Rollout – inklusive der Frage, ob wir überhaupt Software brauchen oder erst den Prozess ändern.\nDu validierst Annahmen mit Kunden und internen Nutzern – lieber ein schneller Test mit drei Verwaltern als ein perfektes Konzeptdokument.\nBeispielhafte Projekte\nAI Co- und Auto-Pilot für unsere Property Manager\nMobile App für Eigentümer und Mieter mit voller Transparenz über Finanzen\nDeutschlandweit genutzter Control-Tower für das Leadership Team\nDas bringst du mit\nBerufserfahrung: Mind. 8 Jahre im Produktmanagement im Tech- oder Startup-Umfeld\nErfahrung im Aufbau von Produktteams und Produktprozessen, idealerweise in einer frühen Phase oder in einem skalierenden Startup, und Erfahrung außerhalb der Beratung\nHands-on-Mindset: Du willst selbst Produkte bauen und nicht nur Teams führen\nEine klare Haltung dazu, wie AI die Zusammenarbeit von Produkt, Engineering und Design verändert, und Lust, das praktisch auszuprobieren\nStarke analytische Fähigkeiten und klare Priorisierung: Du denkst Business-Ziele und Nutzerbedürfnisse zusammen\nBonus: Erfahrung im PropTech oder in prozessorientierten Geschäftsmodellen\nBonus: Erfahrung damit, analoge, fragmentierte Prozesse gemeinsam mit Nutzer:innen vor Ort zu digitalisieren\nBonus: Du bewegst dich sicher zwischen Entwickler:innen, Designer:innen und Verwalter:innen und zwischen Detail und Gesamtbild\nStrukturierte Arbeitsweise, hohe Verbindlichkeit und Eigenverantwortung\nStarkes Kommunikationsvermögen & Offenheit für neue Herausforderungen und digitale Tools\nDeutsch: C1 oder höher & Englisch: C1 oder höher\nDas bieten wir\nModernes Setup: MacBook, iPhone und moderne Tools von Tag eins\nEigenverantwortliches Arbeiten ohne Mikromanagement\nHybrides Arbeiten\nUrban Sports Club Zuschuss\nRegelmäßige Team-Events, Team-Lunches und Getränke im Büro\nBewerbungsprozess\nIntro Call (ca. 30 Min.) mit Recruiting\nKennenlerngespräch (ca. 30 Min., remote)\nFachgespräch mit Tech inklusive erstem Teil der Fallstudie (remote)\nVor Ort in Berlin: zweiter Teil der Fallstudie und Kennenlernen von Kolleg:innen aus verschiedenen Teams\nFinales Gespräch mit der Geschäftsführung\nAngebot\nEckdaten\nStandort: Berlin\nAnstellungsart: Angestellte/r\nArbeitszeit: Vollzeit\nArbeitsmodell: Hybrid\nBüroregelung: 2 Tage pro Woche im Büro in Berlin\nWir freuen uns über Bewerbungen von allen, unabhängig von Alter, Geschlecht, Herkunft, Religion, Behinderung oder sexueller Identität.\nFind more English Speaking Jobs in Germany on Arbeitnow",
+    "remote": false,
+    "location": "Berlin HQ",
+    "tags": [
+      "Product"
+    ],
+    "job_types": [
+      "Full Time"
+    ]
+  },
+  "llm_input": "Title: Chief Product Officer (m/w/d)\nCompany: Ralph\n\n<posting>\n[1] Ralph baut das Operating System für Wohnimmobilien.\n[2] Der Markt ist riesig, und er läuft noch größtenteils auf Aktenordnern, Outlook und USB-Sticks.\n[3] Wir sind der erste AI Property Manager, der auf einem eigenen Operating System läuft, und betreiben Gebäude damit End-to-End.\n[4] Ralph OS automatisiert Zahlungen, Buchhaltung, Compliance und Kommunikation.\n[5] AI-Agenten bereiten die Arbeit vor, und unser Team gibt sie frei.\n[6] Die Hausverwaltung ist unser Einstieg.\n[7] Das Ziel ist die neue Infrastruktur für die ganze Kategorie, mit Fintech, Versicherung und Finanzierung auf derselben Plattform.\n[8] Heute verwalten wir über 10.000 Wohneinheiten und wachsen schnell, organisch und durch Zukäufe.\n[9] Verantwortung bekommst du bei uns früh, und was du baust, nutzen wir direkt im Alltag.\n[10] Deine Rolle\n[11] Du baust bei Ralph die Produktorganisation auf und bist dabei die erste Produktperson im Team.\n[12] Durch AI verändert sich die Zusammenarbeit zwischen Produkt, Engineering und Design gerade grundlegend, und wir wollen sie bewusst neu denken statt nach dem alten Lehrbuch aufzusetzen.\n[13] Du gestaltest Vision, Organisation und Prozesse und treibst gleichzeitig selbst Produktthemen von der ersten Idee bis zum Rollout.\n[14] Deine Aufgaben\n[15] Produktorganisation & Prozesse aufbauen\n[16] Du baust unsere Produktorganisation auf und definierst, wie Produkt, Engineering und Design im Zeitalter von AI zusammenarbeiten.\n[17] Du etablierst schlanke Produktprozesse und Prinzipien, die schnelles Lernen ermöglichen – Backlog-Grooming ist dabei nebensächlich.\n[18] Du stellst das Produktteam ein und entwickelst es weiter.\n[19] Produktvision verantworten\n[20] Du verantwortest Produktvision, Strategie und Roadmap für unsere Kernprodukte – insbesondere unser Eigentümer-Portal und das interne Operations-Dashboard.\n[21] Du arbeitest eng mit Julius (CEO), Cip (CTO) und unserem In-House Verwalterteam zusammen und triffst Produktentscheidungen nah am realen Betrieb.\n[22] Selbst Produktthemen treiben (IC)\n[23] Du gehst selbst tief in unsere Verwaltungsprozesse hinein und übersetzt sie in digitale Workflows, in denen AI echten Mehrwert liefert statt Feature-Kosmetik.\n[24] Du treibst eigene Themen end-to-end: vom Problemverständnis über Prototyp und Test bis zum Rollout – inklusive der Frage, ob wir überhaupt Software brauchen oder erst den Prozess ändern.\n[25] Du validierst Annahmen mit Kunden und internen Nutzern – lieber ein schneller Test mit drei Verwaltern als ein perfektes Konzeptdokument.\n[26] Beispielhafte Projekte\n[27] AI Co- und Auto-Pilot für unsere Property Manager\n[28] Mobile App für Eigentümer und Mieter mit voller Transparenz über Finanzen\n[29] Deutschlandweit genutzter Control-Tower für das Leadership Team\n[30] Das bringst du mit\n[31] Berufserfahrung: Mind.\n[32] 8 Jahre im Produktmanagement im Tech- oder Startup-Umfeld\n[33] Erfahrung im Aufbau von Produktteams und Produktprozessen, idealerweise in einer frühen Phase oder in einem skalierenden Startup, und Erfahrung außerhalb der Beratung\n[34] Hands-on-Mindset: Du willst selbst Produkte bauen und nicht nur Teams führen\n[35] Eine klare Haltung dazu, wie AI die Zusammenarbeit von Produkt, Engineering und Design verändert, und Lust, das praktisch auszuprobieren\n[36] Starke analytische Fähigkeiten und klare Priorisierung: Du denkst Business-Ziele und Nutzerbedürfnisse zusammen\n[37] Bonus: Erfahrung im PropTech oder in prozessorientierten Geschäftsmodellen\n[38] Bonus: Erfahrung damit, analoge, fragmentierte Prozesse gemeinsam mit Nutzer:innen vor Ort zu digitalisieren\n[39] Bonus: Du bewegst dich sicher zwischen Entwickler:innen, Designer:innen und Verwalter:innen und zwischen Detail und Gesamtbild\n[40] Strukturierte Arbeitsweise, hohe Verbindlichkeit und Eigenverantwortung\n[41] Starkes Kommunikationsvermögen & Offenheit für neue Herausforderungen und digitale Tools\n[42] Deutsch: C1 oder höher & Englisch: C1 oder höher\n[43] Das bieten wir\n[44] Modernes Setup: MacBook, iPhone und moderne Tools von Tag eins\n[45] Eigenverantwortliches Arbeiten ohne Mikromanagement\n[46] Hybrides Arbeiten\n[47] Urban Sports Club Zuschuss\n[48] Regelmäßige Team-Events, Team-Lunches und Getränke im Büro\n[49] Bewerbungsprozess\n[50] Intro Call (ca.\n[51] 30 Min.) mit Recruiting\n[52] Kennenlerngespräch (ca.\n[53] 30 Min., remote)\n[54] Fachgespräch mit Tech inklusive erstem Teil der Fallstudie (remote)\n[55] Vor Ort in Berlin: zweiter Teil der Fallstudie und Kennenlernen von Kolleg:innen aus verschiedenen Teams\n[56] Finales Gespräch mit der Geschäftsführung\n[57] Angebot\n[58] Eckdaten\n[59] Standort: Berlin\n[60] Anstellungsart: Angestellte/r\n[61] Arbeitszeit: Vollzeit\n[62] Arbeitsmodell: Hybrid\n[63] Büroregelung: 2 Tage pro Woche im Büro in Berlin\n[64] Wir freuen uns über Bewerbungen von allen, unabhängig von Alter, Geschlecht, Herkunft, Religion, Behinderung oder sexueller Identität.\n[65] Find more English Speaking Jobs in Germany on Arbeitnow\n</posting>",
+  "model": "command-a-03-2025",
+  "llm_attempts": [
+    {
+      "attempt": 1,
+      "raw_text": "{\n  \"facts\": {\n    \"salary\": null,\n    \"remote_policy\": {\n      \"value\": \"hybrid\",\n      \"quote\": \"Hybrides Arbeiten\"\n    },\n    \"team_or_reporting_line\": \"Du arbeitest eng mit Julius (CEO), Cip (CTO) und unserem In-House Verwalterteam zusammen und triffst Produktentscheidungen nah am realen Betrieb.\",\n    \"tools_and_tech\": [],\n    \"measurable_responsibilities\": [\n      \"AI Co- und Auto-Pilot für unsere Property Manager\",\n      \"Mobile App für Eigentümer und Mieter mit voller Transparenz über Finanzen\",\n      \"Deutschlandweit genutzter Control-Tower für das Leadership Team\"\n    ],\n    \"hiring_process\": \"Intro Call (ca. 30 Min.) mit Recruiting, Kennenlerngespräch (ca. 30 Min., remote), Fachgespräch mit Tech inklusive erstem Teil der Fallstudie (remote), Vor Ort in Berlin: zweiter Teil der Fallstudie und Kennenlernen von Kolleg:innen aus verschiedenen Teams, Finales Gespräch mit der Geschäftsführung, Angebot\",\n    \"experience_required\": \"Mind. 8 Jahre im Produktmanagement im Tech- oder Startup-Umfeld\",\n    \"language_requirements\": \"Deutsch: C1 oder höher & Englisch: C1 oder höher\"\n  },\n  \"sentence_tags\": {\n    \"1\": \"G\",\n    \"2\": \"G\",\n    \"3\": \"G\",\n    \"4\": \"G\",\n    \"5\": \"G\",\n    \"6\": \"G\",\n    \"7\": \"G\",\n    \"8\": \"S\",\n    \"9\": \"G\",\n    \"10\": \"A\",\n    \"11\": \"S\",\n    \"12\": \"S\",\n    \"13\": \"G\",\n    \"14\": \"A\",\n    \"15\": \"G\",\n    \"16\": \"S\",\n    \"17\": \"S\",\n    \"18\": \"G\",\n    \"19\": \"G\",\n    \"20\": \"S\",\n    \"21\": \"S\",\n    \"22\": \"G\",\n    \"23\": \"S\",\n    \"24\": \"S\",\n    \"25\": \"S\",\n    \"26\": \"A\",\n    \"27\": \"S\",\n    \"28\": \"S\",\n    \"29\": \"S\",\n    \"30\": \"A\",\n    \"31\": \"G\",\n    \"32\": \"G\",\n    \"33\": \"G\",\n    \"34\": \"G\",\n    \"35\": \"S\",\n    \"36\": \"G\",\n    \"37\": \"G\",\n    \"38\": \"G\",\n    \"39\": \"G\",\n    \"40\": \"G\",\n    \"41\": \"G\",\n    \"42\": \"S\",\n    \"43\": \"A\",\n    \"44\": \"G\",\n    \"45\": \"G\",\n    \"46\": \"S\",\n    \"47\": \"G\",\n    \"48\": \"G\",\n    \"49\": \"A\",\n    \"50\": \"A\",\n    \"51\": \"A\",\n    \"52\": \"A\",\n    \"53\": \"A\",\n    \"54\": \"S\",\n    \"55\": \"S\",\n    \"56\": \"G\",\n    \"57\": \"G\",\n    \"58\": \"A\",\n    \"59\": \"G\",\n    \"60\": \"G\",\n    \"61\": \"G\",\n    \"62\": \"S\",\n    \"63\": \"S\",\n    \"64\": \"A\",\n    \"65\": \"A\"\n  },\n  \"telling_sentences\": [\n    11,\n    12,\n    16,\n    17,\n    20,\n    21,\n    23,\n    24,\n    25,\n    27,\n    28,\n    29,\n    35,\n    42,\n    46,\n    54,\n    55,\n    62,\n    63\n  ],\n  \"summary\": \"Ralph seeks a Chief Product Officer to build the product organization, define AI-era processes, and lead core product development in a hybrid setup.\"\n}",
+      "error": null
+    }
+  ],
+  "usage": {
+    "input_tokens": 2367,
+    "output_tokens": 933
+  },
+  "warnings": [
+    {
+      "code": "LLM_FACT_MISMATCH",
+      "field": "facts.hiring_process",
+      "value": "Intro Call (ca. 30 Min.) mit Recruiting, Kennenlerngespräch (ca. 30 Min., remote), Fachgespräch mit Tech inklusive erstem Teil der Fallstudie (remote), Vor Ort in Berlin: zweiter Teil der Fallstudie und Kennenlernen von Kolleg:innen aus verschiedenen Teams, Finales Gespräch mit der Geschäftsführung, Angebot",
+      "reason": "quote must be 3 to 200 characters, has 308"
+    },
+    {
+      "code": "LLM_FACT_MISMATCH",
+      "field": "telling_sentences",
+      "value": [
+        17,
+        20,
+        21,
+        23,
+        24,
+        25,
+        27,
+        28,
+        29,
+        35,
+        42,
+        46,
+        54,
+        55,
+        62,
+        63
+      ],
+      "reason": "more than 3 items; extra items removed"
+    }
+  ],
+  "clean_answer": {
+    "facts": {
+      "salary": null,
+      "team_or_reporting_line": "Du arbeitest eng mit Julius (CEO), Cip (CTO) und unserem In-House Verwalterteam zusammen und triffst Produktentscheidungen nah am realen Betrieb.",
+      "hiring_process": null,
+      "experience_required": "Mind. 8 Jahre im Produktmanagement im Tech- oder Startup-Umfeld",
+      "language_requirements": "Deutsch: C1 oder höher & Englisch: C1 oder höher",
+      "tools_and_tech": [],
+      "measurable_responsibilities": [
+        "AI Co- und Auto-Pilot für unsere Property Manager",
+        "Mobile App für Eigentümer und Mieter mit voller Transparenz über Finanzen",
+        "Deutschlandweit genutzter Control-Tower für das Leadership Team"
+      ],
+      "remote_policy": {
+        "value": "hybrid",
+        "quote": "Hybrides Arbeiten"
+      }
+    },
+    "sentence_tags": [
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "S",
+      "G",
+      "A",
+      "S",
+      "S",
+      "G",
+      "A",
+      "G",
+      "S",
+      "S",
+      "G",
+      "G",
+      "S",
+      "S",
+      "G",
+      "S",
+      "S",
+      "S",
+      "A",
+      "S",
+      "S",
+      "S",
+      "A",
+      "G",
+      "G",
+      "G",
+      "G",
+      "S",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "S",
+      "A",
+      "G",
+      "G",
+      "S",
+      "G",
+      "G",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "S",
+      "S",
+      "G",
+      "G",
+      "A",
+      "G",
+      "G",
+      "G",
+      "S",
+      "S",
+      "A",
+      "A"
+    ],
+    "telling_sentences": [
+      11,
+      12,
+      16
+    ],
+    "summary": "Ralph seeks a Chief Product Officer to build the product organization, define AI-era processes, and lead core product development in a hybrid setup."
+  },
+  "row": {
+    "job_id": "chief-product-officer-berlin-49651",
+    "run_date": "2026-12-16",
+    "posted_date": "2026-12-16",
+    "company": "Ralph",
+    "title": "Chief Product Officer (m/w/d)",
+    "location": "Berlin HQ",
+    "url": "https://www.arbeitnow.com/jobs/companies/ralph/chief-product-officer-berlin-49651",
+    "label": "clear",
+    "specificity_score": 35,
+    "specific_sentences": 20,
+    "generic_sentences": 32,
+    "facts_found": 5,
+    "salary": "",
+    "remote_policy": "hybrid",
+    "telling_sentences": "Du baust bei Ralph die Produktorganisation auf und bist dabei die erste Produktperson im Team. | Durch AI verändert sich die Zusammenarbeit zwischen Produkt, Engineering und Design gerade grundlegend, und wir wollen sie bewusst neu denken statt nach dem alten Lehrbuch aufzusetzen. | Du baust unsere Produktorganisation auf und definierst, wie Produkt, Engineering und Design im Zeitalter von AI zusammenarbeiten.",
+    "summary": "Ralph seeks a Chief Product Officer to build the product organization, define AI-era processes, and lead core product development in a hybrid setup.",
+    "model": "command-a-03-2025",
+    "evidence_ref": "runs/2026-12-16T14-59-00/chief-product-officer-berlin-49651.json"
+  },
+  "destination_response": {
+    "destination": "google_sheets",
+    "updatedRange": "jobs!A2:R2"
+  }
+}

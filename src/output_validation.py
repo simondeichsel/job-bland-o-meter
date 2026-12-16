@@ -11,6 +11,7 @@ from typing import cast, get_args
 from src.errors import IntegrationError
 from src.records import Label, RemotePolicy, SheetRow
 from src.scoring import TOTAL_FACTS, label_for, score_for
+from src.sentences import MAX_UNITS
 
 # The field order in SheetRow is the column order in the sheet.
 HEADERS = list(SheetRow.__annotations__)
@@ -50,7 +51,7 @@ def row_problems(row: object) -> list[str]:
     for name in ("job_id", "company", "title", "url", "model", "evidence_ref"):
         if name in row and (not isinstance(get(name), str) or not get(name).strip()):
             problems.append(f"{name} must be a non-empty string")
-    for name in ("location", "salary", "top_boilerplate", "summary"):
+    for name in ("location", "salary", "telling_sentences", "summary"):
         if name in row and not isinstance(get(name), str):
             problems.append(f"{name} must be a string (may be empty)")
     for name in ("run_date", "posted_date"):
@@ -63,20 +64,24 @@ def row_problems(row: object) -> list[str]:
     if "remote_policy" in row and get("remote_policy") not in REMOTE_POLICIES:
         problems.append(f"remote_policy must be one of {sorted(REMOTE_POLICIES)}, got {get('remote_policy')!r}")
 
-    for name, low, high in (("specificity_score", 0, 100), ("facts_found", 0, TOTAL_FACTS), ("boilerplate_count", 0, 5)):
+    for name, low, high in (
+        ("specificity_score", 0, 100), ("facts_found", 0, TOTAL_FACTS),
+        ("specific_sentences", 0, MAX_UNITS), ("generic_sentences", 0, MAX_UNITS),
+    ):
         if name in row and not (_is_int(get(name)) and low <= get(name) <= high):
             problems.append(f"{name} must be an integer from {low} to {high}, got {get(name)!r}")
 
-    # Consistency: score and label are computed by code, so they must match the formula.
-    if _is_int(get("facts_found")) and 0 <= get("facts_found") <= TOTAL_FACTS and _is_int(get("specificity_score")):
-        if get("specificity_score") != score_for(get("facts_found")):
-            problems.append("specificity_score does not match facts_found")
-        elif get("label") in LABELS and get("label") != label_for(get("specificity_score")):
-            problems.append("label does not match specificity_score")
-    if isinstance(get("top_boilerplate"), str) and _is_int(get("boilerplate_count")):
-        shown = [p for p in get("top_boilerplate").split(" | ") if p]
-        if len(shown) > min(3, get("boilerplate_count")):
-            problems.append("top_boilerplate has more phrases than boilerplate_count allows (max 3)")
+    # Consistency: score and label are computed by code from the sentence counts, so they must match the formula.
+    s, g, score = get("specific_sentences"), get("generic_sentences"), get("specificity_score")
+    if _is_int(score) and get("label") in LABELS and get("label") != label_for(score):
+        problems.append("label does not match specificity_score")
+    if _is_int(s) and _is_int(g) and s >= 0 and g >= 0:
+        if _is_int(score) and score != score_for(s, g):
+            problems.append("specificity_score does not match specific_sentences and generic_sentences")
+        if isinstance(get("telling_sentences"), str):
+            shown = [p for p in get("telling_sentences").split(" | ") if p]
+            if len(shown) > min(3, s):
+                problems.append("telling_sentences has more sentences than specific_sentences allows (max 3)")
 
     if isinstance(get("summary"), str) and get("summary").strip():
         words = len(get("summary").split())

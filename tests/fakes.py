@@ -65,7 +65,7 @@ class FakeWorksheet:
             raise self.fail.pop(0)
         self.rows.append(values)
         n = len(self.rows)
-        return {"updates": {"updatedRange": f"jobs!A{n}:Q{n}"}}
+        return {"updates": {"updatedRange": f"jobs!A{n}:R{n}"}}
 
 
 NO_SLEEP = lambda _s: None  # noqa: E731

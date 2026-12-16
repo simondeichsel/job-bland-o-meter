@@ -1,8 +1,10 @@
 # Job Bland-o-Meter
 
-**Fetches job postings, finds the ones that say something concrete, and puts them in a Google Sheet as `read / skim / skip`.**
+**Fetches job postings and tells you how much each one will tell you: `clear`, `some details` or `vague`, in a Google Sheet.**
 
-Most job postings are mostly boilerplate: "fast-paced environment", "passion for innovation", "competitive salary". This tool reads each posting first. It quotes the concrete facts (salary, reporting line, hiring process, tools, years of experience…) and the boilerplate phrases, and scores how specific the posting is.
+Most job postings are mostly boilerplate: "fast-paced environment", "passion for innovation", "competitive salary". This tool reads each posting first. It splits the posting into sentences and lets an AI mark each one: does it say something about **this job** that you could **not have guessed from the company and the title**? Code counts the answers and gives the score. It also quotes the hard facts (salary, remote policy, reporting line, hiring process, tools…) and shows the 3 most telling sentences.
+
+**What the label means:** *clear* is not the same as *good*. A clear posting lets you decide quickly, yes or no. A vague one costs you time before you know anything: research, a blind application, or a first interview. Whether a job is good for you is still your call.
 
 Two checks in plain code keep the AI honest:
 - **Every quote must appear word for word in the original posting**, so the AI can't invent a fact.
@@ -11,22 +13,22 @@ Two checks in plain code keep the AI honest:
 It builds on my Week 2 Day 5 project *Bland-o-Meter* (blandness as something you can measure, based on Adam Mastroianni's *The Decline of Deviance*).
 
 ```
-Arbeitnow API  →  validate  →  LLM: extract facts + boilerplate  →  validate + score  →  Google Sheets
+Arbeitnow API  →  validate  →  split into sentences  →  LLM: tag sentences + quote facts  →  validate + score  →  Google Sheets
 ```
 
 ## What you get
 
 One row per job posting, in a Google Sheet or a CSV file. This is the result of the built-in demo:
 
-| Label | Score | Company | Job | Salary (quoted) | Boilerplate (quoted) |
-|---|---|---|---|---|---|
-| read | 100 | Bowatt | Founding Product Manager | Salary: €70,000 to €90,000 per year… | A fast-paced environment… |
-| read | 75 | Vinteden | Product Manager, Marketplace | The annual gross salary range… | drive real impact |
-| read | 50 | Numan | Senior Product Manager | – | cutting-edge platform |
-| skim | 38 | Ewor | MedTech Co-Founder / Head of Product | – | ambitious entrepreneurs |
+| Label | Score | Specific / generic sentences | Company | Job | Salary (quoted) | Most telling sentence |
+|---|---|---|---|---|---|---|
+| clear | 49 | 26 / 22 | Bjak | Technical Product Lead - AI Stockbroking | – | BJAK is building a AI Stockbroking Superapp for Southeast Asia across payments, … |
+| clear | 36 | 31 / 49 | Bowatt | Founding Product Manager | Salary: €70,000 to €90,000 per year, … | You'll do it side by side with our founder and CEO, … |
+| some details | 26 | 15 / 38 | Geotab | Senior Product Manager, Vehicle Data | – | You will need to work closely with UX designers, developers, data scientists, … |
+| vague | 20 | 12 / 42 | Numan | Senior Product Manager | – | Reporting to VP, Product (Hybrid – 3 days a week) |
 
-The score is the share of 8 concrete facts a posting states (salary, remote policy, team or reporting line, tools,
-specific responsibilities, hiring process, experience, languages): **read** ≥ 50, **skim** 25–49, **skip** < 25.
+**Score** = specific sentences / (specific + generic + 5) × 100. Headings, legal text and "how to apply" don't count.
+The +5 keeps a very short posting from scoring high with a few specific lines. **clear** ≥ 35, **some details** 25–34, **vague** < 25.
 Every row links to the original posting and to an evidence file that shows exactly what the AI answered.
 
 ## Quick start: the demo, no API key needed (about 1 minute)
@@ -41,7 +43,7 @@ python -m src.integration --demo
 ```
 
 The demo runs the real pipeline on 7 real postings from `examples/demo_postings.json`. Instead of calling an AI,
-it replays answers that `gpt-5.5` gave earlier (`examples/replay/`), so it needs no key and costs nothing.
+it replays answers that `command-a-03-2025` (Cohere) gave earlier (`examples/replay/`), so it needs no key and costs nothing.
 The result is in `output/demo_sheet.csv`.
 
 ## Run it on today's job postings (needs one AI key)
@@ -65,7 +67,7 @@ a run are comparable. The run fetches about one week of postings from the free
 1. In the [Google Cloud console](https://console.cloud.google.com), create a project and enable the **Google Sheets API**.
 2. Create a **service account** (no roles needed). In its **Keys** tab: *Add key → Create new key → JSON*. A file downloads.
 3. Move that file **outside this folder**, e.g. `~/.config/job-bland-o-meter/sa.json`. It is a password: never commit it.
-4. Create a Google Sheet with a tab named `jobs`. Put the 17 column names from [contracts.md](contracts.md#3-output-contract) in row 1.
+4. Create a Google Sheet with a tab named `jobs`. Put the 18 column names from [contracts.md](contracts.md#3-output-contract) in row 1.
 5. Share the sheet with the service account's email address as **Editor**.
 6. In `.env`, set `GOOGLE_SERVICE_ACCOUNT_FILE` (the path from step 3), `GOOGLE_SHEET_ID` (the long ID in the sheet's URL) and `DESTINATION=sheets`.
 
@@ -76,14 +78,16 @@ python -m src.integration              # now writes to the 'jobs' tab
 
 ## How it keeps the AI honest
 
-The AI does **one** job: quote facts and boilerplate from a posting. Everything else is plain code.
+The AI does **one** call per posting, with narrow decisions only. Everything else is plain code.
 
 | Code does | The AI does |
 |---|---|
 | fetch, validate, filter, remove duplicates | quote concrete facts from the posting |
-| check every quote **word for word** against the posting | quote generic boilerplate phrases |
-| check each fact fits its field (a salary needs a number **and** a pay word) | write a one-sentence summary |
-| compute score and label from **verified facts only** | |
+| split the posting into numbered sentences | tag every sentence: specific (S), generic (G) or admin (A) |
+| check every quote **word for word** against the posting | name up to 3 telling sentences, by number |
+| check each fact fits its field (a salary needs a number **and** a pay word, and no word like "funding") | write a one-sentence summary |
+| count the tags, compute score and label; a missing tag counts as generic | |
+| copy the telling sentences from the posting itself | |
 | write the row, retry safely, save evidence | |
 
 **General rule:** a posting is never hidden because of one bad fact, and no wrong fact reaches the sheet.
@@ -107,7 +111,7 @@ Details: [contracts.md](contracts.md), trust boundaries: [docs/system-flow.md](d
 ## Tests and evidence
 
 ```bash
-pytest -q             # 150+ offline tests: no API is called, no key needed
+pytest -q             # 160+ offline tests: no API is called, no key needed
 git ls-files .env     # must print nothing: secrets are never committed
 ```
 
@@ -116,14 +120,22 @@ git ls-files .env     # must print nothing: secrets are never committed
 
 ## Known limits
 
-- **The AI is not fully consistent.** Two postings with 99 % identical text (Ewor's template ads) scored 38 and 50:
-  the model quoted the required experience in one and missed it in the other. Code makes each answer safe, not identical.
-- **Cohere quotes less precisely than gpt-5.5.** More of its facts are removed by the checks (too long, not verbatim).
+- **The label is only partly confirmed.** Against my own blind labels ("how much does this posting tell me?"),
+  the tool gives the same label for 10 of 20 postings and is at most one step off for 17 of 20. The ranking matches well
+  on the test set (Spearman 0.73) but not on the first set (−0.08), and the thresholds were fitted on these same
+  20 postings. A new blind set is needed. Details: [evidence/specificity_evaluation.md](evidence/specificity_evaluation.md)
+  and the whole story: [evidence/ranking_experiments.md](evidence/ranking_experiments.md).
+- **Long postings with a lot of generic text score low**, even with many specific sentences (Vinted: 13 specific,
+  41 generic → vague). That is on purpose: the score says how much of your reading time is useful.
+- **Template ads with concrete numbers score high.** Ewor's founder-programme ads name funding and support in numbers, so they come out *clear*,
+  although they say little about a job.
+- **The AI is not fully consistent.** Two nearly identical postings can get a few different tags. Code makes each
+  answer safe, not identical. Cohere is less precise than gpt-5.5 (more facts removed by the checks).
 - **The summary is free text.** Code checks its length and that its numbers appear in the posting, nothing more.
 - **Location rule:** small German towns written without a state or country (e.g. "Türkheim") are missed.
-- **The score is too generous.** In a blind check against my own labels for 10 postings it matched only 1 of 10
-  (it said *read* for all). It counts facts that are *present*, not facts that are *specific*.
-  Details: [evidence/labels_evaluation.md](evidence/labels_evaluation.md). No salary was invented.
+- The first version counted facts that are *present* (8 facts → score) and matched my labels on only 1 of 10
+  postings; see [evidence/labels_evaluation.md](evidence/labels_evaluation.md). No salary was ever written wrongly
+  to the sheet; one funding amount that slipped through a dry run led to the new "funding" check.
 
 ## Documents
 

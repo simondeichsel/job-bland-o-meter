@@ -3,7 +3,7 @@
 This file is the source of truth for the data shapes. If code and this file disagree, the code is wrong.
 
 ```
-Arbeitnow API  ──►  input validation  ──►  LLM (extract facts and boilerplate)  ──►  output validation  ──►  Google Sheets API
+Arbeitnow API  ──►  input validation  ──►  LLM (quote facts, tag sentences)  ──►  output validation  ──►  Google Sheets API
  (source)           (code)                 (one transformation)                    (code)                   (destination)
 ```
 
@@ -12,9 +12,10 @@ Arbeitnow API  ──►  input validation  ──►  LLM (extract facts and bo
 | Deterministic code | LLM |
 |---|---|
 | Fetch, paginate, filter by title keywords | Find concrete facts in the posting text and quote them |
-| Job ID, URL, dates, company, title, location (copied from the source) | Find generic boilerplate phrases and quote them |
+| Job ID, URL, dates, company, title, location (copied from the source) | Tag every numbered sentence: specific (S), generic (G) or admin (A) |
+| Split the posting into numbered sentences | Pick up to 3 telling sentences (by number) |
 | Check that every quote occurs in the source text | Write a one-sentence English summary |
-| Count facts, compute `specificity_score` and `label` | |
+| Count facts and tags, compute `specificity_score` and `label` | |
 | Detect duplicates, retries, write to Sheets, save evidence | |
 
 The LLM never produces IDs, URLs, dates, scores, labels or numbers that it did not quote from the text.
@@ -38,7 +39,7 @@ Code keeps a job if (1) one of the keywords appears in the title as whole words,
 | `slug` | string | yes | not empty; used as `job_id` |
 | `company_name` | string | yes | not empty |
 | `title` | string | yes | not empty |
-| `description` | string | yes | escaped HTML; at least **300 characters** after code removes the HTML |
+| `description` | string | yes | escaped HTML; at least **300 characters** after code removes the HTML (paragraphs, list items and headings become lines; whitespace inside a line is collapsed) |
 | `url` | string | yes | starts with `https://` |
 | `created_at` | integer | yes | Unix timestamp in seconds, not in the future (allow 1 day for clock differences) |
 | `remote` | boolean | no | default `false` |
@@ -67,14 +68,16 @@ A rejected record is logged with its code and is never sent to the LLM.
 
 ## 2. LLM contract
 
-**Task:** extract verifiable facts and boilerplate phrases from one job posting. One call per posting.
+**Task:** from one job posting, quote verifiable facts and tag every sentence as specific, generic or admin. One call per posting.
+
+**What the score promises (decided 2026-12-16):** how much the posting lets the reader decide, not whether the job is good. A sentence is **specific** only if it says something about the job that could **not be guessed from the company and the title**. See [evidence/ranking_experiments.md](evidence/ranking_experiments.md).
 
 **Model:** one per run, chosen by `LLM_PROVIDER` (`auto` = OpenAI if `OPENAI_API_KEY` is set, else Cohere): OpenAI `OPENAI_MODEL` (default `gpt-5.5`; it only accepts the default temperature) or Cohere `COHERE_MODEL` (default `command-a-03-2025`, temperature 0, plain HTTP, ≥ 3.2 s between calls for trial keys). Both in JSON response format. No automatic switch to another provider during a run, so scores in a run are comparable; the `model` column records which model wrote each row. `--demo` uses `replay`: answers recorded from `gpt-5.5` in `examples/replay/`, marked `replay of …` in the `model` column.
 
 **Context the LLM receives** (nothing else):
 - `title` (string)
 - `company_name` (string)
-- `description_text`: the description with HTML removed and whitespace collapsed, cut to 12,000 characters
+- `description_text`: the description with HTML removed, cut to 12,000 characters and **split by code into numbered sentences** (`[1] …`, `[2] …`): each line (paragraph, list item, heading) is one unit, longer lines are split at sentence ends, at most 200 units. See [src/sentences.py](src/sentences.py)
 
 It does **not** receive the job ID, URL, dates, or any data about the user. The description is untrusted third-party text: the prompt puts it between clear delimiters and tells the model to treat it as data, not instructions.
 
@@ -92,7 +95,8 @@ It does **not** receive the job ID, URL, dates, or any data about the user. The 
     "experience_required":         "string | null",
     "language_requirements":       "string | null"
   },
-  "boilerplate_phrases": ["string", "..."],
+  "sentence_tags": {"1": "S | G | A", "2": "...", "…": "one entry for every sentence number"},
+  "telling_sentences": [1, 7, 12],
   "summary": "string"
 }
 ```
@@ -101,14 +105,15 @@ It does **not** receive the job ID, URL, dates, or any data about the user. The 
 
 | Rule | Detail |
 |---|---|
-| Quotes are verbatim | Every string in `facts` (except `remote_policy.value`) and every `boilerplate_phrases` item is copied **word for word** from `description_text`, 3 to 200 characters, original language. |
+| Quotes are verbatim | Every string in `facts` (except `remote_policy.value`) is copied **word for word** from `description_text`, 3 to 200 characters, original language. |
 | Missing information | If the posting does not state a fact: `null` for single values, `[]` for lists, `"not_stated"` for `remote_policy.value` (with `quote: null`). |
 | Never invent | The LLM must not guess salary, team size, reporting line, years of experience, tools or remote policy. "Competitive salary" is **not** a salary: it is boilerplate. |
-| Facts must fit their type | A quote that exists can still be the wrong fact ("€50,000 marketing budget" is not a salary). So the `salary` quote must contain **a number** and **a pay word**: salary, pay, compensation, gross, base, OTE, per year/month/hour, p.a., Gehalt, Vergütung, brutto, jährlich, monatlich, pro Stunde. The prompt tells the LLM to quote enough of the sentence to include the pay word ("Salary: €70,000–85,000", not just "€70,000–85,000"). Checked by code. |
+| Facts must fit their type | A quote that exists can still be the wrong fact ("€50,000 marketing budget" is not a salary). So the `salary` quote must contain **a number** and **a pay word**: salary, pay, compensation, gross, base, OTE, per year/month/hour, p.a., Gehalt, Vergütung, brutto, jährlich, monatlich, pro Stunde; and it must **not** mention other money: funding, investment, investors, budget, revenue, turnover, valuation, raise(d), Finanzierung, Investition, Umsatz ("a salary or up to €500,000 in funding" is not a salary). The prompt tells the LLM to quote enough of the sentence to include the pay word ("Salary: €70,000–85,000", not just "€70,000–85,000"). Checked by code. |
 | `remote_policy.value` | Only `remote`, `hybrid`, `onsite`, `not_stated`. Any value other than `not_stated` needs a quote. |
-| List limits | `tools_and_tech` up to 10 items, `measurable_responsibilities` up to 5, `boilerplate_phrases` up to 5. |
+| List limits | `tools_and_tech` up to 10 items, `measurable_responsibilities` up to 5, `telling_sentences` up to 3. |
 | `measurable_responsibilities` | Only responsibilities with a concrete object, number or scope (for example "own the checkout funnel for 2M monthly users"), not "drive the product vision". |
-| `boilerplate_phrases` | Generic phrases that could appear in any posting ("fast-paced environment", "passionate team player", "competitive salary"). |
+| `sentence_tags` | One tag for **every** sentence number. **S** = tells the reader something about this job that they could not have guessed from the title and the company (the reader knows what the company does): the concrete problem, project or product part, users, targets or metrics, team set-up or reporting line, named tools, conditions with numbers, concrete hiring steps. **G** = could be guessed from title and company, or could stand in most postings: standard duties, traits, years of experience, the company describing or praising itself, vague benefits. **A** = admin: headings, legal or equal-opportunity text, how to apply, job-board footers. When unsure between S and G: G. |
+| `telling_sentences` | Up to 3 sentence numbers, each tagged S, that tell the most about the job. `[]` if no sentence is tagged S. |
 | `summary` | English, one sentence, 8 to 30 words, says what the job concretely is, using only the facts quoted above. Any number in it must occur in the posting. No praise and no advice. |
 
 ### Validation by code (after the call)
@@ -122,7 +127,7 @@ Code checks the answer at two levels.
 |---|---|---|
 | `LLM_INVALID_JSON` | response is not parseable JSON | retry once, then the posting is not written this run |
 | `LLM_MISSING_FIELD` | a required key is missing | retry once, then not written this run |
-| `LLM_INVALID_VALUE` | the shape is wrong: a field has the wrong type (e.g. `facts` is a string), or `remote_policy.value` is not one of the 4 allowed values | retry once, then not written this run |
+| `LLM_INVALID_VALUE` | the shape is wrong: a field has the wrong type (e.g. `facts` is a string, `sentence_tags` is not an object), `remote_policy.value` is not one of the 4 allowed values, or **fewer than half of the sentences** have a valid tag (no fair score possible) | retry once, then not written this run |
 | `LLM_API_ERROR` | timeout, 429 or 5xx from OpenAI after 3 attempts | not written this run; continue with the next posting |
 
 "Not written this run" does **not** mean hidden: the posting is listed with its reason in the run output and in `runs/{run_id}/summary.json`, and because its `job_id` is not in the sheet, the **next run tries it again**.
@@ -131,15 +136,18 @@ Code checks the answer at two levels.
 
 | Code | When | What code does |
 |---|---|---|
-| `LLM_QUOTE_NOT_IN_SOURCE` | a quote does not occur in `description_text` (compared after collapsing whitespace, ignoring case) | remove that fact: `null`, drop the list item, or `remote_policy` → `not_stated`; a boilerplate phrase is dropped |
+| `LLM_QUOTE_NOT_IN_SOURCE` | a quote does not occur in `description_text` (compared after collapsing whitespace, ignoring case) | remove that fact: `null`, drop the list item, or `remote_policy` → `not_stated` |
 | `LLM_FACT_MISMATCH` | a quote exists but does not fit its field (e.g. `salary` without a number or a pay word), is shorter than 3 or longer than 200 characters, or a list has too many items | remove that fact or the extra items, as above |
+| `LLM_FACT_MISMATCH` | a sentence has no tag or an unknown tag | the sentence counts as **generic (G)**: missing tags can only lower the score |
+| `LLM_FACT_MISMATCH` | a tag for a sentence number that does not exist | ignored |
+| `LLM_FACT_MISMATCH` | a telling sentence is not tagged S, is not a sentence number, or there are more than 3 | dropped |
 | `LLM_FACT_MISMATCH` | the `summary` contains a number that does not occur in `description_text`, or is not 8 to 30 words | the `summary` cell stays empty |
 
-Removed facts count as **not found**, so `facts_found`, `specificity_score` and `label` are computed from **verified facts only**. Each removal is written to the evidence file (`runs/{run_id}/{job_id}.json`, field `warnings`: code, field, rejected value), so it can be checked later through the row's `evidence_ref`.
+Removed facts count as **not found**, so `facts_found` is computed from **verified facts only**; `specificity_score` and `label` come from the checked tags. Each removal is written to the evidence file (`runs/{run_id}/{job_id}.json`, field `warnings`: code, field, rejected value), so it can be checked later through the row's `evidence_ref`.
 
 **Known limit:** the `summary` is free text. Code checks its length and its numbers, but cannot prove every word of it. The prompt tells the LLM to build the summary only from the facts it quoted.
 
-**Example LLM response:** [examples/llm_response.json](examples/llm_response.json) (written by hand on Day 1 to show the shape; replaced by a generated result on Day 3).
+**Example LLM response:** [examples/llm_response.json](examples/llm_response.json): the cleaned result of a real `command-a-03-2025` answer for [examples/input_valid.json](examples/input_valid.json). The raw answer, which broke 3 level-2 rules, is in [examples/llm_response_raw.json](examples/llm_response_raw.json) with its warnings.
 
 ---
 
@@ -161,52 +169,53 @@ Removed facts count as **not found**, so `facts_found`, `specificity_score` and 
 | E | `title` | string | = source `title` | code |
 | F | `location` | string | = source `location`, may be empty | code |
 | G | `url` | string | = source `url` (keeps the link back to Arbeitnow) | code |
-| H | `label` | string | `read`, `skim` or `skip` | code |
+| H | `label` | string | `clear`, `some details` or `vague` | code |
 | I | `specificity_score` | integer | 0 to 100 | code |
-| J | `facts_found` | integer | 0 to 8 | code |
-| K | `salary` | string | verified quote or empty | LLM, verified by code |
-| L | `remote_policy` | string | `remote`, `hybrid`, `onsite`, `not_stated` | LLM, verified by code |
-| M | `boilerplate_count` | integer | 0 to 5 | code |
-| N | `top_boilerplate` | string | up to 3 verified phrases joined with ` \| ` | LLM, verified by code |
-| O | `summary` | string | 8 to 30 words, or empty if it failed its check | LLM, checked by code |
-| P | `model` | string | model name used | code |
-| Q | `evidence_ref` | string | `runs/{run_id}/{job_id}.json` | code |
+| J | `specific_sentences` | integer | 0 to 200: sentences tagged S | code, from LLM tags |
+| K | `generic_sentences` | integer | 0 to 200: sentences tagged G (admin sentences count for neither) | code, from LLM tags |
+| L | `facts_found` | integer | 0 to 8 | code |
+| M | `salary` | string | verified quote or empty | LLM, verified by code |
+| N | `remote_policy` | string | `remote`, `hybrid`, `onsite`, `not_stated` | LLM, verified by code |
+| O | `telling_sentences` | string | up to 3 sentences tagged S, copied by code from the posting (each cut to 250 characters), joined with ` \| ` | LLM picks the numbers, code copies the text |
+| P | `summary` | string | 8 to 30 words, or empty if it failed its check | LLM, checked by code |
+| Q | `model` | string | model name used | code |
+| R | `evidence_ref` | string | `runs/{run_id}/{job_id}.json` | code |
 
 ### How code computes the score (deterministic)
 
-A fact counts as **found** if it is not `null` / not `"not_stated"`, or, for lists, has at least 1 item (`tools_and_tech`) or 2 items (`measurable_responsibilities`).
+- `specific_sentences` (S) and `generic_sentences` (G): counted from the checked tags; admin sentences are left out.
+- `specificity_score` = `round(100 * S / (S + G + 5))`: the share of specific sentences, with 5 imaginary generic sentences so that a very short posting cannot reach a top score with a few specific lines.
+- `label` = `clear` if score ≥ 35, `some details` if 25 to 34, `vague` if under 25.
+- `facts_found` = how many of the 8 facts are found (not `null` / not `"not_stated"`; lists: at least 1 tool, at least 2 responsibilities). Shown for information; it no longer drives the score, because the blind check showed that facts being *present* does not mean the posting is *specific*.
 
-- `facts_found` = number of the 8 facts found
-- `specificity_score` = `round(100 * facts_found / 8)`
-- `label` = `read` if score ≥ 50, `skim` if 25 to 49, `skip` if under 25
-
-The thresholds are starting values. They are checked against hand labels on Day 4 (see [docs/success-criteria.md](docs/success-criteria.md)).
+The label thresholds are round numbers fitted on 20 hand-labelled postings ([evidence/specificity_evaluation.md](evidence/specificity_evaluation.md)). They still need a new blind set to be confirmed.
 
 ### Example valid row
 
 ```json
 {
   "job_id": "senior-product-manager-london-139103",
-  "run_date": "2026-12-14",
+  "run_date": "2026-12-16",
   "posted_date": "2026-12-14",
   "company": "Numan",
   "title": "Senior Product Manager",
   "location": "London",
   "url": "https://www.arbeitnow.co.uk/jobs/companies/numan/senior-product-manager-london-139103",
-  "label": "read",
-  "specificity_score": 50,
-  "facts_found": 4,
+  "label": "vague",
+  "specificity_score": 20,
+  "specific_sentences": 12,
+  "generic_sentences": 42,
+  "facts_found": 3,
   "salary": "",
   "remote_policy": "hybrid",
-  "boilerplate_count": 5,
-  "top_boilerplate": "cutting-edge platform | thrive in ambiguity | bias towards action rather than perfection",
-  "summary": "Senior product manager owning one product area at a London digital health company, hybrid three days a week, reporting to the VP Product.",
-  "model": "gpt-5.5",
-  "evidence_ref": "runs/2026-12-14T09-00-00/senior-product-manager-london-139103.json"
+  "telling_sentences": "Reporting to VP, Product (Hybrid – 3 days a week) | This is an AI-native role. | You'll actively explore what AI makes possible, both in how you work and the products we build.",
+  "summary": "Senior Product Manager role at Numan, reporting to VP, Product, focusing on AI-driven product development in a hybrid work setup with 25 days holiday pro rata.",
+  "model": "command-a-03-2025",
+  "evidence_ref": "runs/2026-12-16T18-00-00/senior-product-manager-london-139103.json"
 }
 ```
 
-(Computed by hand from [examples/llm_response.json](examples/llm_response.json); Day 3 replaces it with a real run.)
+(From [examples/input_valid.json](examples/input_valid.json) and [examples/llm_response.json](examples/llm_response.json); also in [examples/output_record.json](examples/output_record.json).)
 
 ### Example rejected row
 
@@ -214,7 +223,7 @@ The thresholds are starting values. They are checked against hand labels on Day 
 {"job_id": "senior-product-manager-london-139103", "label": "maybe", "specificity_score": 120, "salary": "£80k-£95k"}
 ```
 
-Rejected with `OUTPUT_INVALID_ROW`: required columns missing, `label` not in the allowed list, score over 100, and `salary` is not a quote from the posting.
+Rejected with `OUTPUT_INVALID_ROW`: required columns missing, `label` not in the allowed list, score over 100. (The `salary` value would also fail the earlier LLM check: it is not a quote from the posting.)
 
 **Destination failure codes**
 

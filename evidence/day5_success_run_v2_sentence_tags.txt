@@ -1,0 +1,27 @@
+Skipped 10 postings listed in examples/blind_10_source.json
+  rejected  [INPUT_TOO_SHORT] job staff-product-designer-berlin-251395, field 'description': description has 107 characters after HTML removal, needs at least 300
+  rejected  [INPUT_TOO_SHORT] job werkstudent-bad-salzungen-333355, field 'description': description has 33 characters after HTML removal, needs at least 300
+2687 postings → 2681 valid → 20 selected · 0 already in the destination, 4 repeated in the source · model: command-a-03-2025
+   1/20 clear         35  Ralph                  Chief Product Officer (m/w/d)  2 fact(s) removed
+   2/20 clear         35  Ralph                  Senior Product Manager (m/w/d)  3 fact(s) removed
+   3/20 some details  31  Ralph                  Product Lead (m/w/d)  3 fact(s) removed
+   4/20 vague         14  cigus GmbH             Produktmanager Satellitenkommunikation (m/w/d)
+   5/20 some details  25  cigus GmbH             Product Owner Softwareentwicklung (m/w/d)
+   6/20 vague         23  Nebius                 Senior Technical Product Manager - Inference Pla  1 fact(s) removed
+   7/20 some details  25  Wemolo                 Product Manager (all genders) - IoT Platform  2 fact(s) removed
+   8/20 vague         12  DeepJudge              In-House Product Manager  1 fact(s) removed
+   9/20 some details  29  Spread Group           Senior Product Manager (f/m/d)  2 fact(s) removed
+  10/20 clear         43  Alphapet Ventures GmbH Senior Product Manager (m/f/d)  1 fact(s) removed
+  11/20 clear         43  Alphapet Ventures GmbH Senior Product Manager (m/f/d)  1 fact(s) removed
+  12/20 some details  32  Emma – The Sleep Compa Global Product Director
+  13/20 vague         19  Jobgether              AI Research Lab Co-Founder / Head of Product  2 fact(s) removed
+  14/20 clear         37  Taskray                Director of Product  3 fact(s) removed
+  15/20 clear         39  Graswald               Head of Product  3 fact(s) removed
+  16/20 some details  34  Doo                    Junior Product Manager & Business Analyst (m/w/d  1 fact(s) removed
+  17/20 clear         37  Autarcenergy           Product Manager (Italy Market)  2 fact(s) removed
+  18/20 vague         24  Geotab                 Senior Product Manager, Vehicle Data (Regional G  1 fact(s) removed
+  19/20 clear         54  Ewor                   Space Tech Co-Founder / Head of Product (100 % r  2 fact(s) removed
+  20/20 clear         57  Ewor                   MedTech Co-Founder / Head of Product (100 % remo  2 fact(s) removed
+
+Done · written 20 · labels: clear 9, some details 6, vague 5 · not written: 0 · facts removed: 32
+Evidence: runs/2026-12-16T14-59-00/summary.json

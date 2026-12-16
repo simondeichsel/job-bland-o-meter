@@ -15,6 +15,8 @@ from src.output_validation import HEADERS, row_to_values, validate_row
 from src.records import SheetRow
 from src.retry import with_retries
 
+LAST_COLUMN = chr(ord("A") + len(HEADERS) - 1)  # 18 columns → R
+
 DEFAULT_TAB = "jobs"
 MOCK_PATH = Path("output/mock_sheet.csv")
 
@@ -59,7 +61,7 @@ class MockSheetClient:
             csv.writer(f).writerow(values)
         with self.path.open(newline="", encoding="utf-8") as f:
             line = sum(1 for _ in csv.reader(f))
-        return {"destination": "mock", "updatedRange": f"mock_sheet!A{line}:Q{line}"}
+        return {"destination": "mock", "updatedRange": f"mock_sheet!A{line}:{LAST_COLUMN}{line}"}
 
 
 # --------------------------------------------------------------------------- Google Sheets
@@ -151,7 +153,7 @@ class GoogleSheetClient:
         # Sheets reads numeric cells back as formatted strings.
         if list(map(str, saved)) != list(map(str, values)):
             raise IntegrationError("DUPLICATE_SOURCE_RECORD", "a different row already uses this ID", job_id, "job_id")
-        return f"{self.ws.title}!A{number}:Q{number}"
+        return f"{self.ws.title}!A{number}:{LAST_COLUMN}{number}"
 
     def append_row(self, row: SheetRow) -> dict:
         values = row_to_values(validate_row(row))

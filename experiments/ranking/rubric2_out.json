@@ -1,0 +1,480 @@
+{
+ "senior-technical-product-manager-inference-platform-berlin-122829": [
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 1,
+    "context": 3,
+    "requirements": 2
+   },
+   "rubric": 75,
+   "facts": 7,
+   "fact_list": [
+    "The inference product is called Nebius Token Factory.",
+    "The platform serves both developers and managed enterprise customers.",
+    "The role owns a platform stream spanning public API, routing, performance, reliability and enterprise enablement.",
+    "The role sits in a team of PMs under the Inference Platform lead.",
+    "Nebius is listed on Nasdaq under NBIS and headquartered in Amsterdam.",
+    "Nebius has R&D hubs across Europe, the UK, North America and Israel.",
+    "Nebius says it has more than 1,500 employees including hundreds of engineers."
+   ],
+   "dropped": 0,
+   "facts_dropped": 1,
+   "comment": "The posting is fairly specific about the inference platform, customer types, company/team context and technical domain, but it gives no quantified success metrics or hiring process details."
+  },
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 1,
+    "context": 3,
+    "requirements": 2
+   },
+   "rubric": 75,
+   "facts": 8,
+   "fact_list": [
+    "Nebius calls this inference platform Nebius Token Factory.",
+    "The platform serves both developers and managed enterprise customers.",
+    "The role joins a PM team under the Inference Platform lead.",
+    "The product stream spans public API, routing, performance, reliability, and enterprise enablement features.",
+    "Nebius is listed on Nasdaq under NBIS and headquartered in Amsterdam.",
+    "Nebius has R&D hubs across Europe, the UK, North America, and Israel.",
+    "Nebius says it has a team of more than 1,500 people.",
+    "The company includes hundreds of engineers across hardware, software, and AI R&D."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting is fairly specific about the inference platform, customers, company scale, and technical requirements, but success criteria are mostly qualitative and lack named metrics or targets."
+  }
+ ],
+ "product-manager-all-genders-iot-platform-munchen-324245": [
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 1,
+    "context": 3,
+    "requirements": 2
+   },
+   "rubric": 75,
+   "facts": 8,
+   "fact_list": [
+    "This is the first dedicated Product Manager role for the IoT Platform.",
+    "The platform supports Wemolo's connected hardware fleet.",
+    "The platform handles parking events, payments and enforcement cases.",
+    "Operations teams are internal users of the platform.",
+    "A key initiative is improving device and lot health monitoring.",
+    "The PM will work with System Performance, Customer Success, Technical Implementation and Installations teams.",
+    "Nice-to-have technical familiarity includes Kafka and MQTT.",
+    "The hybrid model has in-person Anchor Days from Tuesday to Thursday."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting is unusually specific about the IoT platform, internal users, and reliability/business initiatives, though success measures are mostly qualitative and the hiring process is not described."
+  },
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 2,
+    "context": 3,
+    "requirements": 2
+   },
+   "rubric": 83,
+   "facts": 8,
+   "fact_list": [
+    "This is the first dedicated Product Manager role for Wemolo's IoT Platform.",
+    "The platform runs Wemolo's connected hardware fleet.",
+    "The platform provides device data services and tools for Operations teams to run the fleet.",
+    "Every parking event, payment and enforcement case runs through the platform.",
+    "A key initiative is improving device and lot health monitoring.",
+    "The PM will work with System Performance, Customer Success, Technical Implementation and Installations teams.",
+    "The role uses a hybrid model with in-person Anchor Days from Tuesday to Thursday.",
+    "Nice-to-have technical knowledge includes event-driven architectures, distributed systems, Kafka and MQTT."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting is more specific than most, with concrete platform scope, internal users, operational initiatives, collaborating teams and technical requirements, though outcomes lack numeric targets."
+  }
+ ],
+ "remote-in-house-product-manager-123091": [
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 2,
+    "context": 2,
+    "requirements": 2
+   },
+   "rubric": 75,
+   "facts": 8,
+   "fact_list": [
+    "The role owns DeepJudge's in-house product portfolio.",
+    "The hire will drive a 0-to-1 strategy for the in-house legal vertical.",
+    "The product is aimed at in-house counsel and legal operations professionals.",
+    "The role reports directly to the Head of Product.",
+    "DeepJudge was founded by former Google search engineers with AI PhDs from ETH Zurich.",
+    "DeepJudge's customers include Freshfields, Gunderson Dettmer, Holland & Knight, Arent Fox, and Cozen O’Connor.",
+    "The company is headquartered in Switzerland and has a growing team across North America.",
+    "The platform centers on enterprise search and AI infrastructure for legal knowledge."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting gives clear legal-AI product scope, users, reporting line, and domain requirements, but success measures and company context remain mostly non-quantified."
+  },
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 2,
+    "context": 2,
+    "requirements": 2
+   },
+   "rubric": 75,
+   "facts": 8,
+   "fact_list": [
+    "The role owns DeepJudge’s in-house product portfolio.",
+    "The hire will drive a 0-to-1 strategy for the in-house vertical.",
+    "Target users include in-house counsel and legal operations professionals.",
+    "The role reports directly to the Head of Product.",
+    "DeepJudge was founded by former Google search engineers with AI PhDs from ETH Zurich.",
+    "DeepJudge is headquartered in Switzerland and has a growing team across North America.",
+    "Named customers include Freshfields, Gunderson Dettmer, Holland & Knight, Arent Fox, and Cozen O’Connor.",
+    "The product is enterprise search and AI infrastructure for legal knowledge and workflows."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting is moderately specific about the legal-AI product area, users, reporting line, and domain requirements, but gives no numeric success targets and little detail on current projects beyond the 0-to-1 in-house vertical."
+  }
+ ],
+ "senior-product-manager-leipzig-312374": [
+  {
+   "dims": {
+    "scope": 2,
+    "outcomes": 2,
+    "context": 2,
+    "requirements": 2
+   },
+   "rubric": 67,
+   "facts": 8,
+   "fact_list": [
+    "The role can be based in Berlin, Leipzig, or remotely within Germany.",
+    "The product journeys include customers creating or remixing designs and creators building brands.",
+    "The PM will define AI use cases with logic, guardrails, and success criteria.",
+    "Success is tied to commercial KPIs including revenue, margin, conversion, and efficiency.",
+    "The role involves leading engineers, designers, and analysts without formal authority.",
+    "Candidates are expected to be able to write SQL and work with APIs.",
+    "Nice-to-have domains include ecommerce, marketplaces, creator platforms, merchandising, order management, and supply chain systems.",
+    "The company has production sites in the Czech Republic."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting gives a real product domain, users, KPIs, and technical/domain requirements, but it stays broad on the exact current project and gives no quantified company/team context or hiring process."
+  },
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 2,
+    "context": 2,
+    "requirements": 2
+   },
+   "rubric": 75,
+   "facts": 8,
+   "fact_list": [
+    "The role can be based in Berlin, Leipzig, or remotely within Germany.",
+    "The product work involves journeys where users explore assortments, remix designs, shop in multiple formats, and build creator brands.",
+    "The PM will shape experiences for creating, discovering, deciding, and buying using AI and data.",
+    "The role includes defining AI use cases with logic, guardrails, and success criteria.",
+    "Commercial KPIs include revenue, margin, conversion, and efficiency.",
+    "The PM will lead a cross-functional team of engineers, designers, and analysts.",
+    "Candidates are expected to write SQL and work with APIs.",
+    "Spread Group has production sites in the Czech Republic."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting is moderately specific about the ecommerce/custom apparel journey, AI emphasis, KPIs, and technical/domain requirements, but lacks quantified goals, team size, and hiring process details."
+  }
+ ],
+ "senior-product-manager-munich-47872": [
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 1,
+    "context": 2,
+    "requirements": 2
+   },
+   "rubric": 67,
+   "facts": 8,
+   "fact_list": [
+    "The role is a freelance, project-based contract running until July 2027 with possible extension.",
+    "The role can be done remotely from Germany or Belgium.",
+    "The product work is for CPro, Alphapet's Belgian brand.",
+    "The role focuses on dog and cat food products reaching pet owners through packs, claims and recipes.",
+    "A brand repositioning is already underway.",
+    "The person will sit in the Central Product Development department in Munich.",
+    "The role works with the Head of Product Development, CPro's General Manager in Liège and central AlphaPet teams.",
+    "The candidate needs dog and cat food product management experience including EU feed legislation."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting is fairly specific about the pet-food brand, launch and repositioning work, collaborators, contract setup and domain requirements, but it gives no metrics or numeric success targets."
+  },
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 1,
+    "context": 2,
+    "requirements": 2
+   },
+   "rubric": 67,
+   "facts": 8,
+   "fact_list": [
+    "The role is a freelance, project-based contract until July 2027 with possible extension.",
+    "The role can be done remotely from Germany or Belgium.",
+    "The product focus is CPro, a Belgian brand.",
+    "The work concerns pet food products for dogs and cats.",
+    "A brand repositioning is already underway.",
+    "The person will sit in the Central Product Development department in Munich.",
+    "The role works with the Head of Product Development and CPro's General Manager in Liège.",
+    "The candidate needs EU feed legislation experience."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting is fairly specific about the pet food brand, launch and repositioning work, contract setup, stakeholders, and domain requirements, but gives almost no measurable success criteria."
+  }
+ ],
+ "global-product-director-frankfurt-172478": [
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 2,
+    "context": 3,
+    "requirements": 2
+   },
+   "rubric": 83,
+   "facts": 8,
+   "fact_list": [
+    "Emma operates in over 20 markets and has more than 35 stores in Europe.",
+    "The role leads 6 direct reports and 65 employees across category management and product development.",
+    "The role reports directly to CEO and co-founder Dennis.",
+    "The company has colleagues from over 70 nationalities.",
+    "Candidates need experience in physical product development involving materials, manufacturing, suppliers, and cost structures.",
+    "Candidates should have worked at organizations with 1,000+ people across multiple markets and categories.",
+    "The job uses a hybrid setup with up to 22 remote days per quarter and offices in Frankfurt's Gutleutviertel.",
+    "Vacation starts at 25 days per year and increases by one day per year worked up to 30."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting is relatively specific about the product remit, reporting line, team size, and domain requirements, but success measures are mostly qualitative and the hiring process is not described."
+  },
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 2,
+    "context": 3,
+    "requirements": 2
+   },
+   "rubric": 83,
+   "facts": 8,
+   "fact_list": [
+    "Emma was founded in 2015.",
+    "Emma operates in over 20 markets and has more than 35 stores across Europe.",
+    "The role leads 6 direct reports and 65 people across category management and product development.",
+    "The role reports directly to CEO and co-founder Dennis.",
+    "The work includes physical product development involving materials, manufacturing, suppliers, and cost structures.",
+    "The company wants the product leader to manage margin and range complexity.",
+    "Candidates need experience in branded consumer goods with proprietary R&D, not just retail or trading.",
+    "The hybrid setup allows up to 22 remote days per quarter from Frankfurt offices."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "This posting is fairly specific about the product remit, organizational scale, reporting line, and domain requirements, but it gives no numeric success targets or hiring process detail."
+  }
+ ],
+ "ai-research-lab-co-founder-head-of-product-germany-426284": [
+  {
+   "dims": {
+    "scope": 2,
+    "outcomes": 3,
+    "context": 3,
+    "requirements": 0
+   },
+   "rubric": 67,
+   "facts": 8,
+   "fact_list": [
+    "The role is listed for a partner company that manages applications and next steps.",
+    "The founder opportunity is based in Germany.",
+    "The role is fully remote.",
+    "The person will build a venture such as an AI research lab.",
+    "The program offers either salary while building or up to €500,000 in funding.",
+    "The role includes weekly one-to-one guidance from experienced founders.",
+    "Candidates must be based in Europe or the Americas, or be open to relocating.",
+    "The expected ambition is to scale beyond €100 million in revenue."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting is fairly concrete about the venture-builder setup, funding support, and scale ambition, but gives little specificity about the actual AI product, customers, or required technical/domain background."
+  },
+  {
+   "dims": {
+    "scope": 2,
+    "outcomes": 3,
+    "context": 3,
+    "requirements": 0
+   },
+   "rubric": 67,
+   "facts": 8,
+   "fact_list": [
+    "The role is listed through Jobgether on behalf of a partner company.",
+    "The opportunity is fully remote.",
+    "The venture is expected to be at the pre-product-market-fit stage.",
+    "Candidates can choose between salary support or up to €500,000 in funding.",
+    "The program provides weekly one-to-one founder guidance.",
+    "The program supports hiring, product-market fit, sales, marketing and fundraising.",
+    "Candidates must be based in Europe or the Americas, or willing to relocate.",
+    "Applications are reviewed by Jobgether using an AI-powered matching process before shortlisting to the hiring company."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting gives some concrete program structure, funding and scale expectations, but the actual AI product, market and required expertise remain largely unspecified."
+  }
+ ],
+ "remote-director-of-product-76937": [
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 2,
+    "context": 3,
+    "requirements": 2
+   },
+   "rubric": 83,
+   "facts": 8,
+   "fact_list": [
+    "TaskRay, Cloud Coach, and JustOn were brought together by Main Capital Partners in November 2026.",
+    "The combined company has 80+ employees and 750+ customers across North America and Europe.",
+    "The products are built on Salesforce.",
+    "The role reports to the Head of AI.",
+    "The leader will manage product managers, product owners, designers, and technical writing.",
+    "The team spans three products and two countries after adding Salesforce product lines in professional services automation and billing.",
+    "The job is remote within the U.S. with up to 10% travel.",
+    "The salary range is $190,000 to $220,000 per year plus bonus eligibility."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "This posting is unusually specific about the AI-agent product scope, Salesforce context, team structure, company scale, and required AI/Salesforce experience, though outcomes are mostly metric-level rather than target-based."
+  },
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 2,
+    "context": 3,
+    "requirements": 2
+   },
+   "rubric": 83,
+   "facts": 8,
+   "fact_list": [
+    "TaskRay was combined with Cloud Coach and JustOn after an investment by Main Capital Partners.",
+    "The combined company has 80+ people and 750+ customers across North America and Europe.",
+    "The products are built on Salesforce and cover onboarding, project delivery, staffing, time tracking, budgets, and billing.",
+    "The role reports to the Head of AI.",
+    "The product team spans three products and two countries.",
+    "The job is remote in the U.S. only with up to 10% travel.",
+    "The salary range is $190,000 to $220,000 per year, with bonus eligibility.",
+    "The role requires hands-on AI prototyping with tools such as Claude Code, Cursor, or Lovable."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "Very specific about AI/Salesforce product scope and company context, but success measures lack numeric targets and no interview process is described."
+  }
+ ],
+ "head-of-product-germany-342852": [
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 3,
+    "context": 3,
+    "requirements": 2
+   },
+   "rubric": 92,
+   "facts": 8,
+   "fact_list": [
+    "Graswald's product creates fashion product-page content without physical shoots.",
+    "The company works with more than 75 enterprise brands, including Puma, Vaude and Orendt Studios.",
+    "Graswald pivoted fully into fashion in early 2025 and grew revenue about 20x that year.",
+    "The company is remote-first across more than seven countries and defaults to async work.",
+    "Upcoming product areas include self-serve workflows, agent-driven workflows, APIs, integrations, video and digital product design.",
+    "The product roadmap may move into sketches, CAD and tech packs for fashion design.",
+    "The role partners with the CEO and Engineering Manager on product direction.",
+    "The role is remote-first, anchored to CET hours, with occasional customer travel and an annual Europe offsite."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "This posting is unusually specific about the product domain, current strategic initiatives, company traction, expected time-based outcomes and AI/fashion-related requirements, though it lacks detailed hiring-process steps."
+  },
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 3,
+    "context": 3,
+    "requirements": 2
+   },
+   "rubric": 92,
+   "facts": 8,
+   "fact_list": [
+    "Graswald's product creates fashion product-page content without physical shoots.",
+    "The company serves more than 75 enterprise brands, including Puma, Vaude and Orendt Studios.",
+    "Graswald pivoted fully into fashion in early 2025.",
+    "Revenue grew about 20x in 2025.",
+    "The company is remote-first across more than seven countries and async by default.",
+    "Planned product directions include self-serve, agent workflows, APIs, integrations, video and fashion design tools.",
+    "The Head of Product will partner with the CEO and Engineering Manager.",
+    "The role is anchored to CET hours with occasional customer travel and an annual Europe offsite."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "This posting is unusually specific about the product domain, company traction, planned initiatives and time-based success expectations, though the hiring process itself is not described."
+  }
+ ],
+ "product-manager-italy-market-berlin-221648": [
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 2,
+    "context": 3,
+    "requirements": 3
+   },
+   "rubric": 92,
+   "facts": 7,
+   "fact_list": [
+    "Autarc already has Italian installers running solar, storage, heat pump and air conditioning businesses on the platform.",
+    "The PM will join a seven-person product management team that works closely with the CEO.",
+    "The role involves regular customer visits across Italy, including small residential installers and commercial EPCs.",
+    "Italy localization work includes commercial PV, carports and lump-sum offers.",
+    "The PM will own Italian regulatory topics including Modello Unico, GSE, Terna's Gaudì, DiCo, Conto Termico 3.0 and tax deductions.",
+    "Success includes KPIs called sellability and win rate.",
+    "The hiring process includes a culture fit call, a product case on Italy strategy and a final on-site interview with the CEO and team."
+   ],
+   "dropped": 0,
+   "facts_dropped": 1,
+   "comment": "This posting is unusually specific about the Italy market, installer users, regulatory/product surface area, success metrics, team context and interview process."
+  },
+  {
+   "dims": {
+    "scope": 3,
+    "outcomes": 2,
+    "context": 3,
+    "requirements": 3
+   },
+   "rubric": 92,
+   "facts": 8,
+   "fact_list": [
+    "Autarc is already used by Italian installers for solar, storage, heat pump and air conditioning workflows.",
+    "Italy has a dedicated local team at Autarc.",
+    "The PM will join a 7-person product management team that works closely with the CEO.",
+    "Italian regulatory and workflow details like Modello Unico, GSE, DiCo and Fatture in Cloud are already part of the product.",
+    "The role involves regular travel to Italian installers, including small residential teams and commercial EPCs.",
+    "The PM will own Italian regulatory product work including Terna's Gaudì, Conto Termico 3.0 and tax deductions.",
+    "The role expects hands-on prototyping and integrations using AI coding tools and APIs.",
+    "The interview process includes a culture fit call, product case and final on-site interview with the CEO and team."
+   ],
+   "dropped": 0,
+   "facts_dropped": 0,
+   "comment": "The posting is highly specific about the Italy installer market, localized product/regulatory work, team context, metrics and interview process, though outcomes lack numeric targets."
+  }
+ ]
+}

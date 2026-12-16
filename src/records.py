@@ -2,7 +2,7 @@
 
 from typing import Literal, TypedDict
 
-Label = Literal["read", "skim", "skip"]
+Label = Literal["clear", "some details", "vague"]
 RemotePolicy = Literal["remote", "hybrid", "onsite", "not_stated"]
 
 
@@ -30,11 +30,12 @@ class SheetRow(TypedDict):
     url: str
     label: Label
     specificity_score: int
+    specific_sentences: int
+    generic_sentences: int
     facts_found: int
     salary: str
     remote_policy: RemotePolicy
-    boilerplate_count: int
-    top_boilerplate: str
+    telling_sentences: str
     summary: str
     model: str
     evidence_ref: str

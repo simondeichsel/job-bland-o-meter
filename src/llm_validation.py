@@ -6,6 +6,7 @@ Two levels, from the general rule "never hide a posting because of one bad fact,
   The caller retries once with the reason, then leaves the posting out of this run.
 - Level 2, one fact fails a check (quote not in the posting, salary without number or pay word, too long,
   too many items, summary with an unknown number): remove that fact, keep the posting, return a warning.
+  A missing or unknown sentence tag counts as generic (G); a telling sentence that is not tagged S is dropped.
 """
 
 from __future__ import annotations
@@ -16,14 +17,17 @@ from typing import TypedDict
 
 from src.errors import IntegrationError
 from src.records import RemotePolicy
+from src.sentences import split_units
 
 SINGLE_FACTS = ["salary", "team_or_reporting_line", "hiring_process", "experience_required", "language_requirements"]
 LIST_FACTS = {"tools_and_tech": 10, "measurable_responsibilities": 5}
 FACT_KEYS = ["salary", "remote_policy", "team_or_reporting_line", "tools_and_tech", "measurable_responsibilities",
              "hiring_process", "experience_required", "language_requirements"]
-TOP_KEYS = ["facts", "boilerplate_phrases", "summary"]
+TOP_KEYS = ["facts", "sentence_tags", "telling_sentences", "summary"]
+TAGS = ("S", "G", "A")
+MAX_TELLING = 3
+MIN_TAG_COVERAGE = 0.5  # fewer valid tags than this share of the sentences: the answer is unusable
 REMOTE_VALUES = ("remote", "hybrid", "onsite", "not_stated")
-MAX_BOILERPLATE = 5
 QUOTE_MIN, QUOTE_MAX = 3, 200
 SUMMARY_MIN_WORDS, SUMMARY_MAX_WORDS = 8, 30
 
@@ -31,6 +35,12 @@ PAY_WORDS = re.compile(
     r"(?<!\w)(salary|salaries|pay|paid|compensation|gross|base|ote|per (year|annum|month|hour)|p\.\s?a\.?|annual|"
     r"gehalt|vergütung|verguetung|brutto|jährlich|jaehrlich|monatlich|pro (jahr|monat|stunde)|jahresgehalt|"
     r"salaire|rémunération|brut)(?!\w)",
+    re.IGNORECASE,
+)
+# A quote with a number and a pay word can still be about money that is not pay ("a salary or €500k in funding").
+NOT_PAY_WORDS = re.compile(
+    r"(?<!\w)(funding|funded|investment|investors?|budget|revenue|turnover|valuation|raised?|"
+    r"finanzierung|investition|umsatz)(?!\w)",
     re.IGNORECASE,
 )
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
@@ -59,7 +69,8 @@ class CleanFacts(TypedDict):
 
 class CleanAnswer(TypedDict):
     facts: CleanFacts
-    boilerplate_phrases: list[str]
+    sentence_tags: list[str]        # one tag per sentence of split_units(), in order
+    telling_sentences: list[int]    # 1-based sentence numbers, all tagged S, at most 3
     summary: str
 
 
@@ -112,8 +123,10 @@ def check_shape(data: dict, job_id: str | None = None) -> None:
         )
     if remote.get("quote") is not None and not isinstance(remote.get("quote"), str):
         raise IntegrationError("LLM_INVALID_VALUE", "must be a string or null", job_id, "facts.remote_policy.quote")
-    if not isinstance(data["boilerplate_phrases"], list):
-        raise IntegrationError("LLM_INVALID_VALUE", "must be a list", job_id, "boilerplate_phrases")
+    if not isinstance(data["sentence_tags"], dict):
+        raise IntegrationError("LLM_INVALID_VALUE", 'must be an object like {"1": "S", "2": "G"}', job_id, "sentence_tags")
+    if not isinstance(data["telling_sentences"], list):
+        raise IntegrationError("LLM_INVALID_VALUE", "must be a list of sentence numbers", job_id, "telling_sentences")
     if not isinstance(data["summary"], str):
         raise IntegrationError("LLM_INVALID_VALUE", "must be a string", job_id, "summary")
 
@@ -136,13 +149,24 @@ def _quote_problem(quote: object, source: str) -> tuple[str, str] | None:
 def _salary_problem(quote: str) -> str | None:
     has_number, has_pay_word = bool(NUMBER.search(quote)), bool(PAY_WORDS.search(quote))
     if has_number and has_pay_word:
-        return None
+        other_money = NOT_PAY_WORDS.search(quote)
+        return f"the number may not be pay: the quote mentions {other_money.group(0)!r}" if other_money else None
     missing = " and ".join(w for w, ok in (("a number", has_number), ("a pay word", has_pay_word)) if not ok)
     return f"a salary quote needs a number and a pay word; missing {missing}"
 
 
+def check_tag_coverage(data: dict, description_text: str, job_id: str | None = None) -> None:
+    """Level 1: an answer that tags fewer than half of the sentences cannot give a fair score."""
+    n = len(split_units(description_text))
+    valid = sum(1 for i in range(1, n + 1) if data["sentence_tags"].get(str(i)) in TAGS)
+    if n and valid < MIN_TAG_COVERAGE * n:
+        raise IntegrationError(
+            "LLM_INVALID_VALUE", f"only {valid} of {n} sentences have a valid tag (S, G or A); tag every sentence", job_id, "sentence_tags"
+        )
+
+
 def clean_answer(data: dict, description_text: str) -> tuple[CleanAnswer, list[Warning_]]:
-    """Level 2: keep only facts that pass every check. Call check_shape() first."""
+    """Level 2: keep only facts that pass every check. Call check_shape() and check_tag_coverage() first."""
     source = normalise(description_text)
     warnings: list[Warning_] = []
 
@@ -188,11 +212,29 @@ def clean_answer(data: dict, description_text: str) -> tuple[CleanAnswer, list[W
         kept_quote = keep_quote("facts.remote_policy.quote", quote)
         clean["remote_policy"] = {"value": value, "quote": kept_quote} if kept_quote else {"value": "not_stated", "quote": None}
 
-    phrases = [q for i, p in enumerate(data["boilerplate_phrases"]) if (q := keep_quote(f"boilerplate_phrases[{i}]", p)) is not None]
-    phrases = list(dict.fromkeys(phrases))
-    if len(phrases) > MAX_BOILERPLATE:
-        drop("LLM_FACT_MISMATCH", "boilerplate_phrases", phrases[MAX_BOILERPLATE:], f"more than {MAX_BOILERPLATE} items; extra items removed")
-        phrases = phrases[:MAX_BOILERPLATE]
+    n = len(split_units(description_text))
+    raw_tags = data["sentence_tags"]
+    tags = [raw_tags.get(str(i)) for i in range(1, n + 1)]
+    bad = [i for i, t in enumerate(tags, 1) if t not in TAGS]
+    if bad:
+        drop("LLM_FACT_MISMATCH", "sentence_tags", bad, "missing or unknown tag; counted as generic (G)")
+    tags = [t if t in TAGS else "G" for t in tags]
+    unknown = [k for k in raw_tags if k not in {str(i) for i in range(1, n + 1)}]
+    if unknown:
+        drop("LLM_FACT_MISMATCH", "sentence_tags", unknown, "no sentence with this number; ignored")
+
+    telling: list[int] = []
+    for item in data["telling_sentences"]:
+        if isinstance(item, str) and item.strip().isdigit():
+            item = int(item)  # "3" and 3 mean the same sentence
+        ok = isinstance(item, int) and not isinstance(item, bool) and 1 <= item <= n and tags[item - 1] == "S"
+        if not ok:
+            drop("LLM_FACT_MISMATCH", "telling_sentences", item, "not the number of a sentence tagged S")
+        elif item not in telling:
+            telling.append(item)
+    if len(telling) > MAX_TELLING:
+        drop("LLM_FACT_MISMATCH", "telling_sentences", telling[MAX_TELLING:], f"more than {MAX_TELLING} items; extra items removed")
+        telling = telling[:MAX_TELLING]
 
     summary = " ".join(data["summary"].split())
     words = len(summary.split())
@@ -204,11 +246,12 @@ def clean_answer(data: dict, description_text: str) -> tuple[CleanAnswer, list[W
         drop("LLM_FACT_MISMATCH", "summary", summary, f"numbers not in the posting: {unknown_numbers}")
         summary = ""
 
-    return {"facts": clean, "boilerplate_phrases": phrases, "summary": summary}, warnings  # type: ignore[typeddict-item]
+    return {"facts": clean, "sentence_tags": tags, "telling_sentences": telling, "summary": summary}, warnings  # type: ignore[typeddict-item]
 
 
 def check_answer(raw_text: str, description_text: str, job_id: str | None = None) -> tuple[CleanAnswer, list[Warning_]]:
     """Both levels: parse, check the shape (raises), then clean the facts (warnings)."""
     data = parse_json(raw_text, job_id)
     check_shape(data, job_id)
+    check_tag_coverage(data, description_text, job_id)
     return clean_answer(data, description_text)

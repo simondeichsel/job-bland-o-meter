@@ -30,11 +30,11 @@ def test_happy_path_writes_one_traceable_row(tmp_path):
     result, dest = go(tmp_path, [VALID], FakeProvider(GOOD))
     assert result.fatal is None and result.counts["written"] == 1
     rows = list(csv.DictReader((tmp_path / "sheet.csv").open()))
-    assert rows[0]["job_id"] == VALID["slug"] and rows[0]["label"] == "read" and rows[0]["specificity_score"] == "50"
+    assert rows[0]["job_id"] == VALID["slug"] and rows[0]["label"] == "vague" and rows[0]["specificity_score"] == "20"
     evidence = json.loads((tmp_path / "runs/test-run" / f"{VALID['slug']}.json").read_text())
     assert evidence["row"]["evidence_ref"] == f"runs/test-run/{VALID['slug']}.json"
     assert evidence["llm_attempts"][0]["raw_text"] == GOOD
-    assert evidence["destination_response"]["updatedRange"] == "mock_sheet!A2:Q2"
+    assert evidence["destination_response"]["updatedRange"] == "mock_sheet!A2:R2"
 
 
 def test_second_run_adds_no_duplicate(tmp_path):

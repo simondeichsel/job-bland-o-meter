@@ -38,14 +38,15 @@ def test_contract_rejected_example_is_rejected_for_the_documented_reasons():
     [
         ({"remote_policy": "sometimes"}, "remote_policy must be one of"),
         ({"posted_date": "14.12.2026"}, "posted_date must be YYYY-MM-DD"),
-        ({"facts_found": 5}, "specificity_score does not match facts_found"),
-        ({"label": "skip"}, "label does not match specificity_score"),
+        ({"specific_sentences": 20}, "specificity_score does not match"),
+        ({"label": "clear"}, "label does not match specificity_score"),
+        ({"generic_sentences": -1}, "generic_sentences must be an integer"),
         ({"specificity_score": True}, "specificity_score must be an integer"),
         ({"summary": "Too short."}, "summary must have 8 to 30 words"),
         ({"url": "http://x.example"}, "url must start with https://"),
         ({"evidence_ref": "somewhere.json"}, "evidence_ref must be"),
         ({"evidence_ref": f"runs/{ROW['job_id']}.json"}, "evidence_ref must be"),
-        ({"boilerplate_count": 1}, "top_boilerplate has more phrases"),
+        ({"telling_sentences": "a | b | c | d"}, "telling_sentences has more sentences"),
         ({"extra": "x"}, "unknown columns: extra"),
     ],
 )
@@ -54,8 +55,12 @@ def test_row_rules(change, problem):
 
 
 def test_label_thresholds():
-    assert [label_for(s) for s in (100, 50, 49, 25, 24, 0)] == ["read", "read", "skim", "skim", "skip", "skip"]
-    assert [score_for(n) for n in range(9)] == [0, 12, 25, 38, 50, 62, 75, 88, 100]
+    assert [label_for(s) for s in (100, 35, 34, 25, 24, 0)] == ["clear", "clear", "some details", "some details", "vague", "vague"]
+
+
+def test_score_corrects_for_short_postings():
+    assert score_for(8, 1) == 57 and score_for(40, 16) == 66  # 89 % of 9 sentences ranks below 71 % of 56
+    assert score_for(0, 0) == 0
 
 
 def test_leap_day_is_valid():
@@ -82,7 +87,7 @@ def test_mock_appends_and_finds_duplicates(tmp_path):
     client.check_headers()
     assert client.existing_job_ids() == set()
     result = client.append_row(ROW)
-    assert result["updatedRange"] == "mock_sheet!A2:Q2"
+    assert result["updatedRange"] == "mock_sheet!A2:R2"
     assert client.existing_job_ids() == {ROW["job_id"]}
     with (tmp_path / "sheet.csv").open() as f:
         rows = list(csv.reader(f))
@@ -113,7 +118,7 @@ def test_google_client_appends_and_reads_ids():
     client = GoogleSheetClient(ws, sleep=NO_SLEEP)
     client.check_headers()
     assert client.existing_job_ids() == {"old-job"}
-    assert client.append_row(ROW) == {"destination": "google_sheets", "updatedRange": "jobs!A3:Q3"}
+    assert client.append_row(ROW) == {"destination": "google_sheets", "updatedRange": "jobs!A3:R3"}
     assert ws.rows[-1][0] == ROW["job_id"]
 
 
@@ -132,7 +137,7 @@ def test_lost_response_after_write_does_not_duplicate_row(failures):
 
     ws = LostResponse(rows=[HEADERS], fail=[FakeHTTPError(503)] * failures)
     result = GoogleSheetClient(ws, sleep=NO_SLEEP).append_row(ROW)
-    assert result["updatedRange"] == "jobs!A2:Q2"
+    assert result["updatedRange"] == "jobs!A2:R2"
     assert ws.append_calls == failures + 1 and len(ws.rows) == 2
 
 
@@ -143,7 +148,7 @@ def test_write_becomes_visible_during_backoff():
         ws.rows.append([ROW[h] for h in HEADERS])
 
     result = GoogleSheetClient(ws, sleep=finish_pending_write).append_row(ROW)
-    assert result["updatedRange"] == "jobs!A2:Q2"
+    assert result["updatedRange"] == "jobs!A2:R2"
     assert ws.append_calls == 1 and len(ws.rows) == 2
 
 
