@@ -14,9 +14,9 @@ This is an **integration**, not an agent. The program follows a fixed pipeline. 
 |---|---|---|
 | 1 | Contracts, agents.md, success criteria, system flow | done |
 | 2 | Repo setup, `source_client.py`, `input_validation.py`, `sheets_client.py` + mock destination, tests without the LLM | done |
-| 3 | `llm_transform.py` (prompt + call), LLM-response check in `output_validation.py`, `scoring.py`, `integration.py`, one end-to-end run | **next** |
-| 4 | Failure-case tests, logs, evidence, threshold check against 20 hand-labelled postings | |
-| 5 | Clean-environment run, README, presentation | |
+| 3 | `llm_transform.py` (prompt, OpenAI / Cohere / Replay), `llm_validation.py`, `scoring.py`, `evidence.py`, `integration.py`, end-to-end run | done |
+| 4 | Failure-case tests and evidence, real 20-row run to Sheets, `--demo` without key, blind label check script | done |
+| 5 | Clean-environment run, README quick start, presentation | software done; presentation next |
 
 Only work on the current day's row unless I say otherwise. Update the status column when a day's work is done.
 
@@ -96,6 +96,7 @@ pip install -r requirements.txt
 cp .env.example .env            # then fill in values
 
 # run
+python -m src.integration --demo                    # no key: recorded answers → output/demo_sheet.csv
 python -m src.integration --dry-run                 # fetch + validate + LLM, no write
 python -m src.integration                           # full run, destination from .env
 python -m src.integration --from-file examples/input_valid.json   # offline source
@@ -124,7 +125,7 @@ Project-level done: all criteria in [docs/success-criteria.md](docs/success-crit
 
 ## 7. Secrets
 
-- All secrets are in `.env` (gitignored): `OPENAI_API_KEY`, `GOOGLE_SERVICE_ACCOUNT_FILE` (path to the key file), `GOOGLE_SHEET_ID`.
+- All secrets are in `.env` (gitignored): `OPENAI_API_KEY`, `COHERE_API_KEY`, `GOOGLE_SERVICE_ACCOUNT_FILE` (path to the key file), `GOOGLE_SHEET_ID`.
 - Never print, log, or save secrets in `runs/`, `evidence/`, test output or error messages.
 - The service account key file lives **outside** the repository (e.g. `~/.config/job-bland-o-meter/sa.json`).
 - `.env.example` lists the variable names with placeholder values only.

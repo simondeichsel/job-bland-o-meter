@@ -14,46 +14,127 @@ It builds on my Week 2 Day 5 project *Bland-o-Meter* (blandness as something you
 Arbeitnow API  →  validate  →  LLM: extract facts + boilerplate  →  validate + score  →  Google Sheets
 ```
 
-> **Status: Day 2 of 5.** Both systems are connected and tested without the LLM. The AI step comes on Day 3.
+## What you get
 
-## Documents
+One row per job posting, in a Google Sheet or a CSV file. This is the result of the built-in demo:
 
-| File | What it contains |
-|---|---|
-| [contracts.md](contracts.md) | Input, LLM and output contracts, with error codes and examples |
-| [agents.md](agents.md) | Instructions for the coding agent: scope, rules, definition of done |
-| [docs/system-flow.md](docs/system-flow.md) | Flow diagram and trust boundaries |
-| [docs/success-criteria.md](docs/success-criteria.md) | Measurable success criteria and scope limits |
-| [examples/](examples/) | Valid and invalid input, expected LLM response, expected sheet row |
-| [src/](src/) | Source client, typed records, input and row validation, scoring rules and Sheets client |
-| [evidence/](evidence/) | Saved output of real runs, including failures |
+| Label | Score | Company | Job | Salary (quoted) | Boilerplate (quoted) |
+|---|---|---|---|---|---|
+| read | 100 | Bowatt | Founding Product Manager | Salary: €70,000 to €90,000 per year… | A fast-paced environment… |
+| read | 75 | Vinteden | Product Manager, Marketplace | The annual gross salary range… | drive real impact |
+| read | 50 | Numan | Senior Product Manager | – | cutting-edge platform |
+| skim | 38 | Ewor | MedTech Co-Founder / Head of Product | – | ambitious entrepreneurs |
 
-## Setup
+The score is the share of 8 concrete facts a posting states (salary, remote policy, team or reporting line, tools,
+specific responsibilities, hiring process, experience, languages): **read** ≥ 50, **skim** 25–49, **skip** < 25.
+Every row links to the original posting and to an evidence file that shows exactly what the AI answered.
 
-You need Python 3.11 or newer, an OpenAI API key, and a Google account.
+## Quick start: the demo, no API key needed (about 1 minute)
 
-**1. Install**
+Needs Python 3.11 or newer (tested on 3.14).
+
 ```bash
 git clone https://github.com/simondeichsel/job-bland-o-meter.git && cd job-bland-o-meter
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env
+python -m src.integration --demo
 ```
 
-**2. Google Sheet** (about 15 minutes, once)
+The demo runs the real pipeline on 7 real postings from `examples/demo_postings.json`. Instead of calling an AI,
+it replays answers that `gpt-5.5` gave earlier (`examples/replay/`), so it needs no key and costs nothing.
+The result is in `output/demo_sheet.csv`.
+
+## Run it on today's job postings (needs one AI key)
+
+```bash
+cp .env.example .env    # then put ONE key into .env
+python -m src.integration
+```
+
+- **OpenAI:** set `OPENAI_API_KEY` (paid). Default model `gpt-5.5`.
+- **Cohere:** set `COHERE_API_KEY`. A [free trial key](https://dashboard.cohere.com/api-keys) works
+  (20 calls per minute, 1,000 per month), so a 20-posting run takes about 1–2 minutes.
+
+With both keys set, OpenAI is used; force one with `--provider cohere`. One run always uses one model, so scores in
+a run are comparable. The run fetches about one week of postings from the free
+[Arbeitnow API](https://www.arbeitnow.com/blog/job-board-api), keeps product management roles in Germany or remote
+(no student jobs), scores the newest 20 and writes them to `output/mock_sheet.csv`.
+
+## Write to Google Sheets (optional, about 15 minutes once)
+
 1. In the [Google Cloud console](https://console.cloud.google.com), create a project and enable the **Google Sheets API**.
 2. Create a **service account** (no roles needed). In its **Keys** tab: *Add key → Create new key → JSON*. A file downloads.
 3. Move that file **outside this folder**, e.g. `~/.config/job-bland-o-meter/sa.json`. It is a password: never commit it.
 4. Create a Google Sheet with a tab named `jobs`. Put the 17 column names from [contracts.md](contracts.md#3-output-contract) in row 1.
 5. Share the sheet with the service account's email address as **Editor**.
-6. In `.env`, set `GOOGLE_SERVICE_ACCOUNT_FILE` (the path from step 3) and `GOOGLE_SHEET_ID` (the long ID in the sheet's URL).
+6. In `.env`, set `GOOGLE_SERVICE_ACCOUNT_FILE` (the path from step 3), `GOOGLE_SHEET_ID` (the long ID in the sheet's URL) and `DESTINATION=sheets`.
 
-**3. Check that it works**
 ```bash
-pytest -q                              # offline tests, no API is called
-python -m scripts.check_connections    # real check of Arbeitnow + your sheet, without the LLM
+python -m scripts.check_connections    # checks Arbeitnow + your sheet, without the AI
+python -m src.integration              # now writes to the 'jobs' tab
 ```
-The check ends with `RESULT source=OK destination=OK`. It writes one test row to a separate `connection_test` tab, never to `jobs`.
+
+## How it keeps the AI honest
+
+The AI does **one** job: quote facts and boilerplate from a posting. Everything else is plain code.
+
+| Code does | The AI does |
+|---|---|
+| fetch, validate, filter, remove duplicates | quote concrete facts from the posting |
+| check every quote **word for word** against the posting | quote generic boilerplate phrases |
+| check each fact fits its field (a salary needs a number **and** a pay word) | write a one-sentence summary |
+| compute score and label from **verified facts only** | |
+| write the row, retry safely, save evidence | |
+
+**General rule:** a posting is never hidden because of one bad fact, and no wrong fact reaches the sheet.
+A fact that fails a check is removed (and logged); an answer that is unusable as a whole (not JSON, missing keys)
+gets one retry, and otherwise the posting is listed as not written and tried again on the next run.
+Details: [contracts.md](contracts.md), trust boundaries: [docs/system-flow.md](docs/system-flow.md).
+
+## Options
+
+| Command | What it does |
+|---|---|
+| `python -m src.integration --demo` | demo without key (recorded answers, CSV) |
+| `--destination mock` / `sheets` | CSV file or Google Sheets (default: `DESTINATION` in `.env`, else `mock`) |
+| `--provider auto` / `openai` / `cohere` | which AI (default `auto`: OpenAI if its key is set, else Cohere) |
+| `--max-jobs 20` · `--pages 10` | how many postings to score · how many API pages (300 each) to read |
+| `--location-rule any` | drop the Germany-or-remote filter |
+| `--from-file FILE` | read postings from a JSON file instead of the API |
+| `--dry-run` | do everything except writing |
+| `--from-file examples/input_invalid.json --location-rule any` | see the input checks reject 3 broken records |
+
+## Tests and evidence
+
+```bash
+pytest -q             # 150+ offline tests: no API is called, no key needed
+git ls-files .env     # must print nothing: secrets are never committed
+```
+
+[evidence/](evidence/README.md) holds real runs: a 20-row run into Google Sheets, and each required failure case
+(invalid input, wrong sheet ID, rejected AI key, duplicates).
+
+## Known limits
+
+- **The AI is not fully consistent.** Two postings with 99 % identical text (Ewor's template ads) scored 38 and 50:
+  the model quoted the required experience in one and missed it in the other. Code makes each answer safe, not identical.
+- **Cohere quotes less precisely than gpt-5.5.** More of its facts are removed by the checks (too long, not verbatim).
+- **The summary is free text.** Code checks its length and that its numbers appear in the posting, nothing more.
+- **Location rule:** small German towns written without a state or country (e.g. "Türkheim") are missed.
+- **Score thresholds** (50 / 25) are set by judgement; a blind check against 10 hand labels is in
+  [evidence/labels_evaluation.md](evidence/labels_evaluation.md) once done.
+
+## Documents
+
+| File | What it contains |
+|---|---|
+| [contracts.md](contracts.md) | Input, AI and output contracts, with error codes and examples |
+| [agents.md](agents.md) | Instructions for the coding agent: scope, rules, definition of done |
+| [docs/system-flow.md](docs/system-flow.md) | Flow diagram and trust boundaries |
+| [docs/success-criteria.md](docs/success-criteria.md) | Measurable success criteria and scope limits |
+| [examples/](examples/) | Valid and invalid input, AI answers, sheet rows, demo postings |
+| [src/](src/) | The integration: source, validation, AI step, answer checks, scoring, Sheets/CSV, evidence |
+| [evidence/](evidence/README.md) | Saved output of real runs, including failures |
 
 ## Data source
 

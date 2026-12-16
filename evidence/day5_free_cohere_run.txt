@@ -1,0 +1,11 @@
+Skipped 10 postings listed in examples/labelled_10_source.json
+2667 postings → 2643 valid → 5 selected · 0 already in the destination, 22 repeated in the source · model: command-a-03-2025
+   1/5 read  62  Alphapet Ventures GmbH Senior Product Manager (m/f/d)
+   2/5 read  62  Doo                    Junior Product Manager & Business Analyst (m/w/d  2 fact(s) removed
+   3/5 skim  38  Geotab                 Senior Product Manager, Vehicle Data (Regional G  1 fact(s) removed
+   4/5 skim  25  Ewor                   Space Tech Co-Founder / Head of Product (100 % r  1 fact(s) removed
+   5/5 skim  25  Ewor                   MedTech Co-Founder / Head of Product (100 % remo  1 fact(s) removed
+
+Done · written 5 · labels: read 2, skim 3 · not written: 0 · facts removed: 5
+Evidence: runs/2026-12-16T10-34-23/summary.json
+Rows: output/mock_sheet.csv

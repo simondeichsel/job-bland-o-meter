@@ -27,5 +27,6 @@ Extra:
 
 | Case | Real run |
 |---|---|
+| Free path: 5 live postings with a **free Cohere trial key**, written to the CSV mock | [day5_free_cohere_run.txt](day5_free_cohere_run.txt): 5 written, 5 unverifiable facts removed |
 | LLM provider refuses the request (bad API key) | [day4_failure_llm_api.txt](day4_failure_llm_api.txt): `LLM_API_ERROR`, posting not written, run continues |
 | One wrong fact in an otherwise good answer | `test_one_bad_fact_keeps_the_posting`: a "€2M Series A funding" salary is removed, the posting is still written |

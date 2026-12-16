@@ -1,7 +1,8 @@
-openai>=1.40
-python-dotenv>=1.0
-requests>=2.31
-beautifulsoup4>=4.12
-gspread>=6.0
-google-auth>=2.29
-pytest>=8.0
+# Exact versions, tested together (clean install + all tests + demo on 2026-12-16)
+openai==3.69.1
+python-dotenv==1.2.4
+requests==2.34.2
+beautifulsoup4==4.15.0
+gspread==6.2.1
+google-auth==2.63.6
+pytest==9.2.0
