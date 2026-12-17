@@ -1,0 +1,182 @@
+{
+ "senior-technical-product-manager-inference-platform-berlin-122829": {
+  "score": 7,
+  "reasons": [
+   "We’re building Nebius Token Factory, an AI inference platform for high-performance, cost-efficient workloads at scale, serving both developers and managed enterprise customers.",
+   "Own the roadmap and outcomes for a part of the inference platform, aligning several cross-functional engineering teams across public API, routing, performance, reliability and enterprise enablement features.",
+   "Real technical depth in how AI inference works, including model serving, distributed systems and production infrastructure. You think problems through yourself rather than relying on engineers to define them."
+  ],
+  "quotes_verified": 3
+ },
+ "product-manager-all-genders-iot-platform-munchen-324245": {
+  "score": 8,
+  "reasons": [
+   "As the first dedicated Product Manager (all genders) for our IoT Platform, you own the platform behind our connected hardware fleet. It connects our devices, turns their data into services our products are built on, and gives our Operations teams the tools to run the fleet.",
+   "Reliability: Take our device and lot health monitoring to the next level, so we know at any time which parking lots work. It's the foundation for enforcement and revenue.",
+   "User focus: Learn how our Operations teams set up, monitor and fix our devices. Turn their pain points into scalable product improvements, not one-off fixes."
+  ],
+  "quotes_verified": 3
+ },
+ "remote-in-house-product-manager-123091": {
+  "score": 6,
+  "reasons": [
+   "You’ll drive a 0 to 1 strategy for the in-house vertical and play a critical role in shaping the present and future of our platform.",
+   "Own product strategy 0-to-1 and execution across our core legal AI platform, with a strong focus on prioritization, user impact, and business value",
+   "Engage deeply with customers and prospects from in-house legal teams to gather insights, validate ideas, and translate feedback into roadmap priorities"
+  ],
+  "quotes_verified": 3
+ },
+ "senior-product-manager-leipzig-312374": {
+  "score": 7,
+  "reasons": [
+   "Our customer journeys are complex and highly scalable. People explore large assortments, create or remix designs, shop across multiple formats, and build brands as creators. In this role, you own a domain within these journeys and turn it into a best‑in‑class experience.",
+   "Own key commercial KPIs for your domain such as revenue, margin, conversion, or efficiency",
+   "A hands on approach to data and technology. You can write SQL, work with APIs and interpret technical metrics to answer product questions and discuss trade offs with engineers"
+  ],
+  "quotes_verified": 3
+ },
+ "senior-product-manager-munich-47872": {
+  "score": 7,
+  "reasons": [
+   "Your job for healthier pet food: give a brand its next chapter. Better products for dogs and cats start with someone who turns good ideas into things on the shelf. As freelance Senior Product Manager for CPro, our Belgian brand, you do exactly that.",
+   "You deliver the New Product Development projects on the portfolio roadmap end-to-end through to product launch – from supplier and design briefings, specifications and product testing to business cases, costings and product master data",
+   "Several years of dog and cat food product management, including EU feed legislation, packaging, brand management, and market trends"
+  ],
+  "quotes_verified": 3
+ },
+ "global-product-director-frankfurt-172478": {
+  "score": 7,
+  "reasons": [
+   "Own category management and product development: range architecture, category prioritisation, lifecycle management, and pricing logic",
+   "Build and execute a product strategy to make Emma the global leader in sleep across online and offline",
+   "Lead physical product development -materials, manufacturing, supplier relationships, and cost structures"
+  ],
+  "quotes_verified": 3
+ },
+ "ai-research-lab-co-founder-head-of-product-germany-426284": {
+  "score": 6,
+  "reasons": [
+   "Turn an ambitious artificial intelligence idea into a company of your own, with structured founder support. This fully remote opportunity is for entrepreneurs building ventures such as AI research labs.",
+   "A choice between a salary while building your startup or up to €500,000 in funding (terms to be confirmed).",
+   "Weekly one-to-one guidance from experienced founders of high-value companies."
+  ],
+  "quotes_verified": 3
+ },
+ "remote-director-of-product-76937": {
+  "score": 8,
+  "reasons": [
+   "You’ll talk to customers every week, prototype with AI before writing specs, and hand engineering requirements it can build from on day one.",
+   "Shape the agent roadmap: what agents do on their own, where people stay in the loop, and how customers stay in control.",
+   "Has shipped AI to production: LLM features or agents in front of real customers, with evals that showed whether they worked."
+  ],
+  "quotes_verified": 3
+ },
+ "head-of-product-germany-342852": {
+  "score": 8,
+  "reasons": [
+   "Our ambition is bigger than content. We started in fashion, and we want to dramatically change the way consumer brands design, build and sell their products. It's a notoriously manual, physical industry that has never really been digitised, and generative AI is finally making that possible.",
+   "We also want you to rethink how a product organisation should run in the age of AI and agents. When technical hurdles drop and agents can do more of the building, finding the right problems and solutions matters more than ever, and the classic PM, designer and engineer split may no longer be the right shape.",
+   "Shape new products. Help define where we go next: self-serve and agentic workflows, APIs and MCPs, video, and design tools for fashion teams."
+  ],
+  "quotes_verified": 3
+ },
+ "product-manager-italy-market-berlin-221648": {
+  "score": 8,
+  "reasons": [
+   "Visit Italian installers regularly across the country, from small residential teams to commercial EPCs, join sales calls and demos weekly, and turn what you see into product",
+   "Drive Italian localisation end to end, from design and offers to invoicing and technical documentation, with a focus on what customers ask for most (e.g. commercial PV, carports, lump-sum offers)",
+   "Own the regulatory side (Modello Unico, GSE, Terna's Gaudì, DiCo under DM 37/08, Conto Termico 3.0 and taxdeductions)"
+  ],
+  "quotes_verified": 3
+ },
+ "head-of-product-management-gutersloh-321316": {
+  "score": 7,
+  "reasons": [
+   "Du verantwortest die Produktvision und leitest daraus eine klare, markt- und wachstumsorientierte Produktstrategie für unsere DAM-, PIM- und MDM-Plattform ab.",
+   "Du etablierst relevante Produkt-KPIs, analysierst Nutzungs- und Feedbackdaten und nutzt diese als Grundlage für Priorisierungen und Produktentscheidungen.",
+   "Erfahrung mit DAM, PIM, MDM oder verwandten Datenmanagement-Lösungen"
+  ],
+  "quotes_verified": 3
+ },
+ "remote-staff-product-manager-authentication-442179": {
+  "score": 7,
+  "reasons": [
+   "As Staff Product Manager, Authentication, you'll define how people, services, and AI agents authenticate across GitLab.com, GitLab Self-Managed, and GitLab Dedicated.",
+   "You'll own the roadmap for the systems customers rely on today and set the direction for what comes next as more agents connect to GitLab and enterprises need more control over agent access.",
+   "You'll partner with two engineering teams: one supports the sign-in and identity systems customers rely on today, and the other is building GitLab's next generation of authentication."
+  ],
+  "quotes_verified": 3
+ },
+ "senior-product-manager-retrieval-hatfield-206692": {
+  "score": 8,
+  "reasons": [
+   "Storage, Peripherals & Retrieval is the product area behind the automated systems at the heart of Ocado's automated warehouses: the grid, the peripherals and the bots that run on it.",
+   "As the Senior Product Manager for Retrieval, you will own the product strategy and roadmap for our bot, battery and charger fleet.",
+   "Operating at the intersection of hardware, firmware, wireless and cloud software, you will lead a critical product domain where even a small change to a bot scales across every operational site globally."
+  ],
+  "quotes_verified": 3
+ },
+ "principal-product-manager-rosso-trading-united-kingdom-363466": {
+  "score": 8,
+  "reasons": [
+   "Own the balancer end to end as a product: strategy, design, roadmap and the trading operations that sit on top of it.",
+   "Work hands-on with engineers, ML/data science and design to build the balancer interface and replace manual trading steps with product.",
+   "Experience in energy trading, battery or flexibility optimisation, automated bidding, financial trading or fintech all count."
+  ],
+  "quotes_verified": 3
+ },
+ "junior-product-manager-uk-based-91727": {
+  "score": 7,
+  "reasons": [
+   "To run campaigns at scale, Kyra has built its own end-to-end software. It covers everything from the brief and brand approval of creators to contracting and paying creators. This role exists to keep that software improving every day: turning input into clear specs, fixing issues quickly, and shipping features that make campaigns run better.",
+   "You're AI-native: you build with Claude, Codex or similar tools every day, you know where they help and where they get it wrong, and you have something you've built with AI that you can show us.",
+   "Support QA and UAT across devices, markets and use cases.\nFlag risks and trade-offs early to avoid costly rework.\nHelp releases go out daily while holding a high quality bar."
+  ],
+  "quotes_verified": 3
+ },
+ "product-manager-billing-fluent-french-english-paris-65316": {
+  "score": 8,
+  "reasons": [
+   "Lead the localisation efforts for our global energy billing platform, ensuring it meets the specific regulatory, market, and cultural requirements of France, from meter read to bill.",
+   "Define and manage detailed product requirements for features related to country-specific needs from getting a read to generating a bill (meter reading protocols, invoice formats, taxation rules, payment methods, and regulatory reporting).",
+   "Continuously monitor changes in French energy legislation and market practices, proactively adapting the product roadmap to maintain compliance and competitiveness."
+  ],
+  "quotes_verified": 3
+ },
+ "product-owner-supply-chain-amsterdam-215444": {
+  "score": 7,
+  "reasons": [
+   "Setting new standards: implementing the next generation of purchasing algorithms, last mile logic, warehouse components or onboarding automation",
+   "Innovating across borders: building a new fully automated warehouse in Germany, opening a new warehouse in France or working on a streamlined supply chain across borders? You will deliver impact all over Europe.",
+   "Building sustainable solutions : launch new initiatives to improve the quality of fresh products like fruits, vegetables and bread during storage and delivery to improve customer satisfaction, and enable us to operate a supply chain where we consider safety first"
+  ],
+  "quotes_verified": 3
+ },
+ "product-owner-algoritmes-rijssen-399314": {
+  "score": 8,
+  "reasons": [
+   "Als Product Owner Algoritmes bij LogicSteel werk je precies op dat snijvlak. LogicSteel is het cloudgebaseerde softwareplatform van Voortman dat ontwerp, werkvoorbereiding en productie met elkaar verbindt. Een belangrijk onderdeel hiervan zijn onze optimalisatiealgoritmes.",
+   "Je duikt zelf de inhoud in en onderzoekt hoe algoritmes verder verbeterd kunnen worden. Je verdiept je in literatuur, analyseert productiedata en vergelijkt verschillende optimalisatiemethoden.",
+   "De algoritmes die jullie ontwikkelen, worden namelijk ook gebruikt door andere CAD/CAM-teams binnen LogicSteel, zoals Beam en Plate."
+  ],
+  "quotes_verified": 3
+ },
+ "product-manager-ai-london-294468": {
+  "score": 8,
+  "reasons": [
+   "We're looking for a Product Manager, ML to own the AI features at the heart of Ash: the things a model creates fresh for each person. Today that means the letter, the first conversation, the insights Ash shares and modules inside conversations. In six months it may mean something we haven't built yet.",
+   "You'll answer questions such as: What makes a letter worth opening, even on days someone doesn't talk to Ash? Should the letter lead into a conversation, sum one up, or become something else entirely?",
+   "You can make a model do what you want. You've written prompts, agents or evals that do real work, and you can show us one you're proud of."
+  ],
+  "quotes_verified": 3
+ },
+ "product-manager-zara-cambridge-cambridge-436414": {
+  "score": 6,
+  "reasons": [
+   "Analyse commercial reports, sales rankings, stock levels and product performance to identify opportunities and drive results",
+   "Translate global product strategies into effective commercial actions for the local market",
+   "Conduct regular store visits to assess product performance, commercial execution and customer demand"
+  ],
+  "quotes_verified": 3
+ }
+}

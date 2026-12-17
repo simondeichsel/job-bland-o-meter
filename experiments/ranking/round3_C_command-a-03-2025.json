@@ -1,0 +1,242 @@
+{
+ "product-manager-italy-market-berlin-221648|product-manager-all-genders-iot-platform-munchen-324245": {
+  "pick": "product-manager-italy-market-berlin-221648",
+  "reason": "Posting A provides more job-specific details about the Italian market, regulatory requirements, and technical tasks, while Posting B focuses more on generic product management responsibilities and company culture."
+ },
+ "product-manager-all-genders-iot-platform-munchen-324245|product-manager-italy-market-berlin-221648": {
+  "pick": "product-manager-all-genders-iot-platform-munchen-324245",
+  "reason": "Posting A provides more specific details about the job responsibilities, required skills, and the impact of the role within the company, while Posting B focuses more on the market context and general expectations without as much detail on the day-to-day tasks and specific product management duties."
+ },
+ "junior-product-manager-uk-based-91727|product-manager-ai-london-294468": {
+  "pick": "junior-product-manager-uk-based-91727",
+  "reason": "Posting A provides more specific details about the day-to-day responsibilities, required skills, and the company's product, while Posting B focuses more on high-level goals and the company's mission without as much detail on the actual job tasks."
+ },
+ "product-manager-ai-london-294468|junior-product-manager-uk-based-91727": {
+  "pick": "product-manager-ai-london-294468",
+  "reason": "Posting A provides more specific details about the job responsibilities, required skills, and the company's unique product, while Posting B focuses more on generic product management tasks and company culture."
+ },
+ "ai-research-lab-co-founder-head-of-product-germany-426284|head-of-product-germany-342852": {
+  "pick": "head-of-product-germany-342852",
+  "reason": "Posting B provides more specific details about the company's industry focus, product roadmap, and expectations for the role, while Posting A is more generic and focused on the entrepreneurial opportunity rather than the specifics of the job."
+ },
+ "head-of-product-germany-342852|ai-research-lab-co-founder-head-of-product-germany-426284": {
+  "pick": "head-of-product-germany-342852",
+  "reason": "Posting A provides detailed insights into the company's vision, specific product goals, and the candidate's expected impact, while Posting B focuses more on generic entrepreneurial responsibilities and support structures."
+ },
+ "principal-product-manager-rosso-trading-united-kingdom-363466|product-owner-supply-chain-amsterdam-215444": {
+  "pick": "principal-product-manager-rosso-trading-united-kingdom-363466",
+  "reason": "Posting A provides more specific details about the job, including the product (Rosso balancer), its technical aspects, financial outcomes, and the day-to-day responsibilities, whereas Posting B focuses more on general product management tasks and company perks without diving into job-specific details."
+ },
+ "product-owner-supply-chain-amsterdam-215444|principal-product-manager-rosso-trading-united-kingdom-363466": {
+  "pick": "principal-product-manager-rosso-trading-united-kingdom-363466",
+  "reason": "Posting B provides more specific details about the job, including the product (Rosso balancer), its technical aspects (ML-led models, forecasting, pricing optimization), and the specific responsibilities and outcomes expected, whereas Posting A focuses more on general product management tasks and company perks."
+ },
+ "product-owner-algoritmes-rijssen-399314|senior-product-manager-leipzig-312374": {
+  "pick": "product-owner-algoritmes-rijssen-399314",
+  "reason": "Posting A provides more specific details about the job, including the exact algorithms used, the software platform (LogicSteel), and the specific tasks and responsibilities related to improving material optimization algorithms, whereas Posting B focuses more on general product management responsibilities and company culture without as much job-specific detail."
+ },
+ "senior-product-manager-leipzig-312374|product-owner-algoritmes-rijssen-399314": {
+  "pick": "product-owner-algoritmes-rijssen-399314",
+  "reason": "Posting B provides more specific details about the job, including the focus on steel construction, optimization algorithms, and the interaction with other CAD/CAM teams, while Posting A is more general in its description of the product manager role."
+ },
+ "senior-technical-product-manager-inference-platform-berlin-122829|global-product-director-frankfurt-172478": {
+  "pick": "senior-technical-product-manager-inference-platform-berlin-122829",
+  "reason": "Posting A provides more specific details about the job, including the platform being developed, the scope of responsibilities, and the required technical expertise, whereas Posting B focuses more on general leadership and product development without specifying the unique aspects of the role at Emma."
+ },
+ "global-product-director-frankfurt-172478|senior-technical-product-manager-inference-platform-berlin-122829": {
+  "pick": "global-product-director-frankfurt-172478",
+  "reason": "Posting A provides more specific details about the job responsibilities, such as leading physical product development, designing product architecture, and managing P&L, while Posting B focuses more on general platform product management and AI inference without as much job-specific detail."
+ },
+ "ai-research-lab-co-founder-head-of-product-germany-426284|head-of-product-management-gutersloh-321316": {
+  "pick": "head-of-product-management-gutersloh-321316",
+  "reason": "Posting B provides more specific details about the job responsibilities, required skills, and company context, while Posting A focuses more on generic entrepreneurial support and benefits."
+ },
+ "head-of-product-management-gutersloh-321316|ai-research-lab-co-founder-head-of-product-germany-426284": {
+  "pick": "head-of-product-management-gutersloh-321316",
+  "reason": "Posting A provides more specific details about the job responsibilities, required skills, and company context, while Posting B is more generic and focused on the entrepreneurial opportunity rather than the specific job duties."
+ },
+ "product-manager-billing-fluent-french-english-paris-65316|principal-product-manager-rosso-trading-united-kingdom-363466": {
+  "pick": "product-manager-billing-fluent-french-english-paris-65316",
+  "reason": "Posting A provides more specific details about the job responsibilities, required skills, and the product domain, while Posting B focuses more on the company's mission and general role expectations without as much job-specific detail."
+ },
+ "principal-product-manager-rosso-trading-united-kingdom-363466|product-manager-billing-fluent-french-english-paris-65316": {
+  "pick": "principal-product-manager-rosso-trading-united-kingdom-363466",
+  "reason": "Posting A provides more specific details about the job responsibilities, required skills, and the product being managed, while Posting B focuses more on general responsibilities and required skills without as much detail about the specific product or tasks."
+ },
+ "senior-product-manager-munich-47872|product-manager-billing-fluent-french-english-paris-65316": {
+  "pick": "product-manager-billing-fluent-french-english-paris-65316",
+  "reason": "Posting B provides more detailed, job-specific information about the role, including specific tasks, responsibilities, and requirements related to the French energy market and billing localization, whereas Posting A focuses more on general responsibilities and qualifications without as much detail on the specific tasks or market nuances."
+ },
+ "product-manager-billing-fluent-french-english-paris-65316|senior-product-manager-munich-47872": {
+  "pick": "product-manager-billing-fluent-french-english-paris-65316",
+  "reason": "Posting A provides more detailed, job-specific information about the role's responsibilities, required skills, and the company's expectations, while Posting B focuses more on general responsibilities and required experience without as much detail on specific tasks or company context."
+ },
+ "product-manager-zara-cambridge-cambridge-436414|product-owner-supply-chain-amsterdam-215444": {
+  "pick": "product-owner-supply-chain-amsterdam-215444",
+  "reason": "Posting B provides more specific details about the job, including unique responsibilities like implementing purchasing algorithms, improving automated warehouses, and building sustainable solutions, whereas Posting A focuses more on generic duties and company culture."
+ },
+ "product-owner-supply-chain-amsterdam-215444|product-manager-zara-cambridge-cambridge-436414": {
+  "pick": "product-manager-zara-cambridge-cambridge-436414",
+  "reason": "Posting B provides more specific details about the day-to-day responsibilities, required skills, and expectations for the Product Manager role at Zara Cambridge, while Posting A focuses more on general company values and perks."
+ },
+ "senior-product-manager-leipzig-312374|remote-in-house-product-manager-123091": {
+  "pick": "remote-in-house-product-manager-123091",
+  "reason": "Posting B provides more specific details about the job, including the company's unique value proposition, the product's focus on legal AI, and the candidate's expected impact on the in-house product portfolio, whereas Posting A offers more generic information about product management responsibilities and company culture."
+ },
+ "remote-in-house-product-manager-123091|senior-product-manager-leipzig-312374": {
+  "pick": "remote-in-house-product-manager-123091",
+  "reason": "Posting A provides more specific details about the job, including the focus on the legal industry, the company's unique approach to AI, and the specific responsibilities and requirements for the role, whereas Posting B, while detailed, offers more generic product management duties and qualifications."
+ },
+ "senior-product-manager-leipzig-312374|remote-director-of-product-76937": {
+  "pick": "remote-director-of-product-76937",
+  "reason": "Posting B provides more specific details about the job, including the company's recent merger, the role's focus on AI-driven project management, and the expectation to shape the agent roadmap, whereas Posting A focuses more on generic product management responsibilities and company culture."
+ },
+ "remote-director-of-product-76937|senior-product-manager-leipzig-312374": {
+  "pick": "remote-director-of-product-76937",
+  "reason": "Posting A provides more specific details about the job, including the company's products, the role's responsibilities, and the required skills and experience, while Posting B is more generic and focuses on the company's values and culture."
+ },
+ "head-of-product-management-gutersloh-321316|remote-staff-product-manager-authentication-442179": {
+  "pick": "remote-staff-product-manager-authentication-442179",
+  "reason": "Posting B provides more specific details about the job, including the exact focus on authentication systems, the interaction with AI agents, and the collaboration with specific engineering teams, whereas Posting A is more general about product management responsibilities and company culture."
+ },
+ "remote-staff-product-manager-authentication-442179|head-of-product-management-gutersloh-321316": {
+  "pick": "remote-staff-product-manager-authentication-442179",
+  "reason": "Posting A provides more specific details about the job responsibilities, required experience, and team structure related to authentication systems, while Posting B focuses more on general product management tasks and company culture without as much job-specific detail."
+ },
+ "remote-in-house-product-manager-123091|head-of-product-management-gutersloh-321316": {
+  "pick": "remote-in-house-product-manager-123091",
+  "reason": "Posting A provides more specific details about the job, including the company's unique value proposition, the product's focus on legal AI, and the candidate's expected responsibilities and qualifications, while Posting B is more generic and focuses on standard product management duties and company culture."
+ },
+ "head-of-product-management-gutersloh-321316|remote-in-house-product-manager-123091": {
+  "pick": "head-of-product-management-gutersloh-321316",
+  "reason": "Posting A provides more specific details about the job, including the company's product focus (DAM, PIM, MDM), the team structure, and the expected responsibilities, while Posting B is more general and focuses on the company's mission and culture without providing as much detail about the specific product management role."
+ },
+ "remote-director-of-product-76937|product-manager-billing-fluent-french-english-paris-65316": {
+  "pick": "product-manager-billing-fluent-french-english-paris-65316",
+  "reason": "Posting B provides more specific details about the job responsibilities, required skills, and the context of the role within the company's product and market, while Posting A focuses more on general company information and high-level role expectations."
+ },
+ "product-manager-billing-fluent-french-english-paris-65316|remote-director-of-product-76937": {
+  "pick": "product-manager-billing-fluent-french-english-paris-65316",
+  "reason": "Posting A provides more specific details about the job responsibilities, required skills, and the company's expectations, while Posting B focuses more on general team leadership and AI strategy without as much job-specific detail."
+ },
+ "principal-product-manager-rosso-trading-united-kingdom-363466|global-product-director-frankfurt-172478": {
+  "pick": "principal-product-manager-rosso-trading-united-kingdom-363466",
+  "reason": "Posting A provides more specific details about the job, including the technical aspects of the Rosso balancer, the financial outcomes, and the hands-on responsibilities, whereas Posting B focuses more on general leadership and strategic responsibilities without delving into specific product or technical details."
+ },
+ "global-product-director-frankfurt-172478|principal-product-manager-rosso-trading-united-kingdom-363466": {
+  "pick": "principal-product-manager-rosso-trading-united-kingdom-363466",
+  "reason": "Posting B provides more specific details about the job, including the technical aspects of the product (Rosso balancer), the financial outcomes, and the hands-on responsibilities, whereas Posting A focuses more on general company information and high-level responsibilities."
+ },
+ "product-manager-all-genders-iot-platform-munchen-324245|junior-product-manager-uk-based-91727": {
+  "pick": "product-manager-all-genders-iot-platform-munchen-324245",
+  "reason": "Posting A provides more specific details about the job responsibilities, required skills, and the impact of the role within the company, while Posting B focuses more on general expectations and company culture."
+ },
+ "junior-product-manager-uk-based-91727|product-manager-all-genders-iot-platform-munchen-324245": {
+  "pick": "product-manager-all-genders-iot-platform-munchen-324245",
+  "reason": "Posting B provides more specific details about the job, including the exact responsibilities, required experience, and technical skills related to the IoT platform, while Posting A focuses more on general product management tasks and company culture."
+ },
+ "junior-product-manager-uk-based-91727|product-owner-algoritmes-rijssen-399314": {
+  "pick": "product-owner-algoritmes-rijssen-399314",
+  "reason": "Posting B provides more specific details about the job, including the focus on steel construction, the use of optimization algorithms like 1D-nesting, and the interaction with CAD/CAM teams, whereas Posting A is more general about product management tasks and AI tools."
+ },
+ "product-owner-algoritmes-rijssen-399314|junior-product-manager-uk-based-91727": {
+  "pick": "product-owner-algoritmes-rijssen-399314",
+  "reason": "Posting A provides more specific details about the job, including the exact algorithms used, the software platform (LogicSteel), and the specific tasks and responsibilities related to improving these algorithms, whereas Posting B offers more general information about the role and company without delving into specific tools, technologies, or detailed tasks."
+ },
+ "product-manager-ai-london-294468|remote-in-house-product-manager-123091": {
+  "pick": "product-manager-ai-london-294468",
+  "reason": "Posting A provides more specific details about the actual job, including the nature of the AI features the candidate will work on, the decision-making process, and the expected outcomes, whereas Posting B focuses more on general responsibilities and company culture without delving into job-specific tasks."
+ },
+ "remote-in-house-product-manager-123091|product-manager-ai-london-294468": {
+  "pick": "product-manager-ai-london-294468",
+  "reason": "Posting B provides more specific details about the actual job, including the focus on AI features for mental health support, the unique challenges of the role, and the specific questions the product manager will address, whereas Posting A is more general about the company and the product manager role without as much job-specific detail."
+ },
+ "senior-product-manager-retrieval-hatfield-206692|global-product-director-frankfurt-172478": {
+  "pick": "senior-product-manager-retrieval-hatfield-206692",
+  "reason": "Posting A provides more specific details about the job, including the product area, key responsibilities, and required experience, while Posting B focuses more on general company information and high-level responsibilities."
+ },
+ "global-product-director-frankfurt-172478|senior-product-manager-retrieval-hatfield-206692": {
+  "pick": "senior-product-manager-retrieval-hatfield-206692",
+  "reason": "Posting B provides more specific details about the job, including the product area, key responsibilities, and required experience, while Posting A focuses more on general company information and high-level responsibilities."
+ },
+ "product-owner-algoritmes-rijssen-399314|product-manager-all-genders-iot-platform-munchen-324245": {
+  "pick": "product-owner-algoritmes-rijssen-399314",
+  "reason": "Posting A provides more specific details about the job, including the exact algorithms used, the role's involvement in research and development, and the collaboration with other teams, whereas Posting B focuses more on general responsibilities and company culture."
+ },
+ "product-manager-all-genders-iot-platform-munchen-324245|product-owner-algoritmes-rijssen-399314": {
+  "pick": "product-manager-all-genders-iot-platform-munchen-324245",
+  "reason": "Posting A provides more specific details about the job responsibilities, required skills, and the impact of the role within the company, while Posting B focuses more on general responsibilities and company culture."
+ },
+ "head-of-product-germany-342852|remote-director-of-product-76937": {
+  "pick": "head-of-product-germany-342852",
+  "reason": "Posting A provides more specific details about the job, including the company's vision for the future of the product, the expected impact of AI on product organization, and specific responsibilities like shaping new products and rethinking team structures, whereas Posting B focuses more on general responsibilities and requirements without as much job-specific detail."
+ },
+ "remote-director-of-product-76937|head-of-product-germany-342852": {
+  "pick": "remote-director-of-product-76937",
+  "reason": "Posting A provides more specific details about the job responsibilities, team structure, and product focus, including AI integration and customer interaction, while Posting B is more high-level and focuses on vision and strategy without as much concrete detail about day-to-day tasks or specific product features."
+ },
+ "head-of-product-germany-342852|product-manager-zara-cambridge-cambridge-436414": {
+  "pick": "head-of-product-germany-342852",
+  "reason": "Posting A provides more specific details about the job responsibilities, expectations, and the company's vision for the role, including a clear roadmap for success and specific requirements, whereas Posting B focuses more on general duties and qualities without as much detail on the unique aspects of the job."
+ },
+ "product-manager-zara-cambridge-cambridge-436414|head-of-product-germany-342852": {
+  "pick": "head-of-product-germany-342852",
+  "reason": "Posting B provides more specific details about the company's unique product, its vision for the future, and the specific responsibilities and expectations for the Head of Product role, including how the role will shape the product organization and its strategy, whereas Posting A focuses more on general duties and qualities expected of a Product Manager at Zara without delving into unique aspects of the role or company strategy."
+ },
+ "product-manager-zara-cambridge-cambridge-436414|product-manager-ai-london-294468": {
+  "pick": "product-manager-ai-london-294468",
+  "reason": "Posting B provides more specific details about the job responsibilities, expectations, and the unique nature of the role, particularly in relation to AI and mental health, whereas Posting A focuses more on generic product management tasks and company culture."
+ },
+ "product-manager-ai-london-294468|product-manager-zara-cambridge-cambridge-436414": {
+  "pick": "product-manager-ai-london-294468",
+  "reason": "Posting A provides more specific details about the job responsibilities, required skills, and the unique nature of the role, while Posting B focuses more on general duties and company culture."
+ },
+ "senior-product-manager-retrieval-hatfield-206692|product-manager-italy-market-berlin-221648": {
+  "pick": "product-manager-italy-market-berlin-221648",
+  "reason": "Posting B provides more specific details about the job, including market-specific challenges, regulatory requirements, and the expected impact of the role, whereas Posting A focuses more on general responsibilities and company information."
+ },
+ "product-manager-italy-market-berlin-221648|senior-product-manager-retrieval-hatfield-206692": {
+  "pick": "product-manager-italy-market-berlin-221648",
+  "reason": "Posting A provides more job-specific details about the Italian market, regulatory requirements, and technical tasks, while Posting B focuses more on generic product management responsibilities and company culture."
+ },
+ "ai-research-lab-co-founder-head-of-product-germany-426284|senior-technical-product-manager-inference-platform-berlin-122829": {
+  "pick": "senior-technical-product-manager-inference-platform-berlin-122829",
+  "reason": "Posting B provides more specific details about the job responsibilities, required skills, and the company's product, while Posting A focuses more on general entrepreneurial support and benefits."
+ },
+ "senior-technical-product-manager-inference-platform-berlin-122829|ai-research-lab-co-founder-head-of-product-germany-426284": {
+  "pick": "senior-technical-product-manager-inference-platform-berlin-122829",
+  "reason": "Posting A provides more specific details about the job responsibilities, required skills, and the product being developed, while Posting B focuses more on the entrepreneurial opportunity and general support provided, with less detail on the actual job tasks."
+ },
+ "remote-staff-product-manager-authentication-442179|senior-technical-product-manager-inference-platform-berlin-122829": {
+  "pick": "remote-staff-product-manager-authentication-442179",
+  "reason": "Posting A provides more specific details about the job responsibilities, required experience, and team structure, while Posting B focuses more on general company information and high-level role expectations."
+ },
+ "senior-technical-product-manager-inference-platform-berlin-122829|remote-staff-product-manager-authentication-442179": {
+  "pick": "senior-technical-product-manager-inference-platform-berlin-122829",
+  "reason": "Posting A provides more specific details about the job responsibilities, required technical expertise, and the scope of the inference platform, while Posting B focuses more on general authentication concepts and team dynamics without as much job-specific detail."
+ },
+ "senior-product-manager-retrieval-hatfield-206692|remote-staff-product-manager-authentication-442179": {
+  "pick": "senior-product-manager-retrieval-hatfield-206692",
+  "reason": "Posting A provides more specific details about the job, including the product area, key responsibilities, and required experience related to the Retrieval system in Ocado's automated warehouses, whereas Posting B offers more general information about the role of Staff Product Manager, Authentication at GitLab without as much job-specific detail."
+ },
+ "remote-staff-product-manager-authentication-442179|senior-product-manager-retrieval-hatfield-206692": {
+  "pick": "senior-product-manager-retrieval-hatfield-206692",
+  "reason": "Posting B provides more specific details about the job, including the product area, key responsibilities, and required experience, while Posting A focuses more on the company and general role overview."
+ },
+ "product-owner-supply-chain-amsterdam-215444|senior-product-manager-munich-47872": {
+  "pick": "senior-product-manager-munich-47872",
+  "reason": "Posting B provides more specific details about the job, including the brand focus, responsibilities, and required experience, while Posting A is more general and focuses on company perks and broad responsibilities."
+ },
+ "senior-product-manager-munich-47872|product-owner-supply-chain-amsterdam-215444": {
+  "pick": "senior-product-manager-munich-47872",
+  "reason": "Posting A provides more specific details about the job responsibilities, required experience, and language skills, as well as the brand and products the candidate will work with, whereas Posting B focuses more on general skills and perks without detailing specific job tasks or the products involved."
+ },
+ "product-manager-italy-market-berlin-221648|senior-product-manager-munich-47872": {
+  "pick": "product-manager-italy-market-berlin-221648",
+  "reason": "Posting A provides more job-specific details about the role, including market insights, regulatory requirements, and technical expectations unique to the Italian solar energy sector, while Posting B offers more generic product management responsibilities and requirements."
+ },
+ "senior-product-manager-munich-47872|product-manager-italy-market-berlin-221648": {
+  "pick": "product-manager-italy-market-berlin-221648",
+  "reason": "Posting B provides more specific details about the job, including market insights, technical requirements, and unique responsibilities tailored to the Italian market, whereas Posting A focuses more on general product management duties and company context."
+ }
+}
