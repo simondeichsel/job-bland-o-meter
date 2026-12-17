@@ -42,8 +42,8 @@ These are real ads from the built-in demo:
 |---|---|---|---|
 | clear | Bowatt | Founding Product Manager | "You'll do it side by side with our founder and CEO, Steven Moore, who leads product at BoWatt himself." (Salary stated: €70,000 to €90,000) |
 | clear | Bjak | Technical Product Lead, AI Stockbroking | "Building regulatory requirements into the product across KYC, transaction monitoring, limits, privacy and licensing." |
-| some details | Numan | Senior Product Manager | "Reporting to VP, Product (Hybrid – 3 days a week)" |
-| some details | Geotab | Senior Product Manager, Vehicle Data | Mostly general duties; one line on the hybrid working model |
+| some details | Geotab | Senior Product Manager, Vehicle Data | "You will need to work closely with UX designers, developers, data scientists, …" (mostly general duties) |
+| vague | Numan | Senior Product Manager | "Reporting to VP, Product (Hybrid – 3 days a week)" (one of only 12 specific sentences out of 54) |
 
 ## How it keeps the AI honest
 
@@ -120,13 +120,14 @@ One row per posting, 18 columns (see [contracts.md](contracts.md#3-output-contra
 
 | Label | Score | Specific / generic sentences | Company | Job | Salary (quoted) | First telling sentence |
 |---|---|---|---|---|---|---|
-| clear | 47 | 26 / 24 | Bjak | Technical Product Lead - AI Stockbroking | – | BJAK is building a AI Stockbroking Superapp for Southeast Asia across payments, … |
+| clear | 49 | 26 / 22 | Bjak | Technical Product Lead - AI Stockbroking | – | BJAK is building a AI Stockbroking Superapp for Southeast Asia across payments, … |
 | clear | 36 | 31 / 49 | Bowatt | Founding Product Manager | Salary: €70,000 to €90,000 per year, … | You'll do it side by side with our founder and CEO, … |
-| some details | 27 | 15 / 35 | Numan | Senior Product Manager | – | Reporting to VP, Product (Hybrid – 3 days a week) |
-| some details | 25 | 13 / 35 | Geotab | Senior Product Manager, Vehicle Data | – | As a Senior Product Manager your key area of responsibility will be understanding the infrastructure … |
+| some details | 26 | 15 / 38 | Geotab | Senior Product Manager, Vehicle Data | – | You will need to work closely with UX designers, developers, data scientists, … |
+| vague | 20 | 12 / 42 | Numan | Senior Product Manager | – | Reporting to VP, Product (Hybrid – 3 days a week) |
 
 **Score** = specific sentences / (specific + generic + 5) × 100. Admin sentences (headings, legal text, "how to apply") don't count.
 The +5 keeps a very short posting from scoring high with a few specific lines. **clear** ≥ 35, **some details** 25–34, **vague** < 25.
+**These thresholds belong to Cohere `command-a-03-2025`**: they were fitted on its scores. Other models score differently (gpt-5.5 scores higher), so with another model use the score for ranking and treat the label with care.
 Every row links to the original posting and to an evidence file that shows exactly what the AI answered.
 
 ## Quick start: the demo
@@ -141,7 +142,8 @@ python -m src.integration --demo
 ```
 
 The demo runs the real pipeline on 7 real postings from `examples/demo_postings.json`. Instead of calling an AI,
-it replays answers that `gpt-5.5` (via OpenRouter) gave earlier (`examples/replay/`), so it needs no key and costs nothing.
+it replays answers that Cohere `command-a-03-2025` gave earlier (`examples/replay/`), the model the label thresholds were fitted on,
+so it needs no key and costs nothing.
 The result is in `output/demo_sheet.csv`.
 
 ## Run it on today's job postings (needs one AI key)
@@ -225,7 +227,8 @@ git ls-files .env     # must print nothing: secrets are never committed
   Cohere gives the same label for 10 of 20 postings and is at most one step off for 17 of 20. The ranking matches well
   on the test set (Spearman 0.73) but not on the first set (−0.08), and the thresholds were fitted on these same
   20 postings with Cohere. gpt-5.5 keeps the ranking (blind Spearman 0.71) but tags more sentences as specific, so its
-  scores are higher and only 6 of 20 labels match. **The thresholds depend on the model.** A new blind set is needed.
+  scores are higher and only 6 of 20 labels match. **The thresholds belong to Cohere; with gpt-5.5 rank by score, don't trust
+  the label.** A new blind set is needed.
   Details: [evidence/specificity_evaluation.md](evidence/specificity_evaluation.md)
   and the whole story: [evidence/ranking_experiments.md](evidence/ranking_experiments.md).
 - **Long postings with a lot of generic text score low**, even with many specific sentences. That is on purpose: the

@@ -72,7 +72,7 @@ A rejected record is logged with its code and is never sent to the LLM.
 
 **What the score promises (decided 2026-12-16):** how much the posting lets the reader decide, not whether the job is good. A sentence is **specific** only if it says something about the job that could **not be guessed from the company and the title**. See [evidence/ranking_experiments.md](evidence/ranking_experiments.md).
 
-**Model:** one per run, chosen by `LLM_PROVIDER` (`auto` = OpenAI if `OPENAI_API_KEY` is set, else OpenRouter if `OPENROUTER_API_KEY` is set, else Cohere): OpenAI `OPENAI_MODEL` (default `gpt-5.5`; it only accepts the default temperature), OpenRouter `OPENROUTER_MODEL` (default `openai/gpt-5.5`, the same model through OpenRouter's OpenAI-compatible API, same request) or Cohere `COHERE_MODEL` (default `command-a-03-2025`, temperature 0, plain HTTP, ≥ 3.2 s between calls for trial keys). Both in JSON response format. No automatic switch to another provider during a run, so scores in a run are comparable; the `model` column records which model wrote each row. `--demo` uses `replay`: answers recorded from `openai/gpt-5.5` (via OpenRouter) in `examples/replay/`, marked `replay of …` in the `model` column.
+**Model:** one per run, chosen by `LLM_PROVIDER` (`auto` = OpenAI if `OPENAI_API_KEY` is set, else OpenRouter if `OPENROUTER_API_KEY` is set, else Cohere): OpenAI `OPENAI_MODEL` (default `gpt-5.5`; it only accepts the default temperature), OpenRouter `OPENROUTER_MODEL` (default `openai/gpt-5.5`, the same model through OpenRouter's OpenAI-compatible API, same request) or Cohere `COHERE_MODEL` (default `command-a-03-2025`, temperature 0, plain HTTP, ≥ 3.2 s between calls for trial keys). Both in JSON response format. No automatic switch to another provider during a run, so scores in a run are comparable; the `model` column records which model wrote each row. `--demo` uses `replay`: answers recorded from Cohere `command-a-03-2025` (the model the thresholds were fitted on) in `examples/replay/`, marked `replay of …` in the `model` column.
 
 **Context the LLM receives** (nothing else):
 - `title` (string)
@@ -188,7 +188,7 @@ Removed facts count as **not found**, so `facts_found` is computed from **verifi
 - `label` = `clear` if score ≥ 35, `some details` if 25 to 34, `vague` if under 25.
 - `facts_found` = how many of the 8 facts are found (not `null` / not `"not_stated"`; lists: at least 1 tool, at least 2 responsibilities). Shown for information; it no longer drives the score, because the blind check showed that facts being *present* does not mean the posting is *specific*.
 
-The label thresholds are round numbers fitted on 20 hand-labelled postings ([evidence/specificity_evaluation.md](evidence/specificity_evaluation.md)). They still need a new blind set to be confirmed.
+The label thresholds are round numbers fitted on Cohere `command-a-03-2025` scores of 20 hand-labelled postings ([evidence/specificity_evaluation_cohere.md](evidence/specificity_evaluation_cohere.md)). **They belong to that model:** gpt-5.5 tags more sentences S and scores higher, so its labels shift up ([evidence/specificity_evaluation.md](evidence/specificity_evaluation.md)). They still need a new blind set to be confirmed.
 
 ### Example valid row
 
