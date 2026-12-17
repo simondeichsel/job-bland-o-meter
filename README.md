@@ -130,6 +130,10 @@ The +5 keeps a very short posting from scoring high with a few specific lines. *
 **These thresholds belong to Cohere `command-a-03-2025`**: they were fitted on its scores. Other models score differently (gpt-5.5 scores higher), so with another model use the score for ranking and treat the label with care.
 Every row links to the original posting and to an evidence file that shows exactly what the AI answered.
 
+The real Google Sheet after a live run with Cohere (20 product jobs):
+
+![Google Sheet jobs tab](evidence/google_sheet_jobs.png)
+
 ## Quick start: the demo
 
 Needs Python 3.11 or newer (tested on 3.14).

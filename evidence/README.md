@@ -8,6 +8,7 @@ Full per-posting evidence of every run is written to `runs/{run_id}/` (not commi
 | File | What it shows |
 |---|---|
 | [day5_success_run_v2_sentence_tags.txt](day5_success_run_v2_sentence_tags.txt) | 2,687 live postings → 20 product jobs → 20 rows in the new `jobs` tab with labels `clear / some details / vague` (9 / 6 / 5). 32 unverifiable facts removed, no posting hidden. The 10 blind-test postings were excluded with `--exclude`. |
+| [google_sheet_jobs.png](google_sheet_jobs.png) | Screenshot of the Google Sheet `jobs` tab after that run: one row per posting with label, score and sentence counts (Cohere, the model the thresholds belong to). |
 | [day5_success_v2_summary.json](day5_success_v2_summary.json) | That run's `summary.json`. |
 | [day5_success_v2_one_posting.json](day5_success_v2_one_posting.json) | One row in full: numbered sentences sent to the LLM, raw answer with tags, warnings, the row and the Sheets response. |
 | [specificity_evaluation.md](specificity_evaluation.md) | Tool vs. my specificity labels on 20 postings (development + blind set), with gpt-5.5 via OpenRouter (2026-12-17). |
