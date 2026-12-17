@@ -65,3 +65,17 @@ A stays the winner (no method beats it by ≥ 12 points). Its gpt-5.5 scores com
 | gpt-5.5 via OpenRouter (1 run) | 62.5% |
 
 Difference 7.5 points: under the 12-point line, so within noise for 24 pairs.
+
+## 6. Follow-up A2: should company facts count as specific? (after seeing the labels, not pre-registered)
+
+The sentence check (section 4) showed that I mark hard company facts ("Listed on Nasdaq", "team of 1,500+") and named knowledge in requirements ("EU feed legislation") as specific, while the product prompt tags them G. A2 widens the definition of S to include both. One Cohere run, same 20 postings. Prompt text: `A2_NEW_TAGS` in [round3_methods.py](../experiments/ranking/round3_methods.py).
+
+| | A (product definition, run 1) | A2 (wider definition) |
+|---|---|---|
+| My 64 sentence marks matched | 47 | **52** |
+| My 24 pair choices matched | 71% | 67% (within noise) |
+| Spearman vs my 20 new labels | **0.78** | 0.49 |
+| Mean score | 26 | 41 |
+| Labels with the 35 / 25 thresholds | 5 clear · 7 some · 8 vague | 14 clear · 4 some · 2 vague |
+
+**Decision (2026-12-17): keep the product definition.** Company facts are real information, but they are the same for every job at that company, so a bland job description can hide behind them. Counting them raises every score and blurs the ranking of the jobs themselves. Sentence by sentence A2 matches me better; posting by posting it matches me worse.

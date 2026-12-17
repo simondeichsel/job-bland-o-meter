@@ -103,8 +103,8 @@ def ask_json(provider, system: str, user: str, key: str) -> dict:
     raise IntegrationError("LLM_INVALID_JSON", "no valid JSON after retry", key)
 
 
-def run_a(provider, all_jobs, out):
-    for run in ("1", "2", "3"):
+def run_a(provider, all_jobs, out, runs=("1", "2", "3")):
+    for run in runs:
         for jid, job in all_jobs.items():
             key = f"{run}:{jid}"
             if key in out:
@@ -155,7 +155,40 @@ def run_d(provider, all_jobs, out):
         yield jid
 
 
-RUNNERS = {"A": run_a, "B": run_b, "C": run_c, "D": run_d}
+def run_a2(provider, all_jobs, out):
+    """A2 (added 2026-12-17, AFTER the round-3 labels were seen): the product prompt with a wider
+    definition of S (hard company facts and named knowledge count). One run. Not pre-registered.
+    Rejected for the product: see evidence/round3_results.md, section 6."""
+    import src.llm_transform as lt
+    original = lt.SYSTEM_PROMPT
+    assert A2_OLD_TAGS in original, "product prompt changed; A2 no longer applies"
+    lt.SYSTEM_PROMPT = original.replace(A2_OLD_TAGS, A2_NEW_TAGS)
+    try:
+        yield from run_a(provider, all_jobs, out, runs=("1",))
+    finally:
+        lt.SYSTEM_PROMPT = original
+
+
+A2_OLD_TAGS = '''11. sentence_tags: tag EVERY numbered sentence with exactly one letter. The reader already knows the job title
+    and what the company does (its products, industry and size).
+    "S" = specific: tells the reader something about THIS job that they could NOT have guessed from the title and
+          the company: the concrete problem, project or product part, users, targets or metrics, team set-up or
+          reporting line, named tools, conditions with numbers, concrete hiring steps.
+    "G" = generic: could be guessed from the title and the company, or could stand in most postings: standard
+          duties, personal traits, years of experience, the company describing or praising itself, vague benefits.'''
+
+A2_NEW_TAGS = '''11. sentence_tags: tag EVERY numbered sentence with exactly one letter. The reader knows only the job title and
+    the company name, and reads this posting to learn about the job AND the company.
+    "S" = specific: real information the reader could NOT have guessed from the title and the company name:
+          the concrete problem, project or product part, users, targets or metrics, team set-up or reporting line,
+          named tools, conditions with numbers, concrete hiring steps; hard facts about the company (headcount,
+          stock listing, funding, offices, named products, customers or brands, revenue); and requirements that
+          name specific knowledge (a law or regulation, an industry, a technology, a customer type).
+    "G" = generic: could stand in most postings: standard duties, personal traits, years of experience, the
+          company praising itself without facts ("fast-growing", "innovative leader"), vague benefits.'''
+
+
+RUNNERS = {"A": run_a, "B": run_b, "C": run_c, "D": run_d, "A2": run_a2}
 
 
 def main() -> int:
