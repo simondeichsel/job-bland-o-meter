@@ -10,7 +10,8 @@ Full per-posting evidence of every run is written to `runs/{run_id}/` (not commi
 | [day5_success_run_v2_sentence_tags.txt](day5_success_run_v2_sentence_tags.txt) | 2,687 live postings → 20 product jobs → 20 rows in the new `jobs` tab with labels `clear / some details / vague` (9 / 6 / 5). 32 unverifiable facts removed, no posting hidden. The 10 blind-test postings were excluded with `--exclude`. |
 | [day5_success_v2_summary.json](day5_success_v2_summary.json) | That run's `summary.json`. |
 | [day5_success_v2_one_posting.json](day5_success_v2_one_posting.json) | One row in full: numbered sentences sent to the LLM, raw answer with tags, warnings, the row and the Sheets response. |
-| [specificity_evaluation.md](specificity_evaluation.md) | Tool vs. my specificity labels on 20 postings (development + blind set). |
+| [specificity_evaluation.md](specificity_evaluation.md) | Tool vs. my specificity labels on 20 postings (development + blind set), with gpt-5.5 via OpenRouter (2026-12-17). |
+| [specificity_evaluation_cohere.md](specificity_evaluation_cohere.md) | The same check with Cohere `command-a-03-2025` (2026-12-16), the model the 35 / 25 thresholds were fitted on. |
 | [ranking_experiments.md](ranking_experiments.md) | How the score was redesigned: 12 steps, learnings, closing-slide ideas. |
 
 ## Successful run, first version (Arbeitnow → gpt-5.5 → fact count → Google Sheets; old tab `jobs_v1_fact_count`)

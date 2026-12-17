@@ -124,6 +124,7 @@ def test_openrouter_defaults_to_the_same_gpt_model(monkeypatch):
     assert provider.model == "openai/gpt-5.5" and reply.model == "openai/gpt-5.5"
     assert completions.calls[0]["response_format"] == {"type": "json_object"}
     assert "temperature" not in completions.calls[0]  # same request as the OpenAI provider
+    assert completions.calls[0]["max_tokens"] == 16_000  # keeps OpenRouter's credit reservation small
 
 
 def test_openrouter_without_key_is_refused(monkeypatch):

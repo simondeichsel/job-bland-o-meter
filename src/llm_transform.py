@@ -120,6 +120,7 @@ def _status_retryable(status: int | None) -> bool:
 class OpenAIProvider:
     name = "openai"
     label = "OpenAI"
+    extra: dict = {}  # extra request fields; OpenAI itself gets none
 
     def __init__(self, model: str | None = None, sleep: Callable[[float], None] | None = None, client=None):
         self.model = model or os.getenv("OPENAI_MODEL", "gpt-5.5")
@@ -138,7 +139,7 @@ class OpenAIProvider:
             try:
                 # gpt-5.5 only supports the default temperature, so none is sent.
                 resp = self.client.chat.completions.create(
-                    model=self.model, messages=messages, response_format={"type": "json_object"}
+                    model=self.model, messages=messages, response_format={"type": "json_object"}, **self.extra
                 )
             except (openai.APITimeoutError, openai.APIConnectionError) as exc:
                 raise _Retryable(type(exc).__name__) from exc
@@ -162,6 +163,9 @@ class OpenRouterProvider(OpenAIProvider):
     name = "openrouter"
     label = "OpenRouter"
     BASE_URL = "https://openrouter.ai/api/v1"
+    # Without a cap, OpenRouter reserves credit for the longest possible answer and refuses calls (HTTP 402) when the
+    # balance is small. Real answers use 2,000-4,000 output tokens (incl. reasoning), so 16,000 never cuts one off.
+    extra = {"max_tokens": 16_000}
 
     def __init__(self, model: str | None = None, sleep: Callable[[float], None] | None = None, client=None):
         super().__init__(model or os.getenv("OPENROUTER_MODEL", "").strip() or "openai/gpt-5.5", sleep, client)

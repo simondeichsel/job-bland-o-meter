@@ -19,6 +19,7 @@ All results are on 10 postings per set; with n = 10, a Spearman below about 0.64
 | 10. Blind test | 10 fresh postings, labelled before anyone saw a score | Sentence tagging 0.47 / 0.55, current tool 0.48: **no clear improvement**. "High" found 2 of 2 with no false highs; medium vs low fails. |
 | 11. Product change | Specific = "cannot be guessed from company **and** title"; bullets become separate sentences (one tag no longer covers a whole list); labels renamed `clear / some details / vague`; score-only thresholds 35 / 25 | Two near-identical template ads went from 40 vs 10 to 57 vs 50 (consistent). |
 | 12. Final check (Cohere, both sets) | `python -m scripts.evaluate_labels` | Development 4 of 10, Spearman −0.08; blind 6 of 10, Spearman 0.73; 17 of 20 within one step. **Thresholds were fitted on these 20**, so this is not yet a confirmation. A funding amount passed as salary → new "funding" rule (S4). |
+| 13. Same check with gpt-5.5 (2026-12-17, via OpenRouter) | Same code, same prompt, same 20 postings, other model | Blind Spearman **0.71** (Cohere 0.73), development 0.05 (−0.08): the **ranking** holds. But gpt-5.5 tags more sentences S, so scores rise and labels shift up: same label only 3 of 10 on both sets (Cohere 4 and 6); 14 of 20 within one step; 0 invented salaries. The 35 / 25 thresholds were fitted on Cohere's scores. |
 
 ## Learnings
 
@@ -32,6 +33,7 @@ All results are on 10 postings per set; with n = 10, a Spearman below about 0.64
 8. **The user's real criterion appeared in the notes, not in the labels.** Several blind notes said the same: "could be guessed from company and title". The LLM asked a different question: "is this unusual compared with *other companies'* postings?". The next experiment uses the user's question.
 9. **Small samples need humility.** With 10 postings, only big differences mean anything. Report that instead of hiding it.
 10. **A good evaluation result can be "no change".** Two days before the demo, the right decision was not to change the contracts.
+11. **The ranking travels across models, the thresholds don't.** Switching Cohere → gpt-5.5 kept the rank agreement on the blind set (0.73 → 0.71) but moved every score up, so fixed label cut-offs misfire. Thresholds belong to one model: change the model, re-check the cut-offs (or rank instead of label).
 
 ## Decision: what the score promises (2026-12-16)
 

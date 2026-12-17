@@ -22,10 +22,10 @@ One row per job posting, in a Google Sheet or a CSV file. This is the result of 
 
 | Label | Score | Specific / generic sentences | Company | Job | Salary (quoted) | Most telling sentence |
 |---|---|---|---|---|---|---|
-| clear | 49 | 26 / 22 | Bjak | Technical Product Lead - AI Stockbroking | – | BJAK is building a AI Stockbroking Superapp for Southeast Asia across payments, … |
+| clear | 47 | 26 / 24 | Bjak | Technical Product Lead - AI Stockbroking | – | BJAK is building a AI Stockbroking Superapp for Southeast Asia across payments, … |
 | clear | 36 | 31 / 49 | Bowatt | Founding Product Manager | Salary: €70,000 to €90,000 per year, … | You'll do it side by side with our founder and CEO, … |
-| some details | 26 | 15 / 38 | Geotab | Senior Product Manager, Vehicle Data | – | You will need to work closely with UX designers, developers, data scientists, … |
-| vague | 20 | 12 / 42 | Numan | Senior Product Manager | – | Reporting to VP, Product (Hybrid – 3 days a week) |
+| some details | 27 | 15 / 35 | Numan | Senior Product Manager | – | Reporting to VP, Product (Hybrid – 3 days a week) |
+| some details | 25 | 13 / 35 | Geotab | Senior Product Manager, Vehicle Data | – | As a Senior Product Manager your key area of responsibility will be understanding the infrastructure … |
 
 **Score** = specific sentences / (specific + generic + 5) × 100. Headings, legal text and "how to apply" don't count.
 The +5 keeps a very short posting from scoring high with a few specific lines. **clear** ≥ 35, **some details** 25–34, **vague** < 25.
@@ -43,7 +43,7 @@ python -m src.integration --demo
 ```
 
 The demo runs the real pipeline on 7 real postings from `examples/demo_postings.json`. Instead of calling an AI,
-it replays answers that `command-a-03-2025` (Cohere) gave earlier (`examples/replay/`), so it needs no key and costs nothing.
+it replays answers that `gpt-5.5` (via OpenRouter) gave earlier (`examples/replay/`), so it needs no key and costs nothing.
 The result is in `output/demo_sheet.csv`.
 
 ## Run it on today's job postings (needs one AI key)
@@ -124,12 +124,14 @@ git ls-files .env     # must print nothing: secrets are never committed
 ## Known limits
 
 - **The label is only partly confirmed.** Against my own blind labels ("how much does this posting tell me?"),
-  the tool gives the same label for 10 of 20 postings and is at most one step off for 17 of 20. The ranking matches well
+  Cohere gives the same label for 10 of 20 postings and is at most one step off for 17 of 20. The ranking matches well
   on the test set (Spearman 0.73) but not on the first set (−0.08), and the thresholds were fitted on these same
-  20 postings. A new blind set is needed. Details: [evidence/specificity_evaluation.md](evidence/specificity_evaluation.md)
+  20 postings with Cohere. gpt-5.5 keeps the ranking (blind Spearman 0.71) but tags more sentences as specific, so its
+  scores are higher and only 6 of 20 labels match. **The thresholds depend on the model.** A new blind set is needed. Details: [evidence/specificity_evaluation.md](evidence/specificity_evaluation.md)
   and the whole story: [evidence/ranking_experiments.md](evidence/ranking_experiments.md).
-- **Long postings with a lot of generic text score low**, even with many specific sentences (Vinted: 13 specific,
-  41 generic → vague). That is on purpose: the score says how much of your reading time is useful.
+- **Long postings with a lot of generic text score low**, even with many specific sentences. That is on purpose: the
+  score says how much of your reading time is useful. Where the line falls depends on the model: Vinted's marketplace
+  posting got 13 specific / 41 generic from Cohere (vague) and 22 / 31 from gpt-5.5 (clear, 38).
 - **Template ads with concrete numbers score high.** Ewor's founder-programme ads name funding and support in numbers, so they come out *clear*,
   although they say little about a job.
 - **The AI is not fully consistent.** Two nearly identical postings can get a few different tags. Code makes each

@@ -9,7 +9,7 @@ this job, regardless of whether I want it?"). They map to the tool's labels clea
 Runs the real pipeline as a dry run (nothing is written to 'jobs') and writes evidence/specificity_evaluation.md.
 The older read / skim / skip check is kept in evidence/labels_evaluation.md.
 
-Run:  python -m scripts.evaluate_labels [--provider openai|cohere]
+Run:  python -m scripts.evaluate_labels [--provider openai|openrouter|cohere]
 """
 
 from __future__ import annotations
@@ -87,7 +87,7 @@ def evaluate(name: str, tab: str, source: Path, provider, run_id: str) -> tuple[
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--provider", choices=["openai", "cohere"], default=None)
+    parser.add_argument("--provider", choices=["openai", "openrouter", "cohere"], default=None)
     args = parser.parse_args()
     load_dotenv(".env")
     try:
