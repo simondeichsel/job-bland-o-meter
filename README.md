@@ -228,7 +228,7 @@ Details: [contracts.md](contracts.md), trust boundaries: [docs/system-flow.md](d
 ## Tests and evidence
 
 ```bash
-pytest -q             # 170 offline tests: no API is called, no key needed
+pytest -q             # 179 offline tests: no API is called, no key needed
 node --test web/tests/core.test.mjs  # 26 tests: the website's rules give the same results as the Python code
 git ls-files .env     # must print nothing: secrets are never committed
 ```

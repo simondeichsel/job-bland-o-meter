@@ -76,6 +76,7 @@ job-bland-o-meter/
 │   ├── scoring.py         ← tag counts, specificity_score, label, count_facts (code, not LLM)
 │   ├── sheets_client.py   ← gspread client + mock CSV client, same interface; checks the sheet after a lost write
 │   ├── evidence.py        ← writes runs/{run_id}/{job_id}.json + summary.json
+│   ├── console.py         ← terminal output only: sections, ✓/✗ lines, colour on a real terminal (off with NO_COLOR)
 │   └── integration.py     ← CLI entry point (--demo, --from-file, --destination, --provider, --dry-run)
 ├── scripts/
 │   ├── check_connections.py ← Day 2: tests source + Sheets without the LLM

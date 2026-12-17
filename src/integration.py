@@ -12,6 +12,7 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from collections import Counter
 from dataclasses import dataclass, field
@@ -20,6 +21,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from src import console as ui
 from src.errors import IntegrationError
 from src.evidence import RunEvidence, new_run_id
 from src.input_validation import TIMEZONE, validate_batch
@@ -76,6 +78,14 @@ def build_row(job: ValidatedJob, answer: dict, model: str, evidence_ref: str, ru
     }
 
 
+def _short(text: str, width: int) -> str:
+    """For the terminal only: cut at a word boundary and mark it with …"""
+    if len(text) <= width:
+        return text
+    cut = text[: width - 1].rsplit(" ", 1)[0].rstrip(" -/,(")
+    return (cut or text[: width - 1]) + "…"
+
+
 def _cut(sentence: str) -> str:
     sentence = sentence.replace(" | ", " / ")  # " | " separates the sentences in the cell
     return sentence if len(sentence) <= MAX_TELLING_CHARS else sentence[: MAX_TELLING_CHARS - 1].rstrip() + "…"
@@ -109,21 +119,30 @@ def run(
     except IntegrationError as err:
         result.fatal = str(err)
         result.errors.append(err.to_dict())
-        return _finish(result, evidence, provider, log)
+        return _finish(result, evidence, provider, log, _rows_path(destination))
 
     valid, rejected = validate_batch(raw_records, known_job_ids=known)
     result.counts.update(fetched=len(raw_records), valid=len(valid))
+    jobs = select_jobs(valid, keywords, max_jobs, location_rule)
+    result.counts["selected"] = len(jobs)
+    in_sheet = sum(1 for e in rejected if e.code == "DUPLICATE_SOURCE_RECORD" and "destination" in e.message)
+    repeats = sum(1 for e in rejected if e.code == "DUPLICATE_SOURCE_RECORD") - in_sheet
+    log(ui.title("Step 1 · Input check (code, before any AI call)"))
+    where = "product roles in Germany or remote" if location_rule is germany_or_remote else "product roles"
+    log(f"  {ui.bold(str(len(raw_records)))} postings → {ui.bold(str(len(valid)))} valid → "
+        f"{ui.bold(str(len(jobs)))} selected for the AI" + ui.dim(f"  (filter: {where}, newest {max_jobs} at most)"))
+    if in_sheet or repeats:
+        log(ui.dim(f"  skipped: {in_sheet} already in the destination, {repeats} repeated in the source"))
     for err in rejected:
         result.errors.append(err.to_dict())
         result.counts[err.code] += 1
         if err.code != "DUPLICATE_SOURCE_RECORD":
-            log(f"  rejected  {err}")
-    jobs = select_jobs(valid, keywords, max_jobs, location_rule)
-    result.counts["selected"] = len(jobs)
-    in_sheet = sum(1 for e in rejected if e.code == "DUPLICATE_SOURCE_RECORD" and "destination" in e.message)
-    repeats = result.counts["DUPLICATE_SOURCE_RECORD"] - in_sheet
-    log(f"{len(raw_records)} postings → {len(valid)} valid → {len(jobs)} selected · "
-        f"{in_sheet} already in the destination, {repeats} repeated in the source · model: {provider.model}")
+            for line in ui.error_lines(err.code, err.message, err.job_id, err.field):
+                log(line)
+
+    log(ui.title("Step 2 · AI tags each sentence → code checks the answer → write"))
+    if not jobs:
+        log(ui.dim("  nothing to send to the AI: no posting passed the input check and filters"))
 
     for n, job in enumerate(jobs, 1):
         job_id = job["job_id"]
@@ -140,24 +159,33 @@ def run(
             result.rows.append(row)
             result.counts["written" if not dry_run else "dry_run"] += 1
             result.counts["warnings"] += len(outcome.warnings)
-            note = f"  {len(outcome.warnings)} fact(s) removed" if outcome.warnings else ""
-            log(f"  {n:>2}/{len(jobs)} {row['label']:<12} {row['specificity_score']:>3}  {job['company'][:22]:<22} {job['title'][:48]}{note}")
+            removed = len(outcome.warnings)
+            note = ui.dim(f"  {removed} fact{'s' if removed != 1 else ''} removed") if removed else ""
+            counter, score = ui.dim(f"{n:>2}/{len(jobs)}"), ui.bold(f"{row['specificity_score']:>3}")
+            log(f"  {counter} {ui.green(ui.OK)} {ui.label(row['label'])} {score}  {_short(job['company'], 16):<16} {_short(job['title'], 40):<40}{note}")
         except IntegrationError as err:
             record["error"] = err.to_dict()
             record["llm_attempts"] = getattr(err, "attempts", record.get("llm_attempts"))
             result.errors.append(err.to_dict())
             result.counts[err.code] += 1
-            log(f"  {n:>2}/{len(jobs)} NOT WRITTEN  {err}")
+            counter = ui.dim(f"{n:>2}/{len(jobs)}")
+            log(f"  {counter} {ui.red(ui.FAIL)} {ui.red(ui.bold('not written'))}  {_short(job['company'], 16)} · {_short(job['title'], 40)}")
+            for line in ui.error_lines(err.code, err.message, None, err.field, indent=8):
+                log(line)
             if err.code == "DEST_AUTH_ERROR":
                 result.fatal = str(err)
                 evidence.write_job(job_id, record)
                 break
         evidence.write_job(job_id, record)
 
-    return _finish(result, evidence, provider, log)
+    return _finish(result, evidence, provider, log, _rows_path(destination))
 
 
-def _finish(result: RunResult, evidence: RunEvidence, provider: Provider, log) -> RunResult:
+def _rows_path(destination: SheetClient) -> Path | None:
+    return destination.path if isinstance(destination, MockSheetClient) else None
+
+
+def _finish(result: RunResult, evidence: RunEvidence, provider: Provider, log, rows_path: Path | None = None) -> RunResult:
     summary = {
         "run_id": result.run_id,
         "model": provider.model,
@@ -169,10 +197,41 @@ def _finish(result: RunResult, evidence: RunEvidence, provider: Provider, log) -
         "fatal": result.fatal,
     }
     path = evidence.write_summary(summary)
-    labels = ", ".join(f"{k} {v}" for k, v in sorted(summary["labels"].items())) or "none"
-    log(f"\n{'FAILED: ' + result.fatal if result.fatal else 'Done'} · written {result.counts['written']} · "
-        f"labels: {labels} · not written: {len(summary['not_written'])} · facts removed: {result.counts['warnings']}")
-    log(f"Evidence: {path}")
+    written, dry = result.counts["written"], result.counts["dry_run"]
+    rejected_input = len(summary["rejected_at_input"])
+    not_written = len(summary["not_written"])
+
+    log(ui.title("Result"))
+    if result.fatal:
+        fatal = next((e for e in reversed(result.errors) if str(e.get("code")) in result.fatal), None)
+        log(ui.fail_line("FAILED: the run stopped"))
+        if fatal:
+            for line in ui.error_lines(fatal["code"], fatal["message"], fatal.get("job_id"), fatal.get("field"), indent=4):
+                log(line)
+        else:
+            log(f"    {result.fatal}")
+    elif written or dry:
+        verb = f"{written} rows written" if written else f"{dry} rows ready (dry run: nothing written)"
+        log(ui.ok_line(f"Done: {verb}"))
+    elif rejected_input and not result.counts["valid"]:
+        log(ui.note_line(f"0 rows written: all {rejected_input} postings failed the input check"))
+        log(ui.dim("    the run itself worked: bad input was stopped before any AI call, nothing was written"))
+    else:
+        log(ui.note_line("0 rows written"))
+
+    labels = summary["labels"]
+    if labels:
+        order = [k for k in ("clear", "some details", "vague") if k in labels]
+        log(ui.field("Labels", " · ".join(f"{ui.LABEL_COLOURS[k](k)} {labels[k]}" for k in order)))
+    if result.rows:
+        log(ui.field("Facts removed", f"{result.counts['warnings']}  " + ui.dim("(quotes not found word for word in the ad; the rows are kept)")))
+    if rejected_input:
+        log(ui.field("Rejected", f"{rejected_input} at the input check"))
+    if not_written:
+        log(ui.field("Not written", f"{not_written}  " + ui.dim("(the next run retries them)")))
+    if rows_path and result.rows and written:
+        log(ui.field("Rows", str(rows_path)))
+    log(ui.field("Evidence", str(path)))
     return result
 
 
@@ -190,36 +249,60 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--record-replay", action="store_true", help=argparse.SUPPRESS)  # maintainer: refresh demo answers
     args = parser.parse_args(argv)
     load_dotenv(Path.cwd() / ".env")
+    print(ui.title("Job Bland-o-Meter · how much does each job ad tell you?"))
 
     try:
         if args.demo:
             DEMO_SHEET.unlink(missing_ok=True)  # the demo starts fresh every time
             provider, destination = make_provider("replay"), MockSheetClient(DEMO_SHEET)
+            print(ui.field("Mode", ui.bold("demo") + ui.dim("  (7 real ads, recorded AI answers, no key needed)")))
+            print(ui.field("Source", str(DEMO_FILE)))
             raw = load_from_file(DEMO_FILE)
             location_rule = None
-            print("DEMO: example postings, recorded LLM answers, output to", DEMO_SHEET)
         else:
             provider = make_provider(args.provider)
             destination = make_client(args.destination)
-            raw = load_from_file(args.from_file) if args.from_file else fetch_jobs(pages=args.pages)
+            print(ui.field("Mode", ui.bold("dry run") + ui.dim("  (nothing is written)") if args.dry_run else ui.bold("live")))
+            if args.from_file:
+                print(ui.field("Source", f"file {args.from_file}"))
+                raw = load_from_file(args.from_file)
+            else:
+                print(ui.field("Source", f"Arbeitnow job API, {args.pages} page{'s' if args.pages != 1 else ''} of up to 300 ads") + ui.dim("  fetching…"))
+                raw = fetch_jobs(pages=args.pages)
             location_rule = LOCATION_RULES[args.location_rule]
             if args.exclude:
                 skip = {r.get("slug") for r in load_from_file(args.exclude) if isinstance(r, dict)}
                 before = len(raw)
                 raw = [r for r in raw if not (isinstance(r, dict) and r.get("slug") in skip)]
-                print(f"Skipped {before - len(raw)} postings listed in {args.exclude}")
+                print(ui.field("Excluded", f"Skipped {before - len(raw)} postings listed in {args.exclude}"))
+        print(ui.field("AI", _describe_ai(provider)))
+        print(ui.field("Destination", _describe(destination)))
     except IntegrationError as err:
-        print(f"FAILED: {err}")
+        print(ui.title("Result"))
+        print(ui.fail_line("FAILED: the run could not start"))
+        for line in ui.error_lines(err.code, err.message, err.job_id, err.field, indent=4):
+            print(line)
         return 1
 
     result = run(
         raw, provider, destination, max_jobs=args.max_jobs, location_rule=location_rule,
         dry_run=args.dry_run, record_replay=args.record_replay,
     )
-    if isinstance(destination, MockSheetClient) and result.rows and not args.dry_run:
-        print(f"Rows: {destination.path}")
     return 1 if result.fatal else 0
 
+
+def _describe_ai(provider: Provider) -> str:
+    if provider.name != "replay":
+        return f"{provider.name} · {provider.model}"
+    directory = getattr(provider, "directory", None)
+    models = sorted({json.loads(f.read_text(encoding="utf-8")).get("model", "?") for f in directory.glob("*.json")}) if directory else []
+    return "recorded answers from " + (", ".join(models) or "an earlier run")
+
+
+def _describe(destination: SheetClient) -> str:
+    if isinstance(destination, MockSheetClient):
+        return f"mock sheet (CSV file) {destination.path}"
+    return "Google Sheets, tab 'jobs'"
 
 if __name__ == "__main__":
     sys.exit(main())
