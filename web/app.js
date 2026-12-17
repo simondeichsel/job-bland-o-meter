@@ -136,6 +136,8 @@ import * as core from "./core.js";
     ev?.preventDefault();
     const field = $("field").value.trim();
     if (!field) { $("field").focus(); status("Type a job field first, for example “product management”."); return; }
+    await ready;
+    if (!cfg) return;
     if (!titles.length || field.toLowerCase() !== titlesFrom) setTitles(core.titlesFor(field), field);
     savePrefs();
     run?.abort();
@@ -408,7 +410,9 @@ import * as core from "./core.js";
   }
 
   // ------------------------------------------------------------------ sample and example
-  function showSample() {
+  async function showSample() {
+    await ready;
+    if (!sample.length) return;
     run?.abort();
     results = sample.map((s) => ({ job: s, state: "done", r: s, model: s.model }));
     sampleMode = true;
@@ -501,5 +505,5 @@ import * as core from "./core.js";
     const ex = sample.find((s) => s.company === "Bowatt") || sample[0];
     $("example").innerHTML = cardHtml({ job: ex, state: "done", r: ex, model: ex.model }, "example-");
   }
-  start();
+  const ready = start();
 }
