@@ -15,7 +15,7 @@ scores it exactly like the Python tool.
 | `core.js` | The rules, ported from `src/`: HTML to text, sentences, answer checks, score, label, title and place filters, synonyms. No DOM, no network |
 | `data/prompt.json` | The system prompt and scoring constants, **exported from `src/`** (never edited by hand) |
 | `data/demo.json` | The 7 demo ads, scored by the Python pipeline from the recorded Cohere answers |
-| `tests/` | `node --test web/tests/`: the JavaScript rules must give the same text, sentences, checked answer, score and label as Python |
+| `tests/` | `node --test web/tests/core.test.mjs`: the JavaScript rules must give the same text, sentences, checked answer, score and label as Python |
 | `tools/export_from_python.py` | Writes the three JSON files from `src/` |
 
 There is no server. The visitor's browser calls Arbeitnow and the AI provider directly (all three allow it).
@@ -31,7 +31,7 @@ Differences from the Python tool:
 
 ```bash
 python -m web.tools.export_from_python   # after any change to the prompt or scoring in src/
-node --test web/tests/                   # must pass
+node --test web/tests/core.test.mjs                   # must pass
 cd web && python3 -m http.server 8765    # then open http://127.0.0.1:8765
 ```
 

@@ -1,4 +1,4 @@
-// Run from the project folder:  node --test web/tests/
+// Run from the project folder:  node --test web/tests/core.test.mjs
 // Checks the JavaScript port against results the Python pipeline produced (web/tests/fixtures.json,
 // written by python -m web.tools.export_from_python). No network.
 import { test } from "node:test";
