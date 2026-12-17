@@ -1,0 +1,218 @@
+{
+  "seed": 20261217,
+  "order": [
+    "remote-director-of-product-76937",
+    "head-of-product-germany-342852",
+    "junior-product-manager-uk-based-91727",
+    "principal-product-manager-rosso-trading-united-kingdom-363466",
+    "product-manager-italy-market-berlin-221648",
+    "senior-product-manager-leipzig-312374",
+    "product-owner-supply-chain-amsterdam-215444",
+    "product-manager-billing-fluent-french-english-paris-65316",
+    "product-owner-algoritmes-rijssen-399314",
+    "global-product-director-frankfurt-172478",
+    "senior-technical-product-manager-inference-platform-berlin-122829",
+    "remote-staff-product-manager-authentication-442179",
+    "product-manager-zara-cambridge-cambridge-436414",
+    "ai-research-lab-co-founder-head-of-product-germany-426284",
+    "senior-product-manager-munich-47872",
+    "product-manager-all-genders-iot-platform-munchen-324245",
+    "senior-product-manager-retrieval-hatfield-206692",
+    "head-of-product-management-gutersloh-321316",
+    "product-manager-ai-london-294468",
+    "remote-in-house-product-manager-123091"
+  ],
+  "pairs": [
+    [
+      "product-manager-italy-market-berlin-221648",
+      "product-manager-all-genders-iot-platform-munchen-324245"
+    ],
+    [
+      "junior-product-manager-uk-based-91727",
+      "product-manager-ai-london-294468"
+    ],
+    [
+      "ai-research-lab-co-founder-head-of-product-germany-426284",
+      "head-of-product-germany-342852"
+    ],
+    [
+      "principal-product-manager-rosso-trading-united-kingdom-363466",
+      "product-owner-supply-chain-amsterdam-215444"
+    ],
+    [
+      "product-owner-algoritmes-rijssen-399314",
+      "senior-product-manager-leipzig-312374"
+    ],
+    [
+      "senior-technical-product-manager-inference-platform-berlin-122829",
+      "global-product-director-frankfurt-172478"
+    ],
+    [
+      "ai-research-lab-co-founder-head-of-product-germany-426284",
+      "head-of-product-management-gutersloh-321316"
+    ],
+    [
+      "product-manager-billing-fluent-french-english-paris-65316",
+      "principal-product-manager-rosso-trading-united-kingdom-363466"
+    ],
+    [
+      "senior-product-manager-munich-47872",
+      "product-manager-billing-fluent-french-english-paris-65316"
+    ],
+    [
+      "product-manager-zara-cambridge-cambridge-436414",
+      "product-owner-supply-chain-amsterdam-215444"
+    ],
+    [
+      "senior-product-manager-leipzig-312374",
+      "remote-in-house-product-manager-123091"
+    ],
+    [
+      "senior-product-manager-leipzig-312374",
+      "remote-director-of-product-76937"
+    ],
+    [
+      "head-of-product-management-gutersloh-321316",
+      "remote-staff-product-manager-authentication-442179"
+    ],
+    [
+      "remote-in-house-product-manager-123091",
+      "head-of-product-management-gutersloh-321316"
+    ],
+    [
+      "remote-director-of-product-76937",
+      "product-manager-billing-fluent-french-english-paris-65316"
+    ],
+    [
+      "principal-product-manager-rosso-trading-united-kingdom-363466",
+      "global-product-director-frankfurt-172478"
+    ],
+    [
+      "product-manager-all-genders-iot-platform-munchen-324245",
+      "junior-product-manager-uk-based-91727"
+    ],
+    [
+      "junior-product-manager-uk-based-91727",
+      "product-owner-algoritmes-rijssen-399314"
+    ],
+    [
+      "product-manager-ai-london-294468",
+      "remote-in-house-product-manager-123091"
+    ],
+    [
+      "senior-product-manager-retrieval-hatfield-206692",
+      "global-product-director-frankfurt-172478"
+    ],
+    [
+      "product-owner-algoritmes-rijssen-399314",
+      "product-manager-all-genders-iot-platform-munchen-324245"
+    ],
+    [
+      "head-of-product-germany-342852",
+      "remote-director-of-product-76937"
+    ],
+    [
+      "head-of-product-germany-342852",
+      "product-manager-zara-cambridge-cambridge-436414"
+    ],
+    [
+      "product-manager-zara-cambridge-cambridge-436414",
+      "product-manager-ai-london-294468"
+    ],
+    [
+      "senior-product-manager-retrieval-hatfield-206692",
+      "product-manager-italy-market-berlin-221648"
+    ],
+    [
+      "ai-research-lab-co-founder-head-of-product-germany-426284",
+      "senior-technical-product-manager-inference-platform-berlin-122829"
+    ],
+    [
+      "remote-staff-product-manager-authentication-442179",
+      "senior-technical-product-manager-inference-platform-berlin-122829"
+    ],
+    [
+      "senior-product-manager-retrieval-hatfield-206692",
+      "remote-staff-product-manager-authentication-442179"
+    ],
+    [
+      "product-owner-supply-chain-amsterdam-215444",
+      "senior-product-manager-munich-47872"
+    ],
+    [
+      "product-manager-italy-market-berlin-221648",
+      "senior-product-manager-munich-47872"
+    ]
+  ],
+  "sentences": {
+    "senior-technical-product-manager-inference-platform-berlin-122829": [
+      "About Nebius:",
+      "Nebius is leading a new era in cloud infrastructure for the global AI economy.",
+      "We are building a full-stack AI cloud platform that supports developers and enterprises from data and model training through to production deployment, without the cost and complexity of building large in-house AI/ML infrastructure.",
+      "Built by engineers, for engineers.",
+      "From large-scale GPU orchestration to inference optimization, we own the hard problems across compute, storage, networking and applied AI.",
+      "Listed on Nasdaq (NBIS) and headquartered in Amsterdam, we have a global footprint with R&D hubs across Europe, the UK, North America and Israel.",
+      "Our team of 1,500+ includes hundreds of engineers with deep expertise across hardware, software and AI R&D.",
+      "The role",
+      "We’re building Nebius Token Factory, an AI inference platform for high-performance, cost-efficient workloads at scale, serving both developers and managed enterprise customers.",
+      "As a Senior/Principal Product Manager, Inference Platform, you’ll join a team of PMs under the Inference Platform lead and own a core platform stream end to end, from strategy and roadmap to launch and adoption.",
+      "The scope evolves quickly with the market (new models, modalities, hardware and customer needs), with a strong emphasis on scalability and reliability.",
+      "Your responsibilities will include:",
+      "Own the roadmap and outcomes for a part of the inference platform, aligning several cross-functional engineering teams across public API, routing, performance, reliability and enterprise enablement features.",
+      "Work with engineering and research to make inference more scalable, reliable and cost-efficient, and turn that into capabilities customers can depend on.",
+      "Stay close to customers through research, interviews and hands-on PoCs, especially in managed enterprise.",
+      "Track the market: open-source models, inference economics, and how businesses actually apply AI.",
+      "Turn what you see into product bets.",
+      "We expect you to have:",
+      "Experience shipping technical platform products, with the seniority to lead work across multiple engineering teams.",
+      "Real technical depth in how AI inference works, including model serving, distributed systems and production infrastructure.",
+      "You think problems through yourself rather than relying on engineers to define them.",
+      "Strong communication and expectations management across engineering, research, sales, support and leadership.",
+      "You write crisp PRDs, RFCs and release notes.",
+      "B2B/enterprise experience with technical buyers.",
+      "Comfort with ambiguity and shifting scope.",
+      "Benefits & Perks:",
+      "Competitive compensation",
+      "Career growth and learning opportunities",
+      "Flexibility and ownership",
+      "Collaborative and innovative culture",
+      "Opportunity to work on impactful AI projects",
+      "International environment and talented teams",
+      "What's it like to work at Nebius:",
+      "Fast moving - Bold thinking - Constant growth - Meaningful impact - Trust and real ownership - Opportunity to shape the future of AI",
+      "Equal Opportunity Statement:",
+      "Nebius is an equal opportunity employer.",
+      "We are committed to fostering an inclusive and diverse workplace and to providing equal employment opportunities in all aspects of employment.",
+      "We do not discriminate on the basis of race, color, religion, sex (including pregnancy), national origin, ancestry, age, disability, genetic information, marital status, veteran status, sexual orientation, gender identity or expression, or any other characteristic protected by applicable law.",
+      "Applicants must be authorized to work in the country in which they apply and will be required to provide proof of employment eligibility as a condition of hire.",
+      "If you need accommodations during the application process, please let us know.",
+      "Find Jobs in Germany on Arbeitnow"
+    ],
+    "senior-product-manager-munich-47872": [
+      "Join our team",
+      "Freelance contract, project-based, until July 2027 (extension possible), remote in Germany or in Belgium",
+      "Your job for healthier pet food: give a brand its next chapter.",
+      "Better products for dogs and cats start with someone who turns good ideas into things on the shelf.",
+      "As freelance Senior Product Manager for CPro, our Belgian brand, you do exactly that.",
+      "You take new products to launch and shape how the brand looks, speaks and grows.",
+      "Your work reaches pet owners through every pack, claim and recipe.",
+      "Projects are already running, a repositioning is under way, and your experience counts from the first week.",
+      "You will be part of the Central Product Development department in Munich and work closely with the Head of Product Development, the General Manager of CPro in Liège and the central AlphaPet teams.",
+      "Your responsibilities",
+      "You deliver the New Product Development projects on the portfolio roadmap end-to-end through to product launch – from supplier and design briefings, specifications and product testing to business cases, costings and product master data",
+      "You manage the existing range, further develop the range architecture and sharpen product communication for each variety, in line with EU feed law",
+      "You drive the brand positioning , packaging and brand guidelines , and steer the design agencies",
+      "You shape the portfolio planning and the strategic development of the range",
+      "You are the main contact for suppliers, align with internal stakeholders (e.g.",
+      "General Manager at CPro in Belgium and the Head of Product Development in Germany) and bring clear recommendations to decision-makers",
+      "Your profile",
+      "Several years of dog and cat food product management, including EU feed legislation, packaging, brand management, and market trends",
+      "Experience in product development with contract manufacturers and in range management , plus confident handling of costings and business cases",
+      "A self-directed, solution-oriented way of working that lets you take over running projects quickly",
+      "Fluent French and English (C1)",
+      "Interested?",
+      "We look forward to receiving your application, including your CV, your earliest possible start date or notice period, and your salary expectations.",
+      "Find more English Speaking Jobs in Germany on Arbeitnow"
+    ]
+  }
+}
