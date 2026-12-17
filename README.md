@@ -1,37 +1,135 @@
 # Job Bland-o-Meter
 
-**Fetches job postings and tells you how much each one will tell you: `clear`, `some details` or `vague`, in a Google Sheet.**
+**How much does a job ad actually tell you? This tool reads job ads and gives each one a label: `clear`, `some details` or `vague`.**
 
-Most job postings are mostly boilerplate: "fast-paced environment", "passion for innovation", "competitive salary". This tool reads each posting first. It splits the posting into sentences and lets an AI mark each one: does it say something about **this job** that you could **not have guessed from the company and the title**? Code counts the answers and gives the score. It also quotes the hard facts (salary, remote policy, reporting line, hiring process, tools…) and shows the 3 most telling sentences.
+> 🚧 **Work in progress.** It works end to end, but I am still testing the best way to judge what counts as "specific" and how to check it.
 
-**What the label means:** *clear* is not the same as *good*. A clear posting lets you decide quickly, yes or no. A vague one costs you time before you know anything: research, a blind application, or a first interview. Whether a job is good for you is still your call.
+---
 
-Two checks in plain code keep the AI honest:
-- **Every quote must appear word for word in the original posting**, so the AI can't invent a fact.
-- **Every fact must look like what it claims to be.** A salary quote needs a number *and* a pay word, so "€50,000 marketing budget" can't pass as a salary.
+# Part 1: For everyone
 
-It builds on my Week 2 Day 5 project *Bland-o-Meter* (blandness as something you can measure, based on Adam Mastroianni's *The Decline of Deviance*).
+## What it does
+
+Many job ads read alike: "fast-paced environment", "passion for innovation", "competitive salary". You only find
+out after reading the whole ad, or after the first interview, whether it told you anything real.
+
+The Job Bland-o-Meter reads each ad for you, sentence by sentence, and asks one question:
+**does this sentence say something about the job that you could not have guessed from the company name and the job title?**
+The more such sentences an ad has, the better its label.
+
+It also picks out hard facts such as salary, remote work and who you report to, plus the 3 sentences that tell you the most.
+Everything ends up in a spreadsheet, one row per ad, with a link to the original.
+
+**Who it's for:** job seekers who want to know which ads are worth reading. It could also be useful to job boards
+(such as StepStone) that want to help their users search faster.
+
+## What the labels mean
+
+| Label | Meaning |
+|---|---|
+| **clear** | The ad tells you a lot about the actual job. You can quickly decide yes or no. |
+| **some details** | Some real information, mixed with a lot of standard phrases. |
+| **vague** | Mostly standard phrases. You'll need research, a blind application or an interview before you know much. |
+
+**Clear does not mean good.** A clear ad can describe a job you don't want at all. It just saves you time.
+Whether a job is right for you is still your call.
+
+## An example
+
+These are real ads from the built-in demo:
+
+| Label | Company | Job | One of the sentences that tells you the most |
+|---|---|---|---|
+| clear | Bowatt | Founding Product Manager | "You'll do it side by side with our founder and CEO, Steven Moore, who leads product at BoWatt himself." (Salary stated: €70,000 to €90,000) |
+| clear | Bjak | Technical Product Lead, AI Stockbroking | "Building regulatory requirements into the product across KYC, transaction monitoring, limits, privacy and licensing." |
+| some details | Numan | Senior Product Manager | "Reporting to VP, Product (Hybrid – 3 days a week)" |
+| some details | Geotab | Senior Product Manager, Vehicle Data | Mostly general duties; one line on the hybrid working model |
+
+## How it keeps the AI honest
+
+An AI (a large language model, like ChatGPT) does the reading. AIs can make things up, so ordinary code checks every answer:
+
+- **Every quote must appear word for word in the original ad.** If the AI quotes something that isn't there, that fact is dropped.
+- **Every fact must look like what it claims to be.** A salary needs a number *and* a pay word, so "a €50,000 marketing budget" can't pass as a salary.
+- **The AI only marks sentences; it doesn't give the score.** Code counts the marks and calculates the label, the same way every time.
+
+An ad is never hidden because of one bad answer, and no unchecked fact reaches the spreadsheet.
+
+## How good is it?
+
+I labelled 20 ads myself, before seeing what the tool said, and compared:
+
+- The tool **ranks ads roughly the way I do**: on 10 fresh ads, its order from "most specific" to "least specific" matched mine well.
+- The **exact label is often one step off** (for example "clear" where I said "some details").
+- **The AI model matters.** A different model marks more sentences as specific, so all its scores come out higher.
+
+So: a useful rough guide to which ads to read first, not a verdict. Details are in Part 2, under "Known limits".
+
+## Try it yourself (about 10 minutes, free, no account needed)
+
+The demo runs on 7 real job ads with AI answers that were recorded earlier, so you need no AI key and pay nothing.
+
+**1. Install Python** (once). Download it from [python.org/downloads](https://www.python.org/downloads/) and install it
+(version 3.11 or newer). On Windows, tick **"Add python.exe to PATH"** during installation.
+
+**2. Download this project.** On the project's GitHub page, click the green **Code** button, then **Download ZIP**,
+and unzip it. (If you use git: `git clone https://github.com/simondeichsel/job-bland-o-meter.git`.)
+
+**3. Open a terminal in that folder.** This is a window where you type commands.
+- **Mac:** open the **Terminal** app, type `cd ` (with a space), drag the unzipped folder into the window, press Enter.
+- **Windows:** open the unzipped folder, click the address bar, type `powershell`, press Enter.
+
+**4. Copy these lines into the terminal**, one at a time, pressing Enter after each:
+
+Mac:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m src.integration --demo
+```
+
+Windows:
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -m src.integration --demo
+```
+
+The first lines set up a private space for the tool and install what it needs (about a minute). The last line runs the demo.
+You'll see one line per ad with its label and score.
+
+**5. Look at the result.** Open the file `output/demo_sheet.csv` in the project folder with Excel, Numbers or Google Sheets.
+
+To run it on **today's** job ads instead, you need a key for an AI service (Cohere offers a free one). See Part 2.
+
+---
+
+# Part 2: For developers
 
 ```
 Arbeitnow API  →  validate  →  split into sentences  →  LLM: tag sentences + quote facts  →  validate + score  →  Google Sheets
 ```
 
-## What you get
+It builds on my Week 2 Day 5 project *Bland-o-Meter* (blandness as something you can measure, based on Adam Mastroianni's *The Decline of Deviance*).
 
-One row per job posting, in a Google Sheet or a CSV file. This is the result of the built-in demo:
+## The output
 
-| Label | Score | Specific / generic sentences | Company | Job | Salary (quoted) | Most telling sentence |
+One row per posting, 18 columns (see [contracts.md](contracts.md#3-output-contract)). The demo gives:
+
+| Label | Score | Specific / generic sentences | Company | Job | Salary (quoted) | First telling sentence |
 |---|---|---|---|---|---|---|
 | clear | 47 | 26 / 24 | Bjak | Technical Product Lead - AI Stockbroking | – | BJAK is building a AI Stockbroking Superapp for Southeast Asia across payments, … |
 | clear | 36 | 31 / 49 | Bowatt | Founding Product Manager | Salary: €70,000 to €90,000 per year, … | You'll do it side by side with our founder and CEO, … |
 | some details | 27 | 15 / 35 | Numan | Senior Product Manager | – | Reporting to VP, Product (Hybrid – 3 days a week) |
 | some details | 25 | 13 / 35 | Geotab | Senior Product Manager, Vehicle Data | – | As a Senior Product Manager your key area of responsibility will be understanding the infrastructure … |
 
-**Score** = specific sentences / (specific + generic + 5) × 100. Headings, legal text and "how to apply" don't count.
+**Score** = specific sentences / (specific + generic + 5) × 100. Admin sentences (headings, legal text, "how to apply") don't count.
 The +5 keeps a very short posting from scoring high with a few specific lines. **clear** ≥ 35, **some details** 25–34, **vague** < 25.
 Every row links to the original posting and to an evidence file that shows exactly what the AI answered.
 
-## Quick start: the demo, no API key needed (about 1 minute)
+## Quick start: the demo
 
 Needs Python 3.11 or newer (tested on 3.14).
 
@@ -60,10 +158,10 @@ python -m src.integration
   (20 calls per minute, 1,000 per month), so a 20-posting run takes about 1–2 minutes.
 
 With several keys set, `auto` picks OpenAI, then OpenRouter, then Cohere; force one with `--provider openrouter`
-(or `LLM_PROVIDER` in `.env`). One run always uses one model, so scores in
-a run are comparable. The run fetches about one week of postings from the free
-[Arbeitnow API](https://www.arbeitnow.com/blog/job-board-api), keeps product management roles in Germany or remote
-(no student jobs), scores the newest 20 and writes them to `output/mock_sheet.csv`.
+(or `LLM_PROVIDER` in `.env`). One run always uses one model, so scores in a run are comparable.
+The run fetches about one week of postings from the free [Arbeitnow API](https://www.arbeitnow.com/blog/job-board-api),
+keeps product management roles in Germany or remote (no student jobs), scores the newest 20 and writes them to
+`output/mock_sheet.csv`.
 
 ## Write to Google Sheets (optional, about 15 minutes once)
 
@@ -79,7 +177,7 @@ python -m scripts.check_connections    # checks Arbeitnow + your sheet, without 
 python -m src.integration              # now writes to the 'jobs' tab
 ```
 
-## How it keeps the AI honest
+## Division of work: code vs. AI
 
 The AI does **one** call per posting, with narrow decisions only. Everything else is plain code.
 
@@ -114,7 +212,7 @@ Details: [contracts.md](contracts.md), trust boundaries: [docs/system-flow.md](d
 ## Tests and evidence
 
 ```bash
-pytest -q             # 160+ offline tests: no API is called, no key needed
+pytest -q             # 170 offline tests: no API is called, no key needed
 git ls-files .env     # must print nothing: secrets are never committed
 ```
 
@@ -127,13 +225,14 @@ git ls-files .env     # must print nothing: secrets are never committed
   Cohere gives the same label for 10 of 20 postings and is at most one step off for 17 of 20. The ranking matches well
   on the test set (Spearman 0.73) but not on the first set (−0.08), and the thresholds were fitted on these same
   20 postings with Cohere. gpt-5.5 keeps the ranking (blind Spearman 0.71) but tags more sentences as specific, so its
-  scores are higher and only 6 of 20 labels match. **The thresholds depend on the model.** A new blind set is needed. Details: [evidence/specificity_evaluation.md](evidence/specificity_evaluation.md)
+  scores are higher and only 6 of 20 labels match. **The thresholds depend on the model.** A new blind set is needed.
+  Details: [evidence/specificity_evaluation.md](evidence/specificity_evaluation.md)
   and the whole story: [evidence/ranking_experiments.md](evidence/ranking_experiments.md).
 - **Long postings with a lot of generic text score low**, even with many specific sentences. That is on purpose: the
   score says how much of your reading time is useful. Where the line falls depends on the model: Vinted's marketplace
   posting got 13 specific / 41 generic from Cohere (vague) and 22 / 31 from gpt-5.5 (clear, 38).
-- **Template ads with concrete numbers score high.** Ewor's founder-programme ads name funding and support in numbers, so they come out *clear*,
-  although they say little about a job.
+- **Template ads with concrete numbers score high.** Ewor's founder-programme ads name funding and support in numbers,
+  so they come out *clear*, although they say little about a job.
 - **The AI is not fully consistent.** Two nearly identical postings can get a few different tags. Code makes each
   answer safe, not identical. Cohere is less precise than gpt-5.5 (more facts removed by the checks).
 - **The summary is free text.** Code checks its length and that its numbers appear in the posting, nothing more.
