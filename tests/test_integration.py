@@ -93,7 +93,7 @@ def test_dry_run_writes_nothing(tmp_path):
 def test_demo_runs_without_any_key(tmp_path, monkeypatch):
     root = Path(__file__).parent.parent
     monkeypatch.chdir(tmp_path)
-    for k in ("OPENAI_API_KEY", "COHERE_API_KEY", "GOOGLE_SHEET_ID", "DESTINATION"):
+    for k in ("OPENAI_API_KEY", "OPENROUTER_API_KEY", "COHERE_API_KEY", "GOOGLE_SHEET_ID", "DESTINATION"):
         monkeypatch.delenv(k, raising=False)
     (tmp_path / "examples").symlink_to(root / "examples")
     assert main(["--demo"]) == 0

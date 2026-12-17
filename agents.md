@@ -14,7 +14,7 @@ This is an **integration**, not an agent. The program follows a fixed pipeline. 
 |---|---|---|
 | 1 | Contracts, agents.md, success criteria, system flow | done |
 | 2 | Repo setup, `source_client.py`, `input_validation.py`, `sheets_client.py` + mock destination, tests without the LLM | done |
-| 3 | `llm_transform.py` (prompt, OpenAI / Cohere / Replay), `llm_validation.py`, `scoring.py`, `evidence.py`, `integration.py`, end-to-end run | done |
+| 3 | `llm_transform.py` (prompt, OpenAI / OpenRouter / Cohere / Replay), `llm_validation.py`, `scoring.py`, `evidence.py`, `integration.py`, end-to-end run | done |
 | 4 | Failure-case tests and evidence, real 20-row run to Sheets, `--demo` without key, blind label check script | done |
 | 5 | Clean-environment run, README quick start, specificity check by sentence tags (labels `clear / some details / vague`), presentation | software done; presentation next |
 
@@ -70,7 +70,7 @@ job-bland-o-meter/
 │   ├── source_client.py   ← Arbeitnow fetch, pagination, retry; --from-file
 │   ├── input_validation.py ← record checks; HTML → text with one line per paragraph / list item
 │   ├── sentences.py       ← split the text into numbered sentences (code decides the units, the LLM only tags them)
-│   ├── llm_transform.py   ← the prompt + providers (OpenAI SDK, Cohere HTTP, Replay for the demo)
+│   ├── llm_transform.py   ← the prompt + providers (OpenAI SDK, OpenRouter via the same SDK, Cohere HTTP, Replay for the demo)
 │   ├── llm_validation.py  ← LLM answer checks: level 1 (unusable → retry once) and level 2 (remove fact)
 │   ├── output_validation.py ← row check, right before every write
 │   ├── scoring.py         ← tag counts, specificity_score, label, count_facts (code, not LLM)
@@ -121,7 +121,7 @@ A task is done only when all of these are true:
 
 1. The behaviour matches [contracts.md](contracts.md) field for field.
 2. `pytest -q` passes, and new behaviour has at least one test, including its failure path.
-3. Tests make no real network calls (Arbeitnow, OpenAI, Google are faked or mocked).
+3. Tests make no real network calls (Arbeitnow, OpenAI, OpenRouter, Cohere, Google are faked or mocked).
 4. Each rejection uses one of the error codes above, with a message that says which record and which field.
 5. Nothing invalid can reach `sheets_client.append_row`: validation runs right before it.
 6. The README commands still work.
@@ -130,7 +130,7 @@ Project-level done: all criteria in [docs/success-criteria.md](docs/success-crit
 
 ## 7. Secrets
 
-- All secrets are in `.env` (gitignored): `OPENAI_API_KEY`, `COHERE_API_KEY`, `GOOGLE_SERVICE_ACCOUNT_FILE` (path to the key file), `GOOGLE_SHEET_ID`.
+- All secrets are in `.env` (gitignored): `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `COHERE_API_KEY`, `GOOGLE_SERVICE_ACCOUNT_FILE` (path to the key file), `GOOGLE_SHEET_ID`.
 - Never print, log, or save secrets in `runs/`, `evidence/`, test output or error messages.
 - The service account key file lives **outside** the repository (e.g. `~/.config/job-bland-o-meter/sa.json`).
 - `.env.example` lists the variable names with placeholder values only.

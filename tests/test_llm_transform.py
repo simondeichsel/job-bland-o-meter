@@ -66,10 +66,14 @@ def test_cohere_bad_key_is_not_retried():
         ({"OPENAI_API_KEY": "sk-real", "COHERE_API_KEY": "co-real"}, "openai"),
         ({"OPENAI_API_KEY": "", "COHERE_API_KEY": "co-real"}, "cohere"),
         ({"OPENAI_API_KEY": "sk-...", "COHERE_API_KEY": "co-real"}, "cohere"),  # placeholder from .env.example
+        ({"OPENAI_API_KEY": "", "OPENROUTER_API_KEY": "or-real", "COHERE_API_KEY": "co-real"}, "openrouter"),
+        ({"OPENAI_API_KEY": "sk-real", "OPENROUTER_API_KEY": "or-real"}, "openai"),
+        ({"OPENAI_API_KEY": "", "OPENROUTER_API_KEY": "your-openrouter-key", "COHERE_API_KEY": "co-real"}, "cohere"),
     ],
 )
 def test_auto_picks_a_provider_by_available_key(monkeypatch, env, expected):
     monkeypatch.delenv("LLM_PROVIDER", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     for k, v in env.items():
         monkeypatch.setenv(k, v)
     assert make_provider().name == expected
@@ -77,6 +81,7 @@ def test_auto_picks_a_provider_by_available_key(monkeypatch, env, expected):
 
 def test_no_key_at_all_points_to_the_demo(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "")
     monkeypatch.setenv("COHERE_API_KEY", "")
     monkeypatch.delenv("LLM_PROVIDER", raising=False)
     with pytest.raises(IntegrationError) as err:
@@ -92,3 +97,38 @@ def test_replay_returns_recorded_answer(tmp_path):
     assert reply.text == GOOD and reply.model == "replay of gpt-5.5"
     with pytest.raises(IntegrationError):
         ReplayProvider(tmp_path).complete([], "unknown")
+
+
+class _FakeCompletions:
+    """Stand-in for client.chat.completions: records the request, returns a fixed answer."""
+
+    def __init__(self, text):
+        self.text, self.calls = text, []
+
+    def create(self, **kwargs):
+        from types import SimpleNamespace as NS
+
+        self.calls.append(kwargs)
+        return NS(choices=[NS(message=NS(content=self.text))], model=kwargs["model"], usage=NS(prompt_tokens=10, completion_tokens=5))
+
+
+def test_openrouter_defaults_to_the_same_gpt_model(monkeypatch):
+    from types import SimpleNamespace as NS
+
+    from src.llm_transform import OpenRouterProvider
+
+    monkeypatch.setenv("OPENROUTER_MODEL", "")
+    completions = _FakeCompletions(GOOD)
+    provider = OpenRouterProvider(client=NS(chat=NS(completions=completions)), sleep=NO_SLEEP)
+    reply = provider.complete([{"role": "user", "content": "x"}], "job-1")
+    assert provider.model == "openai/gpt-5.5" and reply.model == "openai/gpt-5.5"
+    assert completions.calls[0]["response_format"] == {"type": "json_object"}
+    assert "temperature" not in completions.calls[0]  # same request as the OpenAI provider
+
+
+def test_openrouter_without_key_is_refused(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "")
+    with pytest.raises(IntegrationError) as err:
+        make_provider()
+    assert "OPENROUTER_API_KEY" in err.value.message

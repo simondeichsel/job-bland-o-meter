@@ -1,8 +1,9 @@
 """The one LLM transformation: posting sentences in, facts + sentence tags as JSON out.
 
 This module only builds the prompt and calls a provider. Checking the answer is llm_validation.py's job.
-Providers: OpenAI (SDK), Cohere (plain HTTP, free trial keys work), Replay (recorded answers, no key, for the demo).
-LLM_PROVIDER=auto picks OpenAI if OPENAI_API_KEY is set, else Cohere. There is no silent switch mid-run:
+Providers: OpenAI (SDK), OpenRouter (same SDK, other address; default model openai/gpt-5.5, the same model as OpenAI),
+Cohere (plain HTTP, free trial keys work), Replay (recorded answers, no key, for the demo).
+LLM_PROVIDER=auto picks OpenAI if OPENAI_API_KEY is set, else OpenRouter, else Cohere. There is no silent switch mid-run:
 one run = one model, so the scores in a run are comparable.
 """
 
@@ -118,13 +119,17 @@ def _status_retryable(status: int | None) -> bool:
 
 class OpenAIProvider:
     name = "openai"
+    label = "OpenAI"
 
-    def __init__(self, model: str | None = None, sleep: Callable[[float], None] | None = None):
+    def __init__(self, model: str | None = None, sleep: Callable[[float], None] | None = None, client=None):
+        self.model = model or os.getenv("OPENAI_MODEL", "gpt-5.5")
+        self.client = client or self._client()
+        self._retry = {"sleep": sleep} if sleep else {}
+
+    def _client(self):
         from openai import OpenAI
 
-        self.model = model or os.getenv("OPENAI_MODEL", "gpt-5.5")
-        self.client = OpenAI(timeout=LLM_TIMEOUT_SECONDS, max_retries=0)  # we retry ourselves, visibly
-        self._retry = {"sleep": sleep} if sleep else {}
+        return OpenAI(timeout=LLM_TIMEOUT_SECONDS, max_retries=0)  # we retry ourselves, visibly
 
     def complete(self, messages: list[dict], job_id: str) -> LLMReply:
         import openai
@@ -140,14 +145,33 @@ class OpenAIProvider:
             except openai.APIStatusError as exc:
                 if _status_retryable(exc.status_code):
                     raise _Retryable(f"HTTP {exc.status_code}") from exc
-                raise IntegrationError("LLM_API_ERROR", f"OpenAI refused the request (HTTP {exc.status_code})", job_id) from exc
+                raise IntegrationError("LLM_API_ERROR", f"{self.label} refused the request (HTTP {exc.status_code})", job_id) from exc
             usage = {"input_tokens": resp.usage.prompt_tokens, "output_tokens": resp.usage.completion_tokens} if resp.usage else {}
             return LLMReply(resp.choices[0].message.content or "", resp.model, usage)
 
         try:
             return with_retries(call, lambda e: isinstance(e, _Retryable), **self._retry)
         except _Retryable as exc:
-            raise IntegrationError("LLM_API_ERROR", f"OpenAI failed 3 times ({exc})", job_id) from exc
+            raise IntegrationError("LLM_API_ERROR", f"{self.label} failed 3 times ({exc})", job_id) from exc
+
+
+class OpenRouterProvider(OpenAIProvider):
+    """OpenRouter speaks the OpenAI API, so only the address, the key and the model name differ.
+    The default model openai/gpt-5.5 is the same model as the OpenAI provider's default."""
+
+    name = "openrouter"
+    label = "OpenRouter"
+    BASE_URL = "https://openrouter.ai/api/v1"
+
+    def __init__(self, model: str | None = None, sleep: Callable[[float], None] | None = None, client=None):
+        super().__init__(model or os.getenv("OPENROUTER_MODEL", "").strip() or "openai/gpt-5.5", sleep, client)
+
+    def _client(self):
+        from openai import OpenAI
+
+        return OpenAI(
+            api_key=os.getenv("OPENROUTER_API_KEY", ""), base_url=self.BASE_URL, timeout=LLM_TIMEOUT_SECONDS, max_retries=0
+        )
 
 
 # --------------------------------------------------------------------------- Cohere (plain HTTP)
@@ -230,29 +254,34 @@ def record_reply(job_id: str, reply: LLMReply, directory: Path = REPLAY_DIR) -> 
 
 
 def make_provider(name: str | None = None) -> Provider:
-    """LLM_PROVIDER = auto (default) | openai | cohere | replay."""
+    """LLM_PROVIDER = auto (default) | openai | openrouter | cohere | replay."""
     choice = (name or os.getenv("LLM_PROVIDER", "auto")).strip().lower()
     has_openai = bool(os.getenv("OPENAI_API_KEY", "").strip()) and not os.getenv("OPENAI_API_KEY", "").startswith("sk-...")
+    has_openrouter = bool(os.getenv("OPENROUTER_API_KEY", "").strip()) and os.getenv("OPENROUTER_API_KEY") != "your-openrouter-key"
     has_cohere = bool(os.getenv("COHERE_API_KEY", "").strip()) and os.getenv("COHERE_API_KEY") != "your-cohere-key"
     if choice == "auto":
-        choice = "openai" if has_openai else "cohere" if has_cohere else ""
+        choice = "openai" if has_openai else "openrouter" if has_openrouter else "cohere" if has_cohere else ""
         if not choice:
             raise IntegrationError(
                 "LLM_API_ERROR",
-                "no LLM key found: set OPENAI_API_KEY or COHERE_API_KEY in .env (Cohere trial keys are free), "
+                "no LLM key found: set OPENAI_API_KEY, OPENROUTER_API_KEY or COHERE_API_KEY in .env (Cohere trial keys are free), "
                 "or run the demo without any key: python -m src.integration --demo",
             )
     if choice == "openai":
         if not has_openai:
             raise IntegrationError("LLM_API_ERROR", "LLM_PROVIDER=openai but OPENAI_API_KEY is not set")
         return OpenAIProvider()
+    if choice == "openrouter":
+        if not has_openrouter:
+            raise IntegrationError("LLM_API_ERROR", "LLM_PROVIDER=openrouter but OPENROUTER_API_KEY is not set")
+        return OpenRouterProvider()
     if choice == "cohere":
         if not has_cohere:
             raise IntegrationError("LLM_API_ERROR", "LLM_PROVIDER=cohere but COHERE_API_KEY is not set")
         return CohereProvider()
     if choice == "replay":
         return ReplayProvider()
-    raise ValueError(f"LLM_PROVIDER must be auto, openai, cohere or replay, got {choice!r}")
+    raise ValueError(f"LLM_PROVIDER must be auto, openai, openrouter, cohere or replay, got {choice!r}")
 
 
 # --------------------------------------------------------------------------- the transformation

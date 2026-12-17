@@ -184,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-jobs", type=int, default=20, choices=range(1, MAX_JOBS + 1), metavar=f"1-{MAX_JOBS}")
     parser.add_argument("--location-rule", choices=list(LOCATION_RULES), default="germany_or_remote")
     parser.add_argument("--destination", choices=["mock", "sheets"], help="default: DESTINATION in .env, else mock")
-    parser.add_argument("--provider", choices=["auto", "openai", "cohere", "replay"], help="default: LLM_PROVIDER in .env, else auto")
+    parser.add_argument("--provider", choices=["auto", "openai", "openrouter", "cohere", "replay"], help="default: LLM_PROVIDER in .env, else auto")
     parser.add_argument("--dry-run", action="store_true", help="do everything except writing to the destination")
     parser.add_argument("--exclude", type=Path, help="JSON file of postings to skip (e.g. the blind labelling set)")
     parser.add_argument("--record-replay", action="store_true", help=argparse.SUPPRESS)  # maintainer: refresh demo answers

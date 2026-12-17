@@ -54,10 +54,13 @@ python -m src.integration
 ```
 
 - **OpenAI:** set `OPENAI_API_KEY` (paid). Default model `gpt-5.5`.
+- **OpenRouter:** set `OPENROUTER_API_KEY` (paid, one key for many models). Default model `openai/gpt-5.5`, the same
+  model as above, so results are comparable with OpenAI runs. Uses the same `openai` library, only the address differs.
 - **Cohere:** set `COHERE_API_KEY`. A [free trial key](https://dashboard.cohere.com/api-keys) works
   (20 calls per minute, 1,000 per month), so a 20-posting run takes about 1–2 minutes.
 
-With both keys set, OpenAI is used; force one with `--provider cohere`. One run always uses one model, so scores in
+With several keys set, `auto` picks OpenAI, then OpenRouter, then Cohere; force one with `--provider openrouter`
+(or `LLM_PROVIDER` in `.env`). One run always uses one model, so scores in
 a run are comparable. The run fetches about one week of postings from the free
 [Arbeitnow API](https://www.arbeitnow.com/blog/job-board-api), keeps product management roles in Germany or remote
 (no student jobs), scores the newest 20 and writes them to `output/mock_sheet.csv`.
@@ -101,7 +104,7 @@ Details: [contracts.md](contracts.md), trust boundaries: [docs/system-flow.md](d
 |---|---|
 | `python -m src.integration --demo` | demo without key (recorded answers, CSV) |
 | `--destination mock` / `sheets` | CSV file or Google Sheets (default: `DESTINATION` in `.env`, else `mock`) |
-| `--provider auto` / `openai` / `cohere` | which AI (default `auto`: OpenAI if its key is set, else Cohere) |
+| `--provider auto` / `openai` / `openrouter` / `cohere` | which AI (default `auto`: OpenAI, else OpenRouter, else Cohere, by which key is set) |
 | `--max-jobs 20` · `--pages 10` | how many postings to score · how many API pages (300 each) to read |
 | `--location-rule any` | drop the Germany-or-remote filter |
 | `--from-file FILE` | read postings from a JSON file instead of the API |
