@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Bland-o-Meter</title>
+<meta name="description" content="Search a job field and country. The Job Bland-o-Meter finds 10 current job ads and labels how much each ad actually tells you: clear, some details or vague.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1B2D'/%3E%3Crect x='6' y='18' width='5' height='8' rx='1' fill='%234A6690'/%3E%3Crect x='13.5' y='13' width='5' height='13' rx='1' fill='%237E9CC7'/%3E%3Crect x='21' y='7' width='5' height='19' rx='1' fill='%23F2B544'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Job Bland-o-Meter home">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#F2B544"/><rect x="6" y="18" width="5" height="8" rx="1" fill="#0F1B2D" opacity=".45"/><rect x="13.5" y="13" width="5" height="13" rx="1" fill="#0F1B2D" opacity=".7"/><rect x="21" y="7" width="5" height="19" rx="1" fill="#0F1B2D"/></svg>
+    <span>Job Bland-o-Meter</span>
+  </a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="https://github.com/simondeichsel/job-bland-o-meter" rel="noopener">Code on GitHub</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Which job ads actually tell you something?</h1>
+      <p class="lede">Pick a field and a country. We find the 10 newest ads and an AI reads every sentence: does it say something about the job you couldn't have guessed from the title? Code does the scoring.</p>
+
+      <form id="search" class="search" autocomplete="off" novalidate>
+        <div class="fields">
+          <label class="fld">
+            <span>Job field</span>
+            <input id="field" name="field" list="field-list" placeholder="e.g. product management" required>
+            <datalist id="field-list"></datalist>
+          </label>
+          <label class="fld">
+            <span>Country</span>
+            <select id="country" name="country"></select>
+          </label>
+          <button id="go" class="btn primary" type="submit">Find 10 jobs</button>
+        </div>
+        <div class="opts">
+          <label class="check"><input id="remote" type="checkbox" checked> Include remote jobs</label>
+          <button id="key-open" class="linkish" type="button" aria-controls="keybox"></button>
+        </div>
+        <div id="titles" class="titles" aria-label="Job titles we search for">
+          <p class="titles-head">Searching titles containing:</p>
+          <ul id="chips" class="chips"></ul>
+          <div class="chip-add">
+            <input id="add-title" placeholder="add a title" aria-label="Add a job title">
+            <button id="suggest" class="linkish" type="button">Suggest more with AI</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <aside class="hero-example" aria-label="Example result">
+      <p class="eyebrow-small">Example result</p>
+      <div id="example"></div>
+      <button id="sample" class="btn ghost" type="button">See all sample results</button>
+    </aside>
+  </div>
+</section>
+
+<section id="keybox" class="keybox" hidden aria-label="AI key">
+  <div class="keybox-inner">
+    <div>
+      <h2>Your AI key</h2>
+      <p class="muted">This site has no server. Your browser sends each ad straight to the AI provider with your key. The key never goes anywhere else.</p>
+    </div>
+    <form id="keyform" class="keyform" autocomplete="off">
+      <fieldset class="seg">
+        <legend class="sr">Provider</legend>
+        <label><input type="radio" name="provider" value="cohere" checked><span><b>Cohere</b> free trial key · recommended</span></label>
+        <label><input type="radio" name="provider" value="openrouter"><span><b>OpenRouter</b> pay per use, about 2 cents per ad</span></label>
+      </fieldset>
+      <label class="fld">
+        <span id="key-label">Cohere API key</span>
+        <input id="key" type="password" spellcheck="false" placeholder="paste your key">
+      </label>
+      <label id="model-row" class="fld" hidden>
+        <span>Model</span>
+        <select id="model">
+          <option value="cohere/command-a">Cohere Command A (labels calibrated for it)</option>
+          <option value="openai/gpt-5.5">OpenAI GPT-5.5 (scores run higher)</option>
+        </select>
+      </label>
+      <label class="check"><input id="remember" type="checkbox"> Remember the key on this device</label>
+      <p class="muted small" id="key-help"></p>
+      <div class="row-btns">
+        <button class="btn primary" type="submit">Save key</button>
+        <button id="forget" class="btn ghost" type="button">Forget key</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<main id="results" class="results" aria-live="polite">
+  <div id="status" class="status" hidden></div>
+  <div id="summary" class="summary" hidden></div>
+  <div id="list" class="list"></div>
+</main>
+
+<section id="how" class="how">
+  <div class="how-inner">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Find</h3><p>Your browser reads the newest ads from the free Arbeitnow job board and keeps the first 10 whose title matches your field and its synonyms, in your country. Student jobs and internships are skipped.</p></li>
+      <li><h3>Read</h3><p>An AI tags every sentence: <b>specific</b> (you couldn't guess it from company and title), <b>generic</b>, or <b>admin</b> (legal text, how to apply). It also quotes facts like the salary.</p></li>
+      <li><h3>Check and score</h3><p>Code checks that every quote appears word for word in the ad and drops the ones that don't. Score = specific ÷ (specific + generic + 5). <b>Clear</b> from 35, <b>some details</b> 25–34, <b>vague</b> below 25.</p></li>
+    </ol>
+    <div class="callouts">
+      <div class="callout accent">
+        <h3>Clear doesn’t mean good</h3>
+        <p>A clear ad gives you a fast yes or a fast no. A vague ad costs you time before you know anything. Whether the job is good for you is still your call.</p>
+      </div>
+      <div class="callout">
+        <h3>Known limits</h3>
+        <p>The label thresholds were fitted on 20 hand-labelled ads with Cohere; other models score differently. Countries are read from the ad’s location text, so small towns may be missed. Same prompt and rules as the tested Python tool.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>Job data from <a href="https://www.arbeitnow.com" rel="noopener">Arbeitnow</a>. Built during the Ironhack AI Consulting bootcamp. <a href="https://github.com/simondeichsel/job-bland-o-meter" rel="noopener">Source code</a>.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

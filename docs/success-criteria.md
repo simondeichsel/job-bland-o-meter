@@ -36,5 +36,5 @@ The required failure cases are: missing required input field, invalid input type
 - Matching postings to my CV, or ranking by "fit".
 - Applying to jobs, or contacting companies.
 - Other job boards, LinkedIn scraping, or any login-protected source.
-- A web UI, a scheduler, notifications, or multiple users.
+- A web UI, a scheduler, notifications, or multiple users. (Exception added 2026-12-17: the static website in `web/`, a separate browser client that leaves `src/` unchanged.)
 - The Week 2 embedding "AI default" score (a possible extension after the required path works).

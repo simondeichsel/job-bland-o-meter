@@ -85,6 +85,7 @@ job-bland-o-meter/
 ├── tests/                 ← pytest; never call real APIs (fakes in tests/fakes.py)
 ├── evidence/              ← curated run evidence for submission (committed), incl. ranking_experiments.md
 ├── experiments/ranking/   ← scripts, labels and outputs of the ranking experiments (not part of the product)
+├── web/                   ← the website (static, GitHub Pages): core.js ports the rules, app.js is the page; see web/README.md
 ├── runs/                  ← every run's evidence (gitignored)
 ├── output/                ← mock sheet (gitignored)
 ├── pytest.ini
@@ -152,5 +153,7 @@ Project-level done: all criteria in [docs/success-criteria.md](docs/success-crit
 - More than one LLM transformation per posting.
 - Other sources (LinkedIn, Indeed, scraping) or other destinations (Slack, email, Notion).
 - CV matching, "fit" ranking, auto-apply, contacting companies.
-- Web UI, scheduler, notifications, database, multi-user support.
+- A scheduler, notifications, database, multi-user support. The website in `web/` is a separate browser client
+  (added 2026-12-17 at my request): it must not change `src/`, and it takes the prompt and constants from
+  `web/data/prompt.json`, exported from `src/` by `python -m web.tools.export_from_python`.
 - Letting the LLM compute scores, labels, dates or IDs.

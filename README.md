@@ -2,6 +2,10 @@
 
 **How much does a job ad actually tell you? This tool reads job ads and gives each one a label: `clear`, `some details` or `vague`.**
 
+**Try it in your browser: [simondeichsel.github.io/job-bland-o-meter](https://simondeichsel.github.io/job-bland-o-meter/)**
+Type a job field and a country, and it finds 10 current ads and labels them. To label, you need a free AI key from
+Cohere (two minutes to get); without one you can still search and see sample results.
+
 > 🚧 **Work in progress.** It works end to end, but I am still testing the best way to judge what counts as "specific" and how to check it.
 
 ---
@@ -65,7 +69,13 @@ I labelled 20 ads myself, before seeing what the tool said, and compared:
 
 So: a useful rough guide to which ads to read first, not a verdict. Details are in Part 2, under "Known limits".
 
-## Try it yourself (about 10 minutes, free, no account needed)
+## Try it yourself
+
+**The quickest way: [open the website](https://simondeichsel.github.io/job-bland-o-meter/)**, pick a field and a country,
+and click "Find 10 jobs". To get labels, click "Add an AI key", sign up at
+[dashboard.cohere.com](https://dashboard.cohere.com/api-keys) and paste the free trial key. The key stays in your browser.
+
+**Or run the original tool on your computer** (about 10 minutes, free, no account needed):
 
 The demo runs on 7 real job ads with AI answers that were recorded earlier, so you need no AI key and pay nothing.
 
@@ -219,6 +229,7 @@ Details: [contracts.md](contracts.md), trust boundaries: [docs/system-flow.md](d
 
 ```bash
 pytest -q             # 170 offline tests: no API is called, no key needed
+node --test web/tests/  # 26 tests: the website's rules give the same results as the Python code
 git ls-files .env     # must print nothing: secrets are never committed
 ```
 
@@ -258,6 +269,7 @@ git ls-files .env     # must print nothing: secrets are never committed
 | [docs/success-criteria.md](docs/success-criteria.md) | Measurable success criteria and scope limits |
 | [examples/](examples/) | Valid and invalid input, AI answers, sheet rows, demo postings |
 | [src/](src/) | The integration: source, validation, AI step, answer checks, scoring, Sheets/CSV, evidence |
+| [web/](web/README.md) | The website: the same rules in JavaScript, running in the browser, published with GitHub Pages |
 | [evidence/](evidence/README.md) | Saved output of real runs, including failures |
 
 ## Data source
