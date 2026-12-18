@@ -72,3 +72,16 @@ def test_demo_prints_labels_and_the_recorded_model(tmp_path, monkeypatch, capsys
     out = capsys.readouterr().out
     assert "Done: 7 rows written" in out and "recorded answers from command-a-03-2025" in out
     assert "clear 4 · some details 1 · vague 2" in out and "Facts removed 13" in out
+
+
+def test_missing_package_prints_the_fix_instead_of_a_traceback(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("src.integration.make_provider", lambda name=None: FakeProvider(GOOD))
+
+    def no_gspread(destination=None):
+        raise ModuleNotFoundError("No module named 'gspread'", name="gspread")
+
+    monkeypatch.setattr("src.integration.make_client", no_gspread)
+    assert main(["--destination", "sheets", "--from-file", str(EXAMPLES / "input_valid.json")]) == 1
+    out = capsys.readouterr().out
+    assert "Python package 'gspread' is not installed" in out and "source .venv/bin/activate" in out

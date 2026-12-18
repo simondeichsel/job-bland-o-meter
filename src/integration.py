@@ -283,6 +283,13 @@ def main(argv: list[str] | None = None) -> int:
         for line in ui.error_lines(err.code, err.message, err.job_id, err.field, indent=4):
             print(line)
         return 1
+    except ModuleNotFoundError as err:  # setup problem, not a contract error: no error code, just the fix
+        print(ui.title("Result"))
+        print(ui.fail_line("FAILED: the run could not start"))
+        print(f"    Python package '{err.name}' is not installed in this Python ({sys.executable})")
+        print("    Fix: activate the project's environment:  source .venv/bin/activate")
+        print("    or install the dependencies here:         python -m pip install -r requirements.txt")
+        return 1
 
     result = run(
         raw, provider, destination, max_jobs=args.max_jobs, location_rule=location_rule,
