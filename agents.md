@@ -87,6 +87,7 @@ job-bland-o-meter/
 ├── evidence/              ← curated run evidence for submission (committed), incl. ranking_experiments.md
 ├── experiments/ranking/   ← scripts, labels and outputs of the ranking experiments (not part of the product)
 ├── web/                   ← the website (static, GitHub Pages): core.js ports the rules, app.js is the page; see web/README.md
+├── presentation/        ← final talk: slides.pdf + speaker_notes.md (exported from the Claude Slides deck)
 ├── runs/                  ← every run's evidence (gitignored)
 ├── output/                ← mock sheet (gitignored)
 ├── pytest.ini

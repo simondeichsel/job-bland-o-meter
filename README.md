@@ -271,6 +271,7 @@ git ls-files .env     # must print nothing: secrets are never committed
 | [src/](src/) | The integration: source, validation, AI step, answer checks, scoring, Sheets/CSV, evidence |
 | [web/](web/README.md) | The website: the same rules in JavaScript, running in the browser, published with GitHub Pages |
 | [evidence/](evidence/README.md) | Saved output of real runs, including failures |
+| [presentation/](presentation/speaker_notes.md) | The final presentation: slides as PDF and every slide's speaker notes |
 
 ## Data source
 
